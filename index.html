@@ -873,21 +873,23 @@
         padding-right: 0 !important;
       }
       .result-tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 5px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
         gap: 6px;
-      }
-      .result-tabs::-webkit-scrollbar {
-        display: none;
+        padding: 6px;
+        overflow-x: visible;
       }
       .rtab {
-        flex-shrink: 0;
-        white-space: nowrap;
-        padding: 7px 12px;
-        font-size: 12.5px;
+        grid-column: span 2;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 7px 4px;
+        font-size: 12px;
+        gap: 4px;
+      }
+      .rtab:nth-child(4),
+      .rtab:nth-child(5) {
+        grid-column: span 3;
       }
     }
   </style>
