@@ -2103,6 +2103,8 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
         company: overrideCompany || currentOcrMeta?.company || (needOcr ? '识图中...' : '分析中...'),
         jobTitle: overrideJobTitle || currentOcrMeta?.jobTitle || '目标岗位',
         jdSource,
+        resumeName: profile.fileName || '我的个人简历',
+        experienceLevel: profile.experienceLevel || '',
         jdText: jdText || '正在识别招聘截图内容，请稍候...',
         analysis: {}, interview: null, research: null
       };
@@ -2588,8 +2590,14 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
     // ==================== HISTORY ====================
     function renderHistoryList() {
       const box = document.getElementById('historyList');
-      if (!historyRecords.length) { box.innerHTML = '<div class="card" style="text-align:center; padding:44px; color:var(--text-muted);">暂无记录，去「岗位快筛」许下你的第一个 Offer 愿望吧 🌠</div>'; return; }
-      box.innerHTML = historyRecords.map((r, i) => `
+      if (!historyRecords.length) {
+        box.innerHTML = '<div class="card" style="text-align:center; padding:44px; color:var(--text-muted);">暂无记录，去「岗位快筛」许下你的第一个 Offer 愿望吧 🌠</div>';
+        return;
+      }
+      box.innerHTML = historyRecords.map((r, i) => {
+        const resName = r.resumeName || profile.fileName || '未记录简历';
+        const resVer = r.experienceLevel || profile.experienceLevel || '';
+        return `
         <div class="history-item">
           <div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -2597,13 +2605,18 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
               ${typeof r.analysis?.matchScore === 'number' ? `<span class="tag yellow">${r.analysis.matchScore} 分</span>` : ''}
               <span class="tag">${escapeHtml(r.status || '待投递')}</span>
             </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <span class="tag green">📄 ${escapeHtml(resName)}</span>
+              ${resVer ? `<span class="tag yellow">版本：${escapeHtml(resVer)}</span>` : ''}
+            </div>
             <div class="text-sm mt-2">${escapeHtml(r.createdAt)} ｜ ${escapeHtml(r.jdSource || 'JD')}</div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-primary btn-sm" onclick="openRecordResult(historyRecords[${i}])">查看报告</button>
             <button class="btn btn-outline btn-sm" onclick="historyRecords.splice(${i},1);saveJSON(STORE_KEYS.HISTORY,historyRecords);refreshHeaderStatus();renderHistoryList();">删除</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
     function clearAllHistory() {
       if (!historyRecords.length || !confirm('确定清空全部记录？')) return;
