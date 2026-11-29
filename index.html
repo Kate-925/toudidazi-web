@@ -9,9 +9,9 @@
   <style>
     :root {
       --bg: #0D111D;
-      --surface: rgba(255, 255, 255, 0.9);
+      --surface: rgba(255, 255, 255, 0.7);
       --surface-solid: #FFFFFF;
-      --surface-soft: rgba(250, 248, 245, 0.85);
+      --surface-soft: rgba(250, 248, 245, 0.65);
       --ink: #18181B;
       --text-muted: #52525B;
       --highlight: #FEF08A;
@@ -91,20 +91,32 @@
 
     .shooting-star {
       position: absolute; width: 120px; height: 2px;
-      background: linear-gradient(90deg, rgba(254, 240, 138, 0), rgba(254, 240, 138, 0.95), #FFF);
+      background: linear-gradient(90deg, rgba(254, 240, 138, 0), rgba(254, 240, 138, 0.9), #FFF);
       border-radius: 999px; opacity: 0;
       transform: rotate(-28deg);
       will-change: transform, opacity;
-      animation: shootAcross 3.2s ease-in infinite;
+      animation: shootAcross 3s ease-in infinite;
     }
-    .shooting-star.s1 { top: 14%; left: 68%; animation-delay: 0.4s; }
-    .shooting-star.s2 { top: 36%; left: 82%; animation-delay: 1.8s; width: 90px; }
-    .shooting-star.s3 { top: 8%;  left: 42%; animation-delay: 2.6s; width: 140px; }
+    /* 流星头部的亮星点，增强许愿感 */
+    .shooting-star::after {
+      content: ''; position: absolute; right: 0; top: 50%;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #FFF; transform: translateY(-50%);
+      box-shadow: 0 0 10px 2px #FEF08A, 0 0 18px 4px rgba(255, 255, 255, 0.8);
+    }
+    .shooting-star.s1 { top: 8%;  left: 72%; width: 140px; animation-duration: 2.8s; animation-delay: 0.2s; }
+    .shooting-star.s2 { top: 22%; left: 90%; width: 100px; animation-duration: 3.4s; animation-delay: 1.1s; }
+    .shooting-star.s3 { top: 5%;  left: 45%; width: 150px; animation-duration: 2.6s; animation-delay: 1.9s; }
+    .shooting-star.s4 { top: 38%; left: 84%; width: 110px; animation-duration: 3.1s; animation-delay: 0.7s; }
+    .shooting-star.s5 { top: 15%; left: 30%; width: 130px; animation-duration: 3.6s; animation-delay: 2.5s; }
+    .shooting-star.s6 { top: 48%; left: 95%; width: 95px;  animation-duration: 2.9s; animation-delay: 1.5s; }
+    .shooting-star.s7 { top: 28%; left: 58%; width: 125px; animation-duration: 3.3s; animation-delay: 2.9s; }
+    .shooting-star.s8 { top: 12%; left: 98%; width: 135px; animation-duration: 2.5s; animation-delay: 0.9s; }
     @keyframes shootAcross {
-      0%   { opacity: 0; transform: translate(0, 0) rotate(-28deg) scale(0.6); }
-      12%  { opacity: 1; }
-      45%  { opacity: 0; transform: translate(-360px, 190px) rotate(-28deg) scale(1.1); }
-      100% { opacity: 0; transform: translate(-360px, 190px) rotate(-28deg) scale(1.1); }
+      0%   { opacity: 0; transform: translate(0, 0) rotate(-28deg) scale(0.5); }
+      10%  { opacity: 1; }
+      48%  { opacity: 0; transform: translate(-420px, 225px) rotate(-28deg) scale(1.1); }
+      100% { opacity: 0; transform: translate(-420px, 225px) rotate(-28deg) scale(1.1); }
     }
 
     /* ===== iOS Dynamic Island ===== */
@@ -595,6 +607,11 @@
     <div class="shooting-star s1"></div>
     <div class="shooting-star s2"></div>
     <div class="shooting-star s3"></div>
+    <div class="shooting-star s4"></div>
+    <div class="shooting-star s5"></div>
+    <div class="shooting-star s6"></div>
+    <div class="shooting-star s7"></div>
+    <div class="shooting-star s8"></div>
   </div>
 
 
