@@ -193,7 +193,7 @@
     @media (max-width: 960px) {
       .home-grid { grid-template-columns: 1fr; gap: 16px; }
       .home-right { display: contents; }
-      .home-right .wish-banner { order: 1; margin-bottom: 0; }
+      .home-right .wish-banner {display: flex; align-items: center; gap: 16px;padding: 6px 4px; margin-bottom: 18px;position: relative;}
       .home-right .carousel-3d-wrap { order: 2; height: 350px; transform: scale(0.88); }
       .home-right .hero-title { order: 3; margin-bottom: 4px; font-size: 24px !important; text-align: center; }
       .home-left { order: 4; }
@@ -210,14 +210,12 @@
       position: relative;
     }
     .wish-orb-icon {
-      width: 58px; height: 58px; border-radius: 18px; flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(246, 211, 138, 0.22), rgba(245, 158, 11, 0.08));
-      border: 1px solid var(--gold-border);
+      width: 54px; height: 54px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 28px; cursor: pointer;
-      box-shadow: 0 0 20px rgba(246, 211, 138, 0.2);
+      font-size: 42px; cursor: pointer;
+      filter: drop-shadow(0 0 10px rgba(246, 211, 138, 0.55));
       animation: gentleFloat 3.4s ease-in-out infinite;
-      transition: transform 0.2s var(--bounce);
+      transition: transform 0.2s var(--bounce), filter 0.2s;
     }
     .wish-orb-icon:active { transform: scale(0.9); }
     @keyframes gentleFloat {
