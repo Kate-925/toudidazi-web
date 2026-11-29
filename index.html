@@ -240,72 +240,86 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    /* ===== Swipeable Offer Feature Deck ===== */
-    .deck-wrapper { position: relative; margin-top: 6px; user-select: none; }
-    .deck-stage {
-      position: relative; height: 186px; width: 100%;
-      touch-action: pan-y; cursor: grab;
+    /* ===== 3D Hanging Carousel (Right Showcase) ===== */
+    .home-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 32px; align-items: center; }
+    @media (max-width: 960px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .home-left { order: 1; }
+      .home-right { order: 2; }
     }
-    .deck-stage:active { cursor: grabbing; }
-    .deck-card {
-      position: absolute; inset: 0;
-      background: linear-gradient(145deg, rgba(24, 35, 64, 0.76), rgba(15, 23, 42, 0.62));
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
-      padding: 22px 24px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: var(--shadow-glass);
-      transition: transform 0.42s var(--spring), opacity 0.36s ease, border-color 0.3s;
-      will-change: transform, opacity;
-      pointer-events: none; opacity: 0;
-    }
-    .deck-card.is-active {
-      opacity: 1; z-index: 3; pointer-events: auto;
-      border-color: var(--gold-border);
-      transform: translateX(0) scale(1) rotate(0deg);
-      box-shadow: var(--shadow-glass), 0 0 26px rgba(246, 211, 138, 0.1);
-    }
-    .deck-card.is-next {
-      opacity: 0.55; z-index: 2; pointer-events: auto; cursor: pointer;
-      transform: translateX(22px) translateY(10px) scale(0.94) rotate(1.5deg);
-    }
-    .deck-card.is-prev {
-      opacity: 0.35; z-index: 1; pointer-events: auto; cursor: pointer;
-      transform: translateX(-22px) translateY(10px) scale(0.94) rotate(-1.5deg);
-    }
-    .deck-card.is-dragging { transition: none !important; }
 
-    .deck-top { display: flex; align-items: center; justify-content: space-between; }
-    .deck-num {
-      font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
-      background: rgba(246, 211, 138, 0.16); border: 1px solid var(--gold-border);
-      color: var(--gold); letter-spacing: 0.5px;
-    }
-    .deck-icon { font-size: 20px; opacity: 0.9; }
-    .deck-card h4 { margin: 12px 0 6px; font-size: 17px; font-weight: 800; color: #FFF; }
-    .deck-card p { margin: 0; font-size: 13.5px; color: #CBD5E1; line-height: 1.6; }
-
-    .deck-controls {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 22px; padding: 0 4px;
-    }
-    .deck-dots { display: flex; gap: 7px; align-items: center; }
-    .deck-dot {
-      width: 7px; height: 7px; border-radius: 999px; border: none; padding: 0;
-      background: rgba(255, 255, 255, 0.22); cursor: pointer;
-      transition: all 0.3s var(--spring);
-    }
-    .deck-dot.active { width: 22px; background: var(--gold); box-shadow: 0 0 10px rgba(246, 211, 138, 0.5); }
-    .deck-nav-btns { display: flex; gap: 8px; }
-    .deck-nav-btn {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
-      color: #E2E8F0; font-size: 14px; cursor: pointer;
+    .carousel-3d-wrap {
+      position: relative; width: 100%; height: 420px;
+      perspective: 1150px; overflow: visible;
       display: flex; align-items: center; justify-content: center;
-      transition: all 0.18s var(--spring);
+      cursor: grab; user-select: none; touch-action: pan-y;
     }
-    .deck-nav-btn:hover { background: rgba(246, 211, 138, 0.16); border-color: var(--gold-border); color: var(--gold); }
-    .deck-nav-btn:active { transform: scale(0.92); }
+    .carousel-3d-wrap:active { cursor: grabbing; }
+
+    /* 顶部金属香槟金环形吊轨 */
+    .rail-ring {
+      position: absolute; top: 68px; left: 50%;
+      width: 370px; height: 370px; border-radius: 50%;
+      transform: translate(-50%, -50%) rotateX(78deg);
+      border: 6px solid rgba(246, 211, 138, 0.55);
+      box-shadow:
+        0 0 24px rgba(246, 211, 138, 0.25),
+        inset 0 0 18px rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+    }
+    .rail-ring::after {
+      content: ''; position: absolute; inset: 5px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .carousel-3d-rotor {
+      position: relative; width: 220px; height: 260px;
+      margin-top: 52px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hang-card {
+      position: absolute; inset: 0;
+      background: linear-gradient(155deg, rgba(22, 33, 62, 0.84), rgba(11, 17, 32, 0.72));
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backface-visibility: visible;
+    }
+    /* 卡片顶部衣架挂钩 */
+    .hanger-hook {
+      position: absolute; top: -44px; left: 50%; transform: translateX(-50%);
+      width: 84px; height: 46px; pointer-events: none;
+    }
+    .hang-top { display: flex; align-items: center; justify-content: space-between; }
+    .hang-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(246, 211, 138, 0.16); border: 1px solid var(--gold-border);
+      color: var(--gold); letter-spacing: 0.4px;
+    }
+    .hang-card h4 { margin: 12px 0 8px; font-size: 16.5px; font-weight: 800; color: #FFF; line-height: 1.35; }
+    .hang-card p { margin: 0; font-size: 13px; color: #CBD5E1; line-height: 1.6; }
+    .hang-foot {
+      margin-top: 12px; padding-top: 10px;
+      border-top: 1px dashed rgba(246, 211, 138, 0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--gold); font-weight: 700;
+    }
+
+    .carousel-hint {
+      text-align: center; font-size: 12.5px; color: var(--text-muted);
+      margin-top: -6px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .carousel-hint button {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
+      color: var(--gold); cursor: pointer; font-size: 13px;
+    }
+    .carousel-hint button:hover { background: rgba(246, 211, 138, 0.18); border-color: var(--gold-border); }
 
     /* ===== Liquid Glass Cards & Controls ===== */
     .card {
@@ -701,81 +715,8 @@
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="view active">
       <div class="home-grid">
+        <!-- 左侧：上传岗位与简历 -->
         <div class="home-left">
-          <div class="wish-banner">
-            <div class="wish-orb-icon" onclick="cycleMascotLine()" title="点我许个拿 Offer 的愿">🌠</div>
-            <div class="wish-text-wrap">
-              <div class="wish-kicker">✨ Starlight Offer Wish</div>
-              <div class="speech-bubble" id="mascotBubble">
-                对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，5 秒先出岗位排雷与打分，简历微调后台同步生成！
-              </div>
-            </div>
-          </div>
-
-          <h1 class="hero-title">上传招聘截图或粘贴 JD<br/><span class="mark">对着流星许愿，接住你的心仪 Offer</span></h1>
-
-          <div class="deck-wrapper">
-            <div class="deck-stage" id="featureDeck">
-              <div class="deck-card is-active" data-idx="0">
-                <div class="deck-top">
-                  <span class="deck-num">01 / 岗位快筛</span>
-                  <span class="deck-icon">🧭</span>
-                </div>
-                <div>
-                  <h4>值不值得投，一眼看透</h4>
-                  <p>帮你读懂 JD 背后的真实用人需求与隐形门槛，多维度评估匹配度，告别盲目海投与内耗。</p>
-                </div>
-              </div>
-
-              <div class="deck-card is-next" data-idx="1">
-                <div class="deck-top">
-                  <span class="deck-num">02 / 简历微调</span>
-                  <span class="deck-icon">✍️</span>
-                </div>
-                <div>
-                  <h4>简历精准对齐，面试开口就有底</h4>
-                  <p>按你的求职阶段逐段优化项目与实习表达，同步附带自然口语版“面试怎么讲”和高频追问。</p>
-                </div>
-              </div>
-
-              <div class="deck-card" data-idx="2">
-                <div class="deck-top">
-                  <span class="deck-num">03 / 自我介绍</span>
-                  <span class="deck-icon">🎤</span>
-                </div>
-                <div>
-                  <h4>专属自我介绍，直击面试官痛点</h4>
-                  <p>基于优化后的核心经历量身定制，不背模板、不堆砌生硬数字，1 分钟建立专业好感。</p>
-                </div>
-              </div>
-
-              <div class="deck-card is-prev" data-idx="3">
-                <div class="deck-top">
-                  <span class="deck-num">04 / 面试与背调</span>
-                  <span class="deck-icon">🛡️</span>
-                </div>
-                <div>
-                  <h4>面试押题 + 公司排雷，一站备齐</h4>
-                  <p>自动沉淀你的投递手账，一键生成定制面试清单与公司背景排雷，从投递到拿 Offer 全程护航。</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="deck-controls">
-              <div class="deck-dots" id="deckDots">
-                <button class="deck-dot active" onclick="goDeckSlide(0)" aria-label="第1张"></button>
-                <button class="deck-dot" onclick="goDeckSlide(1)" aria-label="第2张"></button>
-                <button class="deck-dot" onclick="goDeckSlide(2)" aria-label="第3张"></button>
-                <button class="deck-dot" onclick="goDeckSlide(3)" aria-label="第4张"></button>
-              </div>
-              <div class="deck-nav-btns">
-                <button class="deck-nav-btn" onclick="stepDeck(-1)" title="上一张">←</button>
-                <button class="deck-nav-btn" onclick="stepDeck(1)" title="下一张">→</button>
-              </div>
-            </div>
-          </div>
-
-        <div class="home-right">
           <div class="card">
             <div class="step-header">
               <span class="step-tag">第 1 步</span>
@@ -845,6 +786,94 @@
             </div>
 
             <div id="homeErrorBox" class="notice-box notice-err hidden"></div>
+          </div>
+        </div>
+
+        <!-- 右侧：许愿条 + 3D 环形旋转吊轨卡片 -->
+        <div class="home-right">
+          <div class="wish-banner">
+            <div class="wish-orb-icon" onclick="cycleMascotLine()" title="点我许个拿 Offer 的愿">🌠</div>
+            <div class="wish-text-wrap">
+              <div class="wish-kicker">✨ Starlight Offer Wish</div>
+              <div class="speech-bubble" id="mascotBubble">
+                对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，帮你一眼看透匹配度与简历改法！
+              </div>
+            </div>
+          </div>
+
+          <h1 class="hero-title" style="font-size:28px; margin-bottom:10px;">
+            对着流星许愿，<span class="mark">接住你的心仪 Offer</span>
+          </h1>
+
+          <div class="carousel-3d-wrap" id="hangCarouselWrap">
+            <div class="rail-ring"></div>
+            <div class="carousel-3d-rotor" id="hangRotor">
+              <!-- Card 1 -->
+              <div class="hang-card" style="transform: rotateY(0deg) translateZ(185px);">
+                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
+                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
+                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
+                </svg>
+                <div>
+                  <div class="hang-top"><span class="hang-badge">CARD 01</span><span>🧭</span></div>
+                  <h4>值不值得投，一眼看透</h4>
+                  <p>读懂 JD 背后的真实需求与隐形门槛，多维度评估匹配度，告别盲目海投与内耗。</p>
+                </div>
+                <div class="hang-foot"><span>岗位快筛</span><span>STEP 01 →</span></div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="hang-card" style="transform: rotateY(90deg) translateZ(185px);">
+                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
+                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
+                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
+                </svg>
+                <div>
+                  <div class="hang-top"><span class="hang-badge">CARD 02</span><span>✍️</span></div>
+                  <h4>简历精准对齐，开口就有底</h4>
+                  <p>按求职阶段逐段优化项目与实习表达，附带自然口语版“面试怎么讲”和高频追问。</p>
+                </div>
+                <div class="hang-foot"><span>简历微调</span><span>STEP 02 →</span></div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="hang-card" style="transform: rotateY(180deg) translateZ(185px);">
+                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
+                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
+                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
+                </svg>
+                <div>
+                  <div class="hang-top"><span class="hang-badge">CARD 03</span><span>🎤</span></div>
+                  <h4>专属自我介绍，直击痛点</h4>
+                  <p>基于优化后的核心经历量身定制，不背模板、不堆砌生硬数字，1 分钟建立专业好感。</p>
+                </div>
+                <div class="hang-foot"><span>自我介绍</span><span>STEP 03 →</span></div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="hang-card" style="transform: rotateY(270deg) translateZ(185px);">
+                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
+                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
+                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
+                </svg>
+                <div>
+                  <div class="hang-top"><span class="hang-badge">CARD 04</span><span>🛡️</span></div>
+                  <h4>面试押题 + 公司排雷</h4>
+                  <p>自动沉淀你的投递手账，一键生成定制面试清单与公司背景排雷，全程护航拿 Offer。</p>
+                </div>
+                <div class="hang-foot"><span>面试与背调</span><span>STEP 04 →</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-hint">
+            <button onclick="nudgeHangCarousel(90)" title="向左转">←</button>
+            <span>左右拖拽旋转卡片 · 探索全部功能</span>
+            <button onclick="nudgeHangCarousel(-90)" title="向右转">→</button>
           </div>
         </div>
       </div>
@@ -2153,67 +2182,63 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       if (!historyRecords.length || !confirm('确定清空全部记录？')) return;
       historyRecords = []; saveJSON(STORE_KEYS.HISTORY, historyRecords); refreshHeaderStatus(); renderHistoryList();
     }
-// ==================== SWIPEABLE FEATURE DECK ====================
-    let deckIndex = 0;
-    function renderDeck() {
-      const cards = document.querySelectorAll('#featureDeck .deck-card');
-      const dots = document.querySelectorAll('#deckDots .deck-dot');
-      const total = cards.length;
-      if (!total) return;
-      cards.forEach((card, i) => {
-        card.classList.remove('is-active', 'is-next', 'is-prev', 'is-dragging');
-        card.style.transform = '';
-        if (i === deckIndex) card.classList.add('is-active');
-        else if (i === (deckIndex + 1) % total) card.classList.add('is-next');
-        else if (i === (deckIndex - 1 + total) % total) card.classList.add('is-prev');
-      });
-      dots.forEach((d, i) => d.classList.toggle('active', i === deckIndex));
-    }
-    function goDeckSlide(idx) {
-      const total = document.querySelectorAll('#featureDeck .deck-card').length;
-      deckIndex = (idx + total) % total;
-      renderDeck();
-    }
-    function stepDeck(delta) { goDeckSlide(deckIndex + delta); }
+// ==================== 3D HANGING CAROUSEL ====================
+    let hangAngle = 0;
+    let hangVelocity = 0;
+    let hangDragging = false;
+    let hangTargetAngle = null;
 
-    function initFeatureDeck() {
-      const stage = document.getElementById('featureDeck');
-      if (!stage) return;
-      let startX = 0, currentX = 0, isDragging = false, activeCard = null;
+    function nudgeHangCarousel(deltaDeg) {
+      hangTargetAngle = Math.round((hangAngle + deltaDeg) / 90) * 90;
+      hangVelocity = 0;
+    }
 
-      stage.addEventListener('pointerdown', e => {
-        if (e.target.closest('.is-next')) { stepDeck(1); return; }
-        if (e.target.closest('.is-prev')) { stepDeck(-1); return; }
-        activeCard = stage.querySelector('.deck-card.is-active');
-        if (!activeCard) return;
-        isDragging = true;
-        startX = e.clientX;
-        currentX = 0;
-        activeCard.classList.add('is-dragging');
-        stage.setPointerCapture(e.pointerId);
+    function initHangCarousel() {
+      const wrap = document.getElementById('hangCarouselWrap');
+      const rotor = document.getElementById('hangRotor');
+      if (!wrap || !rotor) return;
+
+      let lastX = 0;
+
+      wrap.addEventListener('pointerdown', e => {
+        hangDragging = true;
+        hangTargetAngle = null;
+        hangVelocity = 0;
+        lastX = e.clientX;
+        wrap.setPointerCapture(e.pointerId);
       });
 
-      stage.addEventListener('pointermove', e => {
-        if (!isDragging || !activeCard) return;
-        currentX = e.clientX - startX;
-        const rot = Math.max(-10, Math.min(10, currentX * 0.04));
-        activeCard.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+      wrap.addEventListener('pointermove', e => {
+        if (!hangDragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        hangVelocity = dx * 0.42;
+        hangAngle += hangVelocity;
       });
 
-      const endDrag = () => {
-        if (!isDragging || !activeCard) return;
-        isDragging = false;
-        activeCard.classList.remove('is-dragging');
-        if (currentX < -55) stepDeck(1);
-        else if (currentX > 55) stepDeck(-1);
-        else renderDeck();
-        activeCard = null;
-      };
-      stage.addEventListener('pointerup', endDrag);
-      stage.addEventListener('pointercancel', endDrag);
-      renderDeck();
+      const endDrag = () => { hangDragging = false; };
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+
+      function tick() {
+        if (!hangDragging) {
+          if (hangTargetAngle !== null) {
+            const diff = hangTargetAngle - hangAngle;
+            hangAngle += diff * 0.12;
+            if (Math.abs(diff) < 0.2) { hangAngle = hangTargetAngle; hangTargetAngle = null; }
+          } else if (Math.abs(hangVelocity) > 0.08) {
+            hangAngle += hangVelocity;
+            hangVelocity *= 0.94; // 惯性阻尼
+          } else {
+            hangAngle -= 0.12; // 静止时极慢自动巡航，想完全静止可把 0.12 改为 0
+          }
+        }
+        rotor.style.transform = `rotateY(${hangAngle}deg)`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     }
-    function initUI() { generateStarField(); initFeatureDeck(); ensurePdfWorker(); refreshHeaderStatus(); renderHistoryList(); setupDragDropAndPaste(); fetchQuotaStatus(); }
+    function initUI() { generateStarField(); initHangCarousel(); ensurePdfWorker(); refreshHeaderStatus(); renderHistoryList(); setupDragDropAndPaste(); fetchQuotaStatus(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUI); else initUI();
   </script>
 </body>
