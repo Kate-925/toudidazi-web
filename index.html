@@ -673,14 +673,36 @@
     .text-sm { font-size: 13px; color: var(--text-muted); }
     /* ===== 3D Roman Trevi Fountain & Coin Toss ===== */
     .wish-fountain-card {
-      position: relative; overflow: hidden;
+      position: relative;
+      overflow: hidden;
+      height: 670px;
+      display: flex;
+      flex-direction: column;
     }
-    .wish-fountain-card > *:not(.trevi-bg) {
-      position: relative; z-index: 2;
+    .wish-fountain-card > *:not(.trevi-bg):not(.fountain-pool-wrap) {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .wish-fountain-card .dropzone {
+      max-height: 250px;
+      overflow-y: auto;
     }
     .trevi-bg {
-      position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      overflow: hidden; border-radius: inherit;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    .wish-fountain-card .fountain-pool-wrap {
+      margin-top: auto;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    @media (max-width: 960px) {
+      .wish-fountain-card { height: auto; min-height: 580px; }
     }
     .trevi-svg {
       position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%);
