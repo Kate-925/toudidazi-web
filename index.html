@@ -191,9 +191,13 @@
     .home-left { order: 2; }
     .home-right { order: 1; }
     @media (max-width: 960px) {
-      .home-grid { grid-template-columns: 1fr; }
-      .home-left { order: 1; }
-      .home-right { order: 2; }
+      .home-grid { grid-template-columns: 1fr; gap: 16px; }
+      .home-right { display: contents; }
+      .home-right .wish-banner { order: 1; margin-bottom: 0; }
+      .home-right .hero-title { order: 2; margin-bottom: 4px; font-size: 24px !important; }
+      .home-left { order: 3; }
+      .home-right .carousel-3d-wrap { order: 4; height: 360px; transform: scale(0.88); }
+      .home-right .carousel-hint { order: 5; }
     }
 
     /* ===== Starlight Wish Note Banner ===== */
