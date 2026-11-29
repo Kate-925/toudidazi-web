@@ -1844,7 +1844,7 @@
         document.getElementById('ocrJobTitleInput').value = p.jobTitle || '';
         document.getElementById('ocrJdTextarea').value = jd;
         document.getElementById('ocrMetaTag').textContent = `✓ 识图完成 (${elapsed})`;
-        document.getElementById('ocrResultBox').classList.remove('hidden');
+        
         status.textContent = `识图完成 (${elapsed})`;
         showToast(`✓ 识图完成 (${elapsed})`);
         return { jdText: jd, meta: p };
