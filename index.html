@@ -1117,25 +1117,9 @@
 
     let islandHideTimer = null;
     function showIsland(text, isDone = false) {
-      clearTimeout(islandHideTimer);
-      const el = document.getElementById('dynamicIsland');
-      const dot = document.getElementById('islandDot');
-      document.getElementById('islandText').textContent = text;
-      dot.classList.toggle('done', isDone);
-      el.classList.add('show');
-      if (isDone) islandHideTimer = setTimeout(() => el.classList.remove('show'), 3600);
-    }
-    function hideIsland() { document.getElementById('dynamicIsland').classList.remove('show'); }
-
-    function startLiveTimer(onTick) {
-      const start = performance.now();
-      onTick('0.0s', 0);
-      const timerId = setInterval(() => {
-        const ms = performance.now() - start;
-        onTick((ms / 1000).toFixed(1) + 's', ms);
-      }, 100);
-      return () => { clearInterval(timerId); return ((performance.now() - start) / 1000).toFixed(1) + 's'; };
-    }
+  if (isDone) showToast(text);
+}
+function hideIsland() {}
 
     const API_BASE = '';
     const STORE_KEYS = {
