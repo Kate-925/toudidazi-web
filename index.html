@@ -842,6 +842,53 @@
       .container {
         padding: 16px 14px 64px;
       }
+      /* 报告页手机端优化 */
+      .card {
+        padding: 16px 14px;
+      }
+      .result-topbar {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      #resHeaderTitle {
+        font-size: 17px !important;
+      }
+      .score-card {
+        padding: 18px 16px;
+        gap: 14px;
+        justify-content: center;
+      }
+      .score-ring-wrap {
+        order: 1;
+      }
+      .verdict-stamp {
+        order: 2;
+        position: static;
+        margin-top: 0;
+        transform: rotate(-6deg);
+      }
+      .score-card > div:nth-child(2) {
+        order: 3;
+        min-width: 100% !important;
+        padding-right: 0 !important;
+      }
+      .result-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 5px;
+        gap: 6px;
+      }
+      .result-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .rtab {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
     }
   </style>
 </head>
