@@ -671,6 +671,105 @@
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 14px; } .mt-4 { margin-top: 20px; } .mb-2 { margin-bottom: 8px; }
     .text-sm { font-size: 13px; color: var(--text-muted); }
+    /* ===== 3D Roman Trevi Fountain & Coin Toss ===== */
+    .wish-fountain-card {
+      position: relative; overflow: hidden;
+    }
+    .wish-fountain-card > *:not(.trevi-bg) {
+      position: relative; z-index: 2;
+    }
+    .trevi-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden; border-radius: inherit;
+    }
+    .trevi-svg {
+      position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%);
+      width: 112%; max-width: 560px; height: auto; opacity: 0.42;
+      filter: drop-shadow(0 0 14px rgba(246, 211, 138, 0.18));
+    }
+    .water-stream {
+      stroke-dasharray: 10 10;
+      animation: waterfallFlow 1.4s linear infinite;
+    }
+    .water-stream.slow { animation-duration: 2s; }
+    @keyframes waterfallFlow {
+      from { stroke-dashoffset: 20; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    /* 底部 3D 透视许愿池水面 */
+    .fountain-pool-wrap {
+      position: relative; margin-top: 22px; padding-top: 12px;
+      height: 118px; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
+      perspective: 600px;
+    }
+    .fountain-pool-surface {
+      position: absolute; bottom: -6px; left: 50%;
+      width: 92%; height: 86px; border-radius: 50%;
+      transform: translateX(-50%) rotateX(68deg);
+      background: radial-gradient(ellipse at center,
+        rgba(56, 189, 248, 0.28) 0%,
+        rgba(246, 211, 138, 0.16) 45%,
+        rgba(15, 23, 42, 0.05) 75%);
+      border: 1.5px solid rgba(246, 211, 138, 0.38);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22), inset 0 0 20px rgba(246, 211, 138, 0.25);
+      pointer-events: none;
+    }
+    .pool-ripple {
+      position: absolute; bottom: 26px; left: 50%;
+      width: 36px; height: 14px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      transform: translate(-50%, 0) scale(0.2);
+      opacity: 0; pointer-events: none;
+    }
+    .fountain-pool-wrap.splashing .pool-ripple.r1 { animation: rippleExpand 0.9s ease-out forwards; }
+    .fountain-pool-wrap.splashing .pool-ripple.r2 { animation: rippleExpand 0.9s ease-out 0.16s forwards; }
+    .fountain-pool-wrap.splashing .pool-ripple.r3 { animation: rippleExpand 0.9s ease-out 0.32s forwards; }
+    @keyframes rippleExpand {
+      0%   { transform: translate(-50%, 0) scale(0.3); opacity: 0.95; }
+      100% { transform: translate(-50%, 0) scale(5.2); opacity: 0; border-width: 1px; }
+    }
+
+    /* 3D 香槟金许愿币按钮 */
+    .wish-coin-btn {
+      position: relative; z-index: 4;
+      width: 68px; height: 68px; border-radius: 50%;
+      border: 2px solid #FEF08A; cursor: pointer;
+      background: radial-gradient(circle at 30% 28%, #FFFBEB 0%, #FDE047 28%, #F59E0B 72%, #B45309 100%);
+      color: #451A03; font-weight: 900; font-size: 13px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow:
+        0 10px 26px rgba(245, 158, 11, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(146, 64, 14, 0.55);
+      transition: transform 0.25s var(--bounce), box-shadow 0.25s;
+      transform-style: preserve-3d;
+      margin-bottom: 10px;
+    }
+    .wish-coin-btn::before {
+      content: ''; position: absolute; inset: 4px; border-radius: 50%;
+      border: 1px dashed rgba(120, 53, 15, 0.45); pointer-events: none;
+    }
+    .wish-coin-btn:hover:not(:disabled) {
+      transform: translateY(-6px) scale(1.06);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.72), 0 0 22px rgba(254, 240, 138, 0.6);
+    }
+    .wish-coin-btn:disabled { cursor: not-allowed; }
+    .wish-coin-btn.tossing {
+      animation: coinTossArc 0.72s cubic-bezier(0.32, 0.08, 0.52, 1) forwards;
+    }
+    @keyframes coinTossArc {
+      0%   { transform: translateY(0) rotateX(0deg) scale(1); opacity: 1; }
+      38%  { transform: translateY(-108px) rotateX(540deg) scale(1.18); opacity: 1; }
+      85%  { transform: translateY(22px) rotateX(1080deg) scale(0.55); opacity: 0.95; }
+      100% { transform: translateY(34px) rotateX(1260deg) scale(0.25); opacity: 0; }
+    }
+    .wish-coin-label {
+      position: relative; z-index: 3; font-size: 12.5px; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
   </style>
 </head>
 <body>
@@ -723,7 +822,27 @@
       <div class="home-grid">
         <!-- 左侧：上传岗位与简历 -->
         <div class="home-left">
-          <div class="card">
+          <div class="card wish-fountain-card">
+            <div class="trevi-bg" aria-hidden="true">
+              <svg class="trevi-svg" viewBox="0 0 520 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 76 H480 M60 62 H460 M195 62 L260 28 L325 62" stroke="rgba(246,211,138,0.45)" stroke-width="1.6"/>
+                <line x1="90" y1="76" x2="90" y2="220" stroke="rgba(246,211,138,0.35)" stroke-width="3"/>
+                <line x1="165" y1="76" x2="165" y2="220" stroke="rgba(246,211,138,0.4)" stroke-width="3"/>
+                <line x1="355" y1="76" x2="355" y2="220" stroke="rgba(246,211,138,0.4)" stroke-width="3"/>
+                <line x1="430" y1="76" x2="430" y2="220" stroke="rgba(246,211,138,0.35)" stroke-width="3"/>
+                <path d="M185 220 V140 A75 75 0 0 1 335 140 V220" stroke="rgba(246,211,138,0.65)" stroke-width="2.2" fill="rgba(246,211,138,0.04)"/>
+                <path d="M108 210 V152 A20 20 0 0 1 148 152 V210" stroke="rgba(246,211,138,0.35)" stroke-width="1.4"/>
+                <path d="M372 210 V152 A20 20 0 0 1 412 152 V210" stroke="rgba(246,211,138,0.35)" stroke-width="1.4"/>
+                <path d="M210 220 Q260 198 310 220" stroke="rgba(246,211,138,0.5)" stroke-width="1.6"/>
+                <path d="M80 250 Q170 232 260 245 Q350 232 440 250" stroke="rgba(246,211,138,0.4)" stroke-width="1.5"/>
+                <path class="water-stream" d="M260 175 Q225 220 212 315" stroke="rgba(125,211,252,0.75)" stroke-width="2" stroke-linecap="round"/>
+                <path class="water-stream" d="M260 175 Q295 220 308 315" stroke="rgba(125,211,252,0.75)" stroke-width="2" stroke-linecap="round"/>
+                <path class="water-stream slow" d="M260 195 Q245 245 242 320" stroke="rgba(246,211,138,0.7)" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="water-stream slow" d="M260 195 Q275 245 278 320" stroke="rgba(246,211,138,0.7)" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="water-stream slow" d="M128 210 Q145 258 156 315" stroke="rgba(125,211,252,0.5)" stroke-width="1.6" stroke-linecap="round"/>
+                <path class="water-stream slow" d="M392 210 Q375 258 364 315" stroke="rgba(125,211,252,0.5)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div class="step-header">
               <span class="step-tag">第 1 步</span>
               <h3 class="step-title">放入目标岗位</h3>
@@ -785,10 +904,16 @@
               <button class="btn btn-outline btn-sm" onclick="openResumeDrawer()">上传 / 编辑档案</button>
             </div>
 
-            <div class="mt-4">
-              <button id="startAnalyzeBtn" class="btn btn-primary btn-block" onclick="startFullAnalysis()">
-                ✨ 许愿并开始 AI 深度分析 →
+            <div class="fountain-pool-wrap" id="fountainPoolWrap">
+              <div class="fountain-pool-surface"></div>
+              <div class="pool-ripple r1"></div>
+              <div class="pool-ripple r2"></div>
+              <div class="pool-ripple r3"></div>
+              <button id="startAnalyzeBtn" class="wish-coin-btn" onclick="startFullAnalysis()" title="投币许愿，开启 AI 深度分析">
+                <span style="font-size:20px; line-height:1;">✦</span>
+                <span style="font-size:10.5px; margin-top:2px;">OFFER</span>
               </button>
+              <div class="wish-coin-label">抛入金币 · 许愿开始</div>
             </div>
 
             <div id="homeErrorBox" class="notice-box notice-err hidden"></div>
@@ -1780,8 +1905,17 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
         saveJSON(STORE_KEYS.HISTORY, historyRecords);
         refreshHeaderStatus();
 
-        openRecordResult(record, { loadingStage1: true, loadingStage2: true });
         runParallelStages(record, jdText, overrideCompany, overrideJobTitle);
+
+        const poolWrap = document.getElementById('fountainPoolWrap');
+        btn.classList.add('tossing');
+        setTimeout(() => { if (poolWrap) poolWrap.classList.add('splashing'); }, 620);
+
+        await new Promise(r => setTimeout(r, 1150));
+
+        btn.classList.remove('tossing');
+        if (poolWrap) poolWrap.classList.remove('splashing');
+        openRecordResult(record, { loadingStage1: !record.analysis?.jobAnalysis, loadingStage2: !record.analysis?.rewrites });
       } catch (err) {
         errBox.textContent = '启动失败：' + err.message; errBox.classList.remove('hidden');
       } finally { btn.disabled = false; }
