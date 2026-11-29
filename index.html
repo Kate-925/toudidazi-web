@@ -224,7 +224,11 @@
       font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px;
       color: var(--gold); margin-bottom: 4px; text-transform: uppercase;
     }
-    .speech-bubble { font-size: 13.8px; font-weight: 500; color: #E2E8F0; line-height: 1.55; }
+    .speech-bubble {
+      font-size: 13.8px; font-weight: 500; color: #E2E8F0; line-height: 1.55;
+      transition: opacity 0.3s ease, transform 0.3s var(--spring);
+    }
+    .speech-bubble.fading { opacity: 0; transform: translateY(-4px); }
 
     .hero-title {
       font-size: 31px; font-weight: 800; line-height: 1.32; margin: 0 0 20px;
@@ -1105,16 +1109,26 @@
     }
 
     const MASCOT_LINES = [
-      '对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，5 秒先出岗位排雷与打分，简历微调后台同步生成！',
+      '对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，先出岗位排雷与打分，简历微调后台同步生成！',
       '每一份认真改过的简历，都会在星光下收到回响 🌠',
       'Boss 截图直接 Ctrl+V 粘贴进来就行，最多一次贴 6 张长图 📋',
       '面试前别慌，点一下“一键面试清单”，高频追问我全帮你押好题了 🎯'
     ];
     let mascotIdx = 0;
+    let mascotTimer = null;
     function cycleMascotLine() {
-      mascotIdx = (mascotIdx + 1) % MASCOT_LINES.length;
-      document.getElementById('mascotBubble').textContent = MASCOT_LINES[mascotIdx];
+      const el = document.getElementById('mascotBubble');
+      if (!el) return;
+      el.classList.add('fading');
+      setTimeout(() => {
+        mascotIdx = (mascotIdx + 1) % MASCOT_LINES.length;
+        el.textContent = MASCOT_LINES[mascotIdx];
+        el.classList.remove('fading');
+      }, 260);
+      clearInterval(mascotTimer);
+      mascotTimer = setInterval(cycleMascotLine, 3000);
     }
+    mascotTimer = setInterval(cycleMascotLine, 3000);
 
     function showIsland(text, isDone = false) { if (isDone) showToast(text); }
     function hideIsland() {}
