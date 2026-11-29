@@ -3,34 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>offer · 投递搭子 — AI 求职助手</title>
+  <title>offer · 投递搭子 — 对着流星许愿拿 Offer</title>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <style>
     :root {
-      --bg: #0D111D;
-      --surface: rgba(255, 255, 255, 0.7);
-      --surface-solid: #FFFFFF;
-      --surface-soft: rgba(250, 248, 245, 0.65);
-      --ink: #18181B;
-      --text-muted: #52525B;
-      --highlight: #FEF08A;
-      --highlight-strong: #FACC15;
-      --accent-pink: #FECDD3;
-      --accent-blue: #BAE6FD;
-      --accent-mint: #A7F3D0;
-      --ok-bg: #DCFCE7;
-      --ok-text: #166534;
-      --warn-bg: #FEF3C7;
-      --warn-text: #92400E;
-      --danger-bg: #FEE2E2;
-      --danger-text: #991B1B;
-      --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-hard: 4px 4px 0px #18181B;
-      --shadow-sm: 2px 2px 0px #18181B;
-      --shadow-lg: 6px 6px 0px #18181B;
+      --bg: #070B16;
+      --glass: rgba(15, 23, 42, 0.52);
+      --glass-strong: rgba(15, 23, 42, 0.78);
+      --glass-soft: rgba(30, 41, 59, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --gold-border: rgba(246, 211, 138, 0.34);
+      --gold: #F6D38A;
+      --gold-strong: #F59E0B;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --ok-text: #6EE7B7;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-text: #FDE68A;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --danger-text: #FDA4AF;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --shadow-glass: 0 20px 50px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --spring: cubic-bezier(0.32, 0.72, 0, 1);
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -41,39 +38,39 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
       background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      color: var(--text);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* ===== Fast-Flowing Starry Sky Background ===== */
+    /* ===== Wishing Starry Sky Background ===== */
     .ambient-bg {
       position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-      background: radial-gradient(ellipse at 20% 20%, #1E294B 0%, #0E1324 52%, #070A13 100%);
+      background: radial-gradient(ellipse at 22% 18%, #1A2547 0%, #0C1226 52%, #050811 100%);
     }
     .nebula-layer {
       position: absolute; inset: -35%;
       background:
-        radial-gradient(circle at 22% 30%, rgba(99, 102, 241, 0.34), transparent 46%),
-        radial-gradient(circle at 78% 28%, rgba(236, 72, 153, 0.22), transparent 44%),
-        radial-gradient(circle at 52% 78%, rgba(56, 189, 248, 0.28), transparent 48%),
-        radial-gradient(circle at 65% 55%, rgba(250, 204, 21, 0.12), transparent 40%);
-      filter: blur(46px);
+        radial-gradient(circle at 22% 30%, rgba(99, 102, 241, 0.28), transparent 46%),
+        radial-gradient(circle at 78% 26%, rgba(236, 72, 153, 0.18), transparent 44%),
+        radial-gradient(circle at 52% 78%, rgba(56, 189, 248, 0.24), transparent 48%),
+        radial-gradient(circle at 66% 52%, rgba(246, 211, 138, 0.14), transparent 42%);
+      filter: blur(50px);
       will-change: transform;
-      animation: nebulaDrift 9s ease-in-out infinite alternate;
+      animation: nebulaDrift 10s ease-in-out infinite alternate;
     }
     @keyframes nebulaDrift {
       0%   { transform: translate(-6%, -5%) rotate(0deg) scale(1); }
-      50%  { transform: translate(7%, 4%) rotate(8deg) scale(1.12); }
-      100% { transform: translate(-4%, 8%) rotate(-6deg) scale(1.04); }
+      50%  { transform: translate(7%, 4%) rotate(7deg) scale(1.1); }
+      100% { transform: translate(-4%, 8%) rotate(-5deg) scale(1.04); }
     }
 
     .star-field {
       position: absolute; inset: -60% 0;
       will-change: transform;
-      animation: starStream 5s linear infinite;
+      animation: starStream 13s linear infinite;
     }
     @keyframes starStream {
       0%   { transform: translateY(0) translateX(0); }
@@ -85,33 +82,32 @@
       animation: starTwinkle ease-in-out infinite;
     }
     @keyframes starTwinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      0%, 100% { opacity: 0.22; transform: scale(0.8); }
       50%      { opacity: 1; transform: scale(1.35); }
     }
 
     .shooting-star {
       position: absolute; width: 120px; height: 2px;
-      background: linear-gradient(90deg, rgba(254, 240, 138, 0), rgba(254, 240, 138, 0.9), #FFF);
+      background: linear-gradient(90deg, rgba(246, 211, 138, 0), rgba(246, 211, 138, 0.92), #FFF);
       border-radius: 999px; opacity: 0;
       transform: rotate(-28deg);
       will-change: transform, opacity;
       animation: shootAcross 3s ease-in infinite;
     }
-    /* 流星头部的亮星点，增强许愿感 */
     .shooting-star::after {
       content: ''; position: absolute; right: 0; top: 50%;
       width: 5px; height: 5px; border-radius: 50%;
       background: #FFF; transform: translateY(-50%);
-      box-shadow: 0 0 10px 2px #FEF08A, 0 0 18px 4px rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 10px 2px #F6D38A, 0 0 20px 5px rgba(255, 255, 255, 0.85);
     }
-    .shooting-star.s1 { top: 8%;  left: 72%; width: 140px; animation-duration: 2.8s; animation-delay: 0.2s; }
-    .shooting-star.s2 { top: 22%; left: 90%; width: 100px; animation-duration: 3.4s; animation-delay: 1.1s; }
-    .shooting-star.s3 { top: 5%;  left: 45%; width: 150px; animation-duration: 2.6s; animation-delay: 1.9s; }
-    .shooting-star.s4 { top: 38%; left: 84%; width: 110px; animation-duration: 3.1s; animation-delay: 0.7s; }
+    .shooting-star.s1 { top: 8%;  left: 72%; width: 145px; animation-duration: 2.8s; animation-delay: 0.2s; }
+    .shooting-star.s2 { top: 22%; left: 90%; width: 105px; animation-duration: 3.4s; animation-delay: 1.1s; }
+    .shooting-star.s3 { top: 5%;  left: 45%; width: 155px; animation-duration: 2.6s; animation-delay: 1.9s; }
+    .shooting-star.s4 { top: 38%; left: 84%; width: 115px; animation-duration: 3.1s; animation-delay: 0.7s; }
     .shooting-star.s5 { top: 15%; left: 30%; width: 130px; animation-duration: 3.6s; animation-delay: 2.5s; }
     .shooting-star.s6 { top: 48%; left: 95%; width: 95px;  animation-duration: 2.9s; animation-delay: 1.5s; }
     .shooting-star.s7 { top: 28%; left: 58%; width: 125px; animation-duration: 3.3s; animation-delay: 2.9s; }
-    .shooting-star.s8 { top: 12%; left: 98%; width: 135px; animation-duration: 2.5s; animation-delay: 0.9s; }
+    .shooting-star.s8 { top: 12%; left: 98%; width: 140px; animation-duration: 2.5s; animation-delay: 0.9s; }
     @keyframes shootAcross {
       0%   { opacity: 0; transform: translate(0, 0) rotate(-28deg) scale(0.5); }
       10%  { opacity: 1; }
@@ -119,93 +115,71 @@
       100% { opacity: 0; transform: translate(-420px, 225px) rotate(-28deg) scale(1.1); }
     }
 
-    /* ===== iOS Dynamic Island ===== */
-    .dynamic-island {
-      position: fixed; top: 14px; left: 50%; z-index: 90;
-      transform: translateX(-50%) translateY(-90px) scale(0.85);
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      color: #FEF08A; padding: 10px 18px; border-radius: 999px;
-      border: 2px solid #FEF08A;
-      display: flex; align-items: center; gap: 10px;
-      font-size: 13px; font-weight: 700;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      opacity: 0; pointer-events: none;
-      transition: transform 0.5s var(--bounce), opacity 0.35s ease;
-      max-width: 92vw; white-space: nowrap;
-    }
-    .dynamic-island.show {
-      transform: translateX(-50%) translateY(0) scale(1);
-      opacity: 1; pointer-events: auto;
-    }
-    .island-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #FACC15;
-      box-shadow: 0 0 10px #FACC15; animation: islandPulse 1.1s infinite;
-    }
-    .island-dot.done { background: #34D399; box-shadow: 0 0 10px #34D399; animation: none; }
-    @keyframes islandPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
-
-    /* ===== Top Frosted Glass + Black Border Nav ===== */
+    /* ===== Top Liquid Glass Nav ===== */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border-bottom: 2px solid var(--ink);
+      background: rgba(9, 13, 26, 0.58);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid var(--glass-border);
     }
     .topbar-inner {
-      max-width: 1140px; margin: 0 auto; padding: 11px 20px;
+      max-width: 1140px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap;
     }
     .brand {
-      display: flex; align-items: center; gap: 9px;
-      font-weight: 900; font-size: 19px; letter-spacing: -0.4px; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 18px; letter-spacing: -0.3px; cursor: pointer; color: #FFF;
     }
     .brand-badge {
-      height: 31px; padding: 0 10px; border-radius: 9px;
-      background: var(--highlight-strong); color: var(--ink);
-      border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
-      display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 900;
-      transform: rotate(-3deg); transition: transform 0.25s var(--bounce);
+      height: 30px; padding: 0 11px; border-radius: 9px;
+      background: linear-gradient(135deg, #FEF08A, #F59E0B);
+      color: #0F172A; display: inline-flex; align-items: center;
+      font-size: 13px; font-weight: 900;
+      box-shadow: 0 0 16px rgba(246, 211, 138, 0.45);
+      transition: transform 0.25s var(--bounce);
     }
-    .brand:hover .brand-badge { transform: rotate(4deg) scale(1.06); }
+    .brand:hover .brand-badge { transform: scale(1.06); }
 
     .nav-links {
       display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-      background: rgba(250, 247, 240, 0.78); border: 1.5px solid var(--ink);
-      padding: 4px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border);
+      padding: 4px; border-radius: 14px;
     }
     .nav-btn {
-      border: 1.5px solid transparent; background: transparent; color: var(--text-muted);
-      font-size: 13.5px; font-weight: 700; padding: 6px 13px; border-radius: 9px;
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 10px;
       cursor: pointer; transition: all 0.2s var(--spring);
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .nav-btn:hover { color: var(--ink); background: rgba(254, 240, 138, 0.45); }
+    .nav-btn:hover { color: #FFF; background: rgba(255, 255, 255, 0.06); }
     .nav-btn.active {
-      background: var(--surface-solid); color: var(--ink); font-weight: 800;
-      border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
+      background: rgba(246, 211, 138, 0.14); color: var(--gold); font-weight: 700;
+      border-color: var(--gold-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill-btn {
-      border: 2px solid var(--ink); background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px); color: var(--ink);
-      font-size: 12.5px; font-weight: 800; padding: 6px 13px; border-radius: 999px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: transform 0.16s var(--spring), box-shadow 0.16s, background 0.16s;
+      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px); color: var(--text);
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.18s var(--spring);
     }
-    .pill-btn:hover { background: var(--highlight); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-    .pill-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-    .pill-btn.pro { background: linear-gradient(135deg, #FEF08A, #FDBA74); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); background: #A1A1AA; display: inline-block; }
-    .dot.ok { background: #10B981; }
-    .dot.warn { background: #F59E0B; }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: var(--gold-border); }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.pro {
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.22), rgba(245, 158, 11, 0.22));
+      border-color: var(--gold-border); color: var(--gold);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; display: inline-block; }
+    .dot.ok { background: #34D399; box-shadow: 0 0 8px #34D399; }
+    .dot.warn { background: #FBBF24; box-shadow: 0 0 8px #FBBF24; }
 
     /* ===== Layout & Views ===== */
-    .container { max-width: 1140px; margin: 0 auto; padding: 28px 20px 80px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 84px; }
     .view { display: none; animation: iosViewIn 0.34s var(--spring); }
     .view.active { display: block; }
     @keyframes iosViewIn {
@@ -220,187 +194,206 @@
       .home-right { order: 1; }
     }
 
-    /* ===== Mascot Banner ===== */
-    .journal-mascot-card {
+    /* ===== Starlight Wish Note Banner ===== */
+    .wish-banner {
       display: flex; align-items: center; gap: 16px;
-      background: var(--surface); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 2px solid var(--ink); border-radius: var(--radius-xl);
-      padding: 18px 20px; margin-bottom: 22px; box-shadow: var(--shadow-hard);
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.62), rgba(15, 23, 42, 0.48));
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--gold-border); border-radius: var(--radius-xl);
+      padding: 18px 20px; margin-bottom: 22px;
+      box-shadow: var(--shadow-glass), 0 0 28px rgba(246, 211, 138, 0.08);
       position: relative;
     }
-    .washi-tape {
-      position: absolute; top: -11px; left: 26px; width: 70px; height: 20px;
-      background: rgba(253, 224, 71, 0.92); border: 1.5px solid var(--ink);
-      border-radius: 3px; transform: rotate(-3deg); pointer-events: none;
-    }
-    .mascot-wrap {
-      width: 78px; height: 78px; flex-shrink: 0; cursor: pointer;
-      animation: gentleFloat 3.2s ease-in-out infinite;
+    .wish-orb-icon {
+      width: 58px; height: 58px; border-radius: 18px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(246, 211, 138, 0.22), rgba(245, 158, 11, 0.08));
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer;
+      box-shadow: 0 0 20px rgba(246, 211, 138, 0.2);
+      animation: gentleFloat 3.4s ease-in-out infinite;
       transition: transform 0.2s var(--bounce);
     }
-    .mascot-wrap:active { transform: scale(0.9); }
+    .wish-orb-icon:active { transform: scale(0.9); }
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-5px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
-    .speech-bubble {
-      background: #FEF9C3; border: 1.5px solid var(--ink);
-      border-radius: 14px; padding: 11px 14px; font-size: 13.5px; font-weight: 700;
-      color: var(--ink); flex: 1; line-height: 1.55; box-shadow: 2px 2px 0 var(--ink);
+    .wish-text-wrap { flex: 1; }
+    .wish-kicker {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px;
+      color: var(--gold); margin-bottom: 4px; text-transform: uppercase;
     }
+    .speech-bubble { font-size: 13.8px; font-weight: 500; color: #E2E8F0; line-height: 1.55; }
 
     .hero-title {
-      font-size: 30px; font-weight: 900; line-height: 1.32; margin: 0 0 20px;
-      letter-spacing: -0.5px; color: #FFFFFF;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      font-size: 31px; font-weight: 800; line-height: 1.32; margin: 0 0 20px;
+      letter-spacing: -0.5px; color: #FFF;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
     }
     .mark {
-      background: var(--highlight-strong); color: var(--ink);
-      padding: 0 6px; border-radius: 6px; text-shadow: none;
+      background: linear-gradient(90deg, #FEF08A, #F6D38A, #FDBA74);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
     .bento-list { display: grid; gap: 12px; }
     .value-card {
-      background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 2px solid var(--ink); border-radius: var(--radius-lg);
+      background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
       padding: 15px 18px; display: flex; gap: 14px; align-items: flex-start;
-      box-shadow: 3px 3px 0 var(--ink);
-      transition: transform 0.2s var(--spring), box-shadow 0.2s;
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.22s var(--spring), border-color 0.22s, background 0.22s;
     }
-    .value-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .value-card:hover {
+      transform: translateY(-2px); border-color: var(--gold-border);
+      background: rgba(20, 30, 54, 0.64);
+    }
     .value-num {
-      font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
-      background: var(--highlight); border: 1.5px solid var(--ink); color: var(--ink);
-      flex-shrink: 0; transform: rotate(-3deg);
+      font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+      background: rgba(246, 211, 138, 0.14); border: 1px solid var(--gold-border);
+      color: var(--gold); flex-shrink: 0;
     }
-    .value-card:nth-child(2) .value-num { background: var(--accent-pink); transform: rotate(2deg); }
-    .value-card:nth-child(3) .value-num { background: var(--accent-blue); transform: rotate(-2deg); }
-    .value-card:nth-child(4) .value-num { background: var(--accent-mint); transform: rotate(3deg); }
-    .value-card h4 { margin: 0 0 3px; font-size: 15px; font-weight: 800; }
+    .value-card h4 { margin: 0 0 3px; font-size: 15px; font-weight: 700; color: #FFF; }
     .value-card p { margin: 0; font-size: 13px; color: var(--text-muted); }
 
-    /* ===== Glass + Black Outline Cards & iOS Controls ===== */
+    /* ===== Liquid Glass Cards & Controls ===== */
     .card {
-      background: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 2px solid var(--ink); border-radius: var(--radius-xl);
-      padding: 24px; box-shadow: var(--shadow-hard);
+      background: var(--glass); backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
+      padding: 24px; box-shadow: var(--shadow-glass);
     }
     .sub-card {
-      background: var(--surface-soft); backdrop-filter: blur(12px);
-      border: 1.5px solid var(--ink); border-radius: var(--radius-lg);
-      padding: 15px 17px; margin-bottom: 12px;
-      transition: background 0.18s, transform 0.18s;
+      background: var(--glass-soft); backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+      padding: 16px 18px; margin-bottom: 12px;
+      transition: border-color 0.18s, background 0.18s;
     }
-    .sub-card:hover { background: rgba(255, 255, 255, 0.94); }
+    .sub-card:hover { border-color: rgba(255, 255, 255, 0.22); }
     .sub-card.highlight-box {
-      background: #FEF9C3;
-      border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+      background: linear-gradient(135deg, rgba(246, 211, 138, 0.12), rgba(15, 23, 42, 0.55));
+      border: 1px solid var(--gold-border);
+    }
+    .glass-quote-box {
+      font-size: 14.5px; background: rgba(7, 11, 22, 0.52);
+      padding: 13px 15px; border-radius: 12px;
+      border: 1px solid var(--glass-border); color: #F1F5F9; line-height: 1.8;
     }
 
     .step-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .step-tag {
-      font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 8px;
-      background: #FB7185; color: #FFF; border: 1.5px solid var(--ink);
-      box-shadow: 2px 2px 0 var(--ink); transform: rotate(-2deg);
+      font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: rgba(246, 211, 138, 0.16); color: var(--gold);
+      border: 1px solid var(--gold-border);
     }
-    .step-tag.s2 { background: var(--highlight-strong); color: var(--ink); transform: rotate(2deg); }
-    .step-title { font-weight: 900; font-size: 16px; margin: 0; }
+    .step-title { font-weight: 700; font-size: 16px; margin: 0; color: #FFF; }
 
-    /* iOS Sliding Segmented Control with Crisp Black Line */
+    /* iOS Sliding Segmented Control */
     .seg-tabs {
       position: relative; display: grid; grid-template-columns: repeat(2, 1fr);
-      background: rgba(255, 255, 255, 0.72); border: 2px solid var(--ink);
+      background: rgba(7, 11, 22, 0.55); border: 1px solid var(--glass-border);
       padding: 4px; border-radius: 14px; margin-bottom: 16px;
     }
     .seg-slider {
       position: absolute; top: 4px; left: 4px; bottom: 4px;
-      width: calc(50% - 4px); background: var(--highlight);
-      border: 1.5px solid var(--ink); border-radius: 9px;
-      box-shadow: 2px 2px 0 var(--ink);
+      width: calc(50% - 4px);
+      background: linear-gradient(135deg, rgba(246, 211, 138, 0.22), rgba(245, 158, 11, 0.14));
+      border: 1px solid var(--gold-border); border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       transition: transform 0.34s var(--spring); pointer-events: none;
     }
     .seg-tabs[data-active="text"] .seg-slider { transform: translateX(100%); }
     .seg-btn {
       position: relative; z-index: 1; border: none; background: transparent;
-      padding: 9px 6px; font-size: 13.5px; font-weight: 800; color: var(--text-muted);
-      border-radius: 9px; cursor: pointer; transition: color 0.2s;
+      padding: 9px 6px; font-size: 13.5px; font-weight: 600; color: var(--text-muted);
+      border-radius: 10px; cursor: pointer; transition: color 0.2s;
     }
-    .seg-btn.active { color: var(--ink); }
+    .seg-btn.active { color: var(--gold); font-weight: 700; }
 
     input[type="text"], input[type="email"], input[type="password"], textarea, select {
-      width: 100%; border: 2px solid var(--ink); border-radius: var(--radius-md);
-      padding: 10px 13px; font-size: 14px; font-family: inherit;
-      color: var(--ink); background: rgba(255, 255, 255, 0.92); outline: none;
-      transition: background 0.18s, box-shadow 0.18s;
+      width: 100%; border: 1px solid var(--glass-border); border-radius: var(--radius-md);
+      padding: 11px 14px; font-size: 14px; font-family: inherit;
+      color: #F8FAFC; background: rgba(7, 11, 22, 0.55); outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
     }
+    input::placeholder, textarea::placeholder { color: #64748B; }
     input:focus, textarea:focus, select:focus {
-      background: #FFF; box-shadow: 3px 3px 0 var(--highlight-strong);
+      background: rgba(7, 11, 22, 0.78); border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(246, 211, 138, 0.16);
     }
+    select option { background: #0F172A; color: #F8FAFC; }
     textarea { resize: vertical; min-height: 115px; }
 
     .btn {
-      border: 2px solid var(--ink); border-radius: var(--radius-md);
-      padding: 10px 18px; font-size: 14px; font-weight: 800; cursor: pointer;
+      border: 1px solid transparent; border-radius: var(--radius-md);
+      padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      box-shadow: 3px 3px 0 var(--ink);
-      transition: transform 0.14s var(--spring), box-shadow 0.14s, background 0.14s;
+      transition: transform 0.16s var(--spring), box-shadow 0.18s, background 0.18s, border-color 0.18s;
     }
-    .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-    .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-    .btn-primary { background: var(--ink); color: #FEF08A; }
-    .btn-primary:hover:not(:disabled) { background: #09090B; }
-    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; box-shadow: 1px 1px 0 var(--ink); }
-    .btn-outline { background: rgba(255, 255, 255, 0.94); color: var(--ink); }
-    .btn-outline:hover:not(:disabled) { background: var(--highlight); }
-    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); }
-    .btn-block { width: 100%; padding: 13px 18px; font-size: 15px; border-radius: 14px; }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #FEF08A 0%, #F6D38A 50%, #F59E0B 100%);
+      color: #0F172A;
+      box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 10px 30px -4px rgba(245, 158, 11, 0.65);
+      filter: brightness(1.04);
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.07); color: var(--text);
+      border-color: var(--glass-border);
+    }
+    .btn-outline:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); border-color: var(--gold-border); color: var(--gold); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-block { width: 100%; padding: 14px 18px; font-size: 15px; border-radius: 15px; }
 
     /* Dropzone */
     .dropzone {
-      border: 2px dashed var(--ink); border-radius: var(--radius-lg);
-      background: rgba(255, 255, 255, 0.72); padding: 22px 16px;
+      border: 1.5px dashed rgba(246, 211, 138, 0.35); border-radius: var(--radius-lg);
+      background: rgba(7, 11, 22, 0.38); padding: 24px 16px;
       text-align: center; cursor: pointer;
       transition: all 0.2s var(--spring);
     }
     .dropzone:hover, .dropzone.dragover {
-      background: #FEF9C3; box-shadow: 3px 3px 0 var(--ink);
-      transform: translate(-1px, -1px);
+      background: rgba(246, 211, 138, 0.08); border-color: var(--gold);
+      transform: scale(1.008);
     }
     .img-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 14px; }
     .img-thumb-card {
-      position: relative; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden;
-      background: #FFF; aspect-ratio: 4 / 5; box-shadow: 2px 2px 0 var(--ink);
+      position: relative; border: 1px solid var(--gold-border); border-radius: 12px; overflow: hidden;
+      background: #0F172A; aspect-ratio: 4 / 5;
     }
     .img-thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .img-thumb-badge {
-      position: absolute; left: 5px; bottom: 5px; background: var(--highlight);
-      border: 1.5px solid var(--ink); color: var(--ink); font-size: 10.5px; font-weight: 800;
-      padding: 1px 6px; border-radius: 6px;
+      position: absolute; left: 6px; bottom: 6px; background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px); color: var(--gold); font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; border: 1px solid var(--gold-border);
     }
     .img-thumb-del {
-      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
-      border: 1.5px solid var(--ink); background: #FFF; color: var(--ink);
-      font-size: 13px; font-weight: 900; cursor: pointer;
+      position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: rgba(15, 23, 42, 0.85); color: #FFF;
+      font-size: 13px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .img-thumb-del:hover { background: #FB7185; color: #FFF; }
+    .img-thumb-del:hover { background: #F43F5E; }
 
     .resume-strip {
-      background: rgba(255, 255, 255, 0.76); border: 2px solid var(--ink);
-      border-radius: var(--radius-lg); padding: 13px 15px;
+      background: rgba(7, 11, 22, 0.42); border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg); padding: 14px 16px;
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap;
     }
 
     .notice-box {
-      border-radius: var(--radius-md); border: 2px solid var(--ink);
-      padding: 10px 13px; font-size: 13px; margin-top: 10px;
-      display: flex; align-items: flex-start; gap: 8px; font-weight: 600;
-      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: var(--radius-md); border: 1px solid var(--glass-border);
+      padding: 11px 14px; font-size: 13px; margin-top: 10px;
+      display: flex; align-items: flex-start; gap: 8px; font-weight: 500;
     }
-    .notice-warn { background: var(--warn-bg); color: var(--warn-text); }
-    .notice-ok { background: var(--ok-bg); color: var(--ok-text); }
-    .notice-err { background: var(--danger-bg); color: var(--danger-text); }
+    .notice-warn { background: var(--warn-bg); color: var(--warn-text); border-color: rgba(245, 158, 11, 0.35); }
+    .notice-ok { background: var(--ok-bg); color: var(--ok-text); border-color: rgba(16, 185, 129, 0.35); }
+    .notice-err { background: var(--danger-bg); color: var(--danger-text); border-color: rgba(244, 63, 94, 0.35); }
     .hidden { display: none !important; }
 
     /* ===== Result View ===== */
@@ -408,129 +401,142 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .result-topbar h2 { color: #FFFFFF; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
     .score-card {
-      position: relative; overflow: hidden; background: var(--surface);
-      backdrop-filter: blur(22px); border: 2px solid var(--ink);
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(20, 30, 56, 0.68), rgba(15, 23, 42, 0.56));
+      backdrop-filter: blur(26px); border: 1px solid var(--gold-border);
       border-radius: var(--radius-xl); padding: 24px 26px;
       display: flex; gap: 24px; align-items: center; flex-wrap: wrap;
-      margin-bottom: 16px; box-shadow: var(--shadow-hard);
+      margin-bottom: 16px; box-shadow: var(--shadow-glass);
     }
     .score-ring-wrap {
-      position: relative; width: 96px; height: 96px; flex-shrink: 0;
+      position: relative; width: 98px; height: 98px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
-    .score-ring-wrap svg { transform: rotate(-90deg); width: 96px; height: 96px; }
+    .score-ring-wrap svg { transform: rotate(-90deg); width: 98px; height: 98px; }
     .score-ring-center {
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center;
     }
-    .score-ring-center strong { font-size: 28px; line-height: 1; font-weight: 900; }
-    .score-ring-center span { font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .score-ring-center strong { font-size: 28px; line-height: 1; font-weight: 800; color: #FFF; }
+    .score-ring-center span { font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-top: 3px; }
 
+    /* Gold Foil Glowing Stamp */
     .verdict-stamp {
-      position: absolute; right: 24px; top: 20px; padding: 6px 14px;
-      border-radius: 10px; border: 3px double currentColor; font-size: 15.5px;
-      font-weight: 900; letter-spacing: 1px; transform: rotate(-9deg);
-      pointer-events: none; opacity: 0; background: rgba(255, 255, 255, 0.92);
+      position: absolute; right: 24px; top: 20px; padding: 6px 15px;
+      border-radius: 12px; border: 2px double currentColor; font-size: 15px;
+      font-weight: 800; letter-spacing: 1.5px; transform: rotate(-9deg);
+      pointer-events: none; opacity: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
     }
-    .verdict-stamp.stamp-go { color: #059669; }
-    .verdict-stamp.stamp-try { color: #D97706; }
-    .verdict-stamp.stamp-wait { color: #DC2626; }
+    .verdict-stamp.stamp-go { color: #6EE7B7; box-shadow: 0 0 20px rgba(110, 231, 183, 0.25); }
+    .verdict-stamp.stamp-try { color: var(--gold); box-shadow: 0 0 20px rgba(246, 211, 138, 0.28); }
+    .verdict-stamp.stamp-wait { color: #FDA4AF; box-shadow: 0 0 20px rgba(253, 164, 175, 0.25); }
     .verdict-stamp.animate { animation: stampSlam 0.5s var(--bounce) forwards; }
     @keyframes stampSlam {
-      0% { opacity: 0; transform: scale(2.2) rotate(-20deg); }
+      0% { opacity: 0; transform: scale(2.1) rotate(-20deg); }
       100% { opacity: 0.96; transform: scale(1) rotate(-9deg); }
     }
     @media (max-width: 640px) { .verdict-stamp { position: static; display: inline-block; margin-top: 8px; } }
 
     .score-bar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 680px) { .score-bar-grid { grid-template-columns: 1fr; } }
-    .score-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 13.5px; }
-    .score-bar-track { height: 10px; background: rgba(255, 255, 255, 0.7); border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; margin-bottom: 5px; }
-    .score-bar-fill { height: 100%; border-right: 1.5px solid var(--ink); border-radius: 999px; transition: width 0.8s var(--spring); }
+    .score-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 13.5px; }
+    .score-bar-track { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+    .score-bar-fill { height: 100%; border-radius: 999px; transition: width 0.8s var(--spring); }
 
-    .result-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .result-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--glass-border);
+      padding: 5px; border-radius: 16px; backdrop-filter: blur(16px);
+    }
     .rtab {
-      border: 2px solid var(--ink); background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
-      color: var(--ink); font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 12px;
-      cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: all 0.16s var(--spring);
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 12px;
+      cursor: pointer; transition: all 0.2s var(--spring);
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .rtab:hover { background: var(--highlight); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-    .rtab.active { background: var(--highlight-strong); color: var(--ink); transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
-    .tab-pill-status {
-      font-size: 10.5px; padding: 1px 6px; border-radius: 999px; font-weight: 800; border: 1px solid var(--ink);
+    .rtab:hover { color: #FFF; }
+    .rtab.active {
+      background: rgba(246, 211, 138, 0.16); color: var(--gold); font-weight: 700;
+      border-color: var(--gold-border);
     }
-    .tab-pill-status.loading { background: #FDBA74; color: var(--ink); animation: islandPulse 1.2s infinite; }
-    .tab-pill-status.ready { background: #6EE7B7; color: var(--ink); }
+    .tab-pill-status { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; font-weight: 700; }
+    .tab-pill-status.loading { background: rgba(245, 158, 11, 0.22); color: #FDE68A; animation: pulseSoft 1.2s infinite; }
+    .tab-pill-status.ready { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+    @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
     .loading-panel {
-      padding: 34px 20px; text-align: center;
-      background: #FEF9C3; border-radius: var(--radius-lg);
-      border: 2px dashed var(--ink);
+      padding: 36px 20px; text-align: center;
+      background: rgba(15, 23, 42, 0.45); border-radius: var(--radius-lg);
+      border: 1px dashed var(--gold-border);
     }
     .skeleton-line {
-      height: 12px; border-radius: 999px; margin: 10px auto; max-width: 380px;
-      background: linear-gradient(90deg, rgba(24,24,27,0.06) 25%, rgba(24,24,27,0.14) 50%, rgba(24,24,27,0.06) 75%);
-      background-size: 800px 100%; animation: shimmer 1.4s infinite linear;
+      height: 11px; border-radius: 999px; margin: 10px auto; max-width: 380px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(246,211,138,0.16) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 800px 100%; animation: shimmer 1.5s infinite linear;
     }
     @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
 
     .jd-card {
-      background: var(--surface); backdrop-filter: blur(18px);
-      border: 2px solid var(--ink); border-radius: var(--radius-lg);
-      padding: 15px 18px; margin-bottom: 16px; box-shadow: 3px 3px 0 var(--ink);
+      background: var(--glass); backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+      padding: 15px 18px; margin-bottom: 16px; box-shadow: var(--shadow-glass);
     }
     .jd-body {
-      margin-top: 10px; padding: 13px 15px; background: rgba(255, 255, 255, 0.85);
-      border: 1.5px dashed var(--ink); border-radius: var(--radius-md);
-      font-size: 13.5px; white-space: pre-wrap; max-height: 200px; overflow-y: auto; color: #3F3F46;
+      margin-top: 10px; padding: 13px 15px; background: rgba(7, 11, 22, 0.52);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-md);
+      font-size: 13.5px; white-space: pre-wrap; max-height: 200px; overflow-y: auto; color: #CBD5E1;
     }
 
     .pitch-box {
-      margin-top: 12px; padding: 13px 15px; background: #E0F2FE;
-      border: 1.5px solid var(--ink); border-left: 5px solid var(--ink); border-radius: 10px;
+      margin-top: 12px; padding: 14px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22); border-left: 3.5px solid #38BDF8;
+      border-radius: 12px;
     }
     .tag {
-      display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 9px;
-      border-radius: 999px; border: 1.5px solid var(--ink); background: #FFF; color: var(--ink);
+      display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px;
+      border-radius: 999px; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08); color: #E2E8F0;
     }
-    .tag.yellow { background: var(--highlight); }
-    .tag.green { background: var(--ok-bg); color: var(--ok-text); }
-    .tag.red { background: var(--danger-bg); color: var(--danger-text); }
-    .tag.amber { background: var(--warn-bg); color: var(--warn-text); }
+    .tag.yellow { background: rgba(246, 211, 138, 0.16); color: var(--gold); border-color: var(--gold-border); }
+    .tag.green { background: var(--ok-bg); color: var(--ok-text); border-color: rgba(16, 185, 129, 0.35); }
+    .tag.red { background: var(--danger-bg); color: var(--danger-text); border-color: rgba(244, 63, 94, 0.35); }
+    .tag.amber { background: var(--warn-bg); color: var(--warn-text); border-color: rgba(245, 158, 11, 0.35); }
 
     .edit-pill {
-      display: inline-block; background: #FFEDD5; border: 1.5px dashed #EA580C;
-      color: #C2410C; font-weight: 800; padding: 1px 7px; border-radius: 6px;
+      display: inline-block; background: rgba(245, 158, 11, 0.18);
+      border: 1px dashed var(--gold); color: var(--gold);
+      font-weight: 700; padding: 1px 7px; border-radius: 6px;
       margin: 0 2px; cursor: text; outline: none;
     }
-    .edit-pill:focus { background: #FED7AA; border-style: solid; }
+    .edit-pill:focus { background: rgba(245, 158, 11, 0.3); border-style: solid; }
 
     .exp-chip-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     @media (max-width: 480px) { .exp-chip-group { grid-template-columns: repeat(2, 1fr); } }
     .exp-chip {
-      border: 2px solid var(--ink); background: #FFF; color: var(--ink);
-      padding: 8px 6px; border-radius: 999px; font-size: 13px; font-weight: 800;
-      cursor: pointer; text-align: center; box-shadow: 2px 2px 0 var(--ink);
-      transition: all 0.14s var(--spring);
+      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); color: var(--text);
+      padding: 9px 6px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-align: center; transition: all 0.16s var(--spring);
     }
-    .exp-chip:hover { background: var(--highlight); }
-    .exp-chip.active { background: var(--ink); color: #FEF08A; transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .exp-chip:hover { border-color: var(--gold-border); }
+    .exp-chip.active {
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.24), rgba(245, 158, 11, 0.18));
+      color: var(--gold); border-color: var(--gold);
+    }
 
-    /* ===== iOS Modals & Drawers with Black Outlines ===== */
+    /* ===== iOS Dark Glass Modals & Drawers ===== */
     .overlay {
-      position: fixed; inset: 0; background: rgba(7, 10, 19, 0.62);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.65);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .overlay.open { display: flex; }
     .modal {
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(24px);
-      border: 2.5px solid var(--ink); border-radius: 24px;
+      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(28px);
+      border: 1px solid var(--gold-border); border-radius: 26px;
       width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
-      padding: 24px; box-shadow: var(--shadow-lg);
+      padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       animation: iosSheetUp 0.34s var(--spring);
     }
     @keyframes iosSheetUp {
@@ -539,59 +545,57 @@
     }
     .sheet-handle {
       width: 38px; height: 4px; border-radius: 999px;
-      background: rgba(24, 24, 27, 0.2); margin: -8px auto 16px;
+      background: rgba(255, 255, 255, 0.22); margin: -8px auto 16px;
     }
 
     .drawer-overlay {
-      position: fixed; inset: 0; background: rgba(7, 10, 19, 0.56);
-      backdrop-filter: blur(6px); z-index: 60; display: none; justify-content: flex-end;
+      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.6);
+      backdrop-filter: blur(8px); z-index: 60; display: none; justify-content: flex-end;
     }
     .drawer-overlay.open { display: flex; }
     .drawer {
-      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(24px);
-      border-left: 2.5px solid var(--ink);
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(28px);
+      border-left: 1px solid var(--glass-border);
       width: 100%; max-width: 490px; height: 100%; overflow-y: auto;
       padding: 24px; animation: slideLeft 0.32s var(--spring);
     }
     @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
     .form-row { margin-bottom: 14px; }
-    .form-row label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .form-row label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #CBD5E1; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .spinner {
-      width: 14px; height: 14px; border: 2px solid rgba(254,240,138,0.35);
-      border-top-color: #FEF08A; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
+      width: 14px; height: 14px; border: 2px solid rgba(15, 23, 42, 0.25);
+      border-top-color: #0F172A; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
     }
-    .spinner.dark { border-color: rgba(24,24,27,0.18); border-top-color: var(--ink); }
+    .spinner.light { border-color: rgba(246, 211, 138, 0.25); border-top-color: var(--gold); }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .toast {
       position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: var(--ink); color: #FEF08A; border: 2px solid var(--ink);
-      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(16px);
+      color: var(--gold); border: 1px solid var(--gold-border);
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
       opacity: 0; pointer-events: none; transition: all 0.3s var(--spring); z-index: 100;
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .history-item {
-      background: var(--surface); backdrop-filter: blur(16px);
-      border: 2px solid var(--ink); border-radius: var(--radius-lg);
+      background: var(--glass); backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
       padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: center;
-      justify-content: space-between; gap: 14px; flex-wrap: wrap; box-shadow: 3px 3px 0 var(--ink);
+      justify-content: space-between; gap: 14px; flex-wrap: wrap; box-shadow: var(--shadow-glass);
     }
     .todo-item {
-      display: flex; align-items: flex-start; gap: 10px; padding: 10px 13px;
-      background: rgba(255, 255, 255, 0.9); border: 1.5px solid var(--ink);
-      border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; box-shadow: 2px 2px 0 var(--ink);
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+      background: rgba(7, 11, 22, 0.48); border: 1px solid var(--glass-border);
+      border-radius: 12px; margin-bottom: 8px; font-size: 13.5px;
     }
-    .todo-item input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--ink); }
+    .todo-item input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--gold-strong); }
     .todo-item.done span { text-decoration: line-through; color: var(--text-muted); }
-
-    #view-history h2 { color: #FFFFFF; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
-    #view-history .flex-between > div > p { color: rgba(255, 255, 255, 0.78); }
 
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 14px; } .mt-4 { margin-top: 20px; } .mb-2 { margin-bottom: 8px; }
@@ -600,7 +604,7 @@
 </head>
 <body>
 
-  <!-- Fast-Flowing Starry Sky Background -->
+  <!-- Wishing Starry Sky Background -->
   <div class="ambient-bg" id="starryBg" aria-hidden="true">
     <div class="nebula-layer"></div>
     <div class="star-field" id="starField"></div>
@@ -613,7 +617,6 @@
     <div class="shooting-star s7"></div>
     <div class="shooting-star s8"></div>
   </div>
-
 
   <!-- Top Navigation -->
   <header class="topbar">
@@ -648,42 +651,24 @@
     <section id="view-home" class="view active">
       <div class="home-grid">
         <div class="home-left">
-          <div class="journal-mascot-card">
-            <div class="washi-tape"></div>
-            <div class="mascot-wrap" onclick="cycleMascotLine()" title="点我换一句鼓励">
-              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="50" cy="52" r="42" fill="#FEF08A" stroke="#18181B" stroke-width="2.5"/>
-                <path d="M23 37 L15 16 L38 25 Z" fill="#FDBA74" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M77 37 L85 16 L62 25 Z" fill="#FDBA74" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
-                <ellipse cx="50" cy="54" rx="29" ry="25" fill="#FFF7ED" stroke="#18181B" stroke-width="2.5"/>
-                <path d="M24 42 Q50 33 76 42" stroke="#FB7185" stroke-width="5.5" stroke-linecap="round"/>
-                <circle cx="39" cy="52" r="3.8" fill="#18181B">
-                  <animate attributeName="ry" values="3.8;3.8;0.4;3.8" dur="3.6s" repeatCount="indefinite"/>
-                </circle>
-                <circle cx="61" cy="52" r="3.8" fill="#18181B">
-                  <animate attributeName="ry" values="3.8;3.8;0.4;3.8" dur="3.6s" repeatCount="indefinite"/>
-                </circle>
-                <ellipse cx="31" cy="58" rx="4.5" ry="2.4" fill="#FB7185" opacity="0.65"/>
-                <ellipse cx="69" cy="58" rx="4.5" ry="2.4" fill="#FB7185" opacity="0.65"/>
-                <ellipse cx="50" cy="57" rx="3.2" ry="2.2" fill="#18181B"/>
-                <path d="M45 62 Q50 66 55 62" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="67" y="68" width="17" height="17" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
-                <path d="M84 72 H88.5 A2.8 2.8 0 0 1 88.5 79 H84" stroke="#18181B" stroke-width="2.2"/>
-              </svg>
-            </div>
-            <div class="speech-bubble" id="mascotBubble">
-              夜深还在改简历呀 ✨ 把 JD 甩给我，先出岗位排雷和打分，简历微调后台同步爆肝！
+          <div class="wish-banner">
+            <div class="wish-orb-icon" onclick="cycleMascotLine()" title="点我许个拿 Offer 的愿">🌠</div>
+            <div class="wish-text-wrap">
+              <div class="wish-kicker">✨ Starlight Offer Wish</div>
+              <div class="speech-bubble" id="mascotBubble">
+                对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，5 秒先出岗位排雷与打分，简历微调后台同步生成！
+              </div>
             </div>
           </div>
 
-          <h1 class="hero-title">上传招聘截图或粘贴 JD<br/><span class="mark">秒出岗位排雷、改简历与自我介绍</span></h1>
+          <h1 class="hero-title">上传招聘截图或粘贴 JD<br/><span class="mark">对着流星许愿，接住你的心仪 Offer</span></h1>
 
           <div class="bento-list">
             <div class="value-card">
               <span class="value-num">01</span>
               <div>
-                <h4>先出结果先看 · 4 维度匹配度盖章</h4>
-                <p>点击分析立刻跳转，5 秒先出 JD 痛点拆解与 0–100 分环形打分，灵动岛实时报进度。</p>
+                <h4>先出结果先看 · 4 维度匹配度烫金盖章</h4>
+                <p>点击分析立刻跳转，5 秒先出 JD 痛点拆解与 0–100 分环形打分，不用盯着转圈干等。</p>
               </div>
             </div>
             <div class="value-card">
@@ -726,7 +711,7 @@
             <div id="input-img">
               <div id="imgDropzone" class="dropzone" onclick="document.getElementById('jobImgFile').click()">
                 <div style="font-size:26px; margin-bottom:4px;">📋</div>
-                <div style="font-weight:800; font-size:14px;">点击上传招聘截图（支持多选），或直接 Ctrl+V 粘贴</div>
+                <div style="font-weight:700; font-size:14px;">点击上传招聘截图（支持多选），或直接 Ctrl+V 粘贴</div>
                 <div class="text-sm mt-2">Boss / 猎聘 / 智联 / 官网长图均可，最多 6 张，识图不扣次数</div>
                 <div id="jobImgGallery" class="img-gallery hidden"></div>
                 <input type="file" id="jobImgFile" accept="image/*" multiple class="hidden" onchange="handleJobImgFiles(event)" />
@@ -758,16 +743,16 @@
               <textarea id="manualJdTextarea" rows="6" placeholder="直接把职位名称、公司名、岗位职责和任职要求粘贴到这里..."></textarea>
             </div>
 
-            <hr style="border:none; border-top:2px dashed rgba(24,24,27,0.2); margin:20px 0;" />
+            <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
 
             <div class="step-header">
-              <span class="step-tag s2">第 2 步</span>
+              <span class="step-tag">第 2 步</span>
               <h3 class="step-title">确认你的简历与求职阶段（必选）</h3>
             </div>
 
             <div class="resume-strip">
               <div style="flex:1; min-width:200px;">
-                <div id="homeResumeName" style="font-weight:800; font-size:14px;">尚未上传简历（支持 PDF / DOCX / TXT / 图片）</div>
+                <div id="homeResumeName" style="font-weight:700; font-size:14px;">尚未上传简历（支持 PDF / DOCX / TXT / 图片）</div>
                 <div id="homePrefSummary" class="text-sm">点击右侧上传简历并必选当前求职阶段 / 工作年限</div>
               </div>
               <button class="btn btn-outline btn-sm" onclick="openResumeDrawer()">上传 / 编辑档案</button>
@@ -775,7 +760,7 @@
 
             <div class="mt-4">
               <button id="startAnalyzeBtn" class="btn btn-primary btn-block" onclick="startFullAnalysis()">
-                🚀 开始 AI 深度分析 →
+                ✨ 许愿并开始 AI 深度分析 →
               </button>
             </div>
 
@@ -790,10 +775,10 @@
       <div class="result-topbar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-outline btn-sm" onclick="switchView('home')">← 录入新岗位</button>
-          <h2 id="resHeaderTitle" style="margin:0; font-size:20px; font-weight:900;">岗位分析中...</h2>
+          <h2 id="resHeaderTitle" style="margin:0; font-size:20px; font-weight:800; color:#FFF;">岗位分析中...</h2>
           <span id="resStatusBadge" class="tag yellow">待投递</span>
         </div>
-        <select id="resStatusSelect" style="width:auto; padding:6px 12px; font-size:13px;" onchange="updateCurrentRecordStatus(this.value)">
+        <select id="resStatusSelect" style="width:auto; padding:7px 12px; font-size:13px;" onchange="updateCurrentRecordStatus(this.value)">
           <option value="待投递">状态：待投递</option>
           <option value="已投递">状态：已投递</option>
           <option value="已约面">状态：已约面</option>
@@ -804,8 +789,8 @@
       <div class="score-card">
         <div class="score-ring-wrap">
           <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="42" fill="#FEF9C3" stroke="rgba(24,24,27,0.12)" stroke-width="7"/>
-            <circle id="scoreRingArc" cx="50" cy="50" r="42" fill="none" stroke="#18181B" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.32, 0.72, 0, 1);"/>
+            <circle cx="50" cy="50" r="42" fill="rgba(7, 11, 22, 0.5)" stroke="rgba(255,255,255,0.12)" stroke-width="7"/>
+            <circle id="scoreRingArc" cx="50" cy="50" r="42" fill="none" stroke="#F6D38A" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.32, 0.72, 0, 1);"/>
           </svg>
           <div class="score-ring-center">
             <strong id="resMatchScore">--</strong>
@@ -815,9 +800,9 @@
         <div style="flex:1; min-width:240px; padding-right:100px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <span id="resVerdictTag" class="tag yellow">拆解中...</span>
-            <strong id="resSummary" style="font-size:16px;">正在扫描岗位核心痛点，请稍候...</strong>
+            <strong id="resSummary" style="font-size:16px; color:#FFF;">正在扫描岗位核心痛点，请稍候...</strong>
           </div>
-          <div id="resProsCons" class="text-sm" style="color:var(--ink); line-height:1.75;"></div>
+          <div id="resProsCons" class="text-sm" style="color:#E2E8F0; line-height:1.75;"></div>
         </div>
         <div id="resStampBadge" class="verdict-stamp stamp-go">稳了 · 冲</div>
       </div>
@@ -836,7 +821,7 @@
         </div>
         <div id="resJdBody" class="jd-body hidden"></div>
 
-        <div id="resJdEditBox" class="hidden mt-3" style="padding-top:12px; border-top:1.5px dashed rgba(24,24,27,0.2);">
+        <div id="resJdEditBox" class="hidden mt-3" style="padding-top:12px; border-top:1px solid var(--glass-border);">
           <div class="grid-2 mb-2">
             <input type="text" id="editResCompany" placeholder="修正公司名" />
             <input type="text" id="editResJobTitle" placeholder="修正岗位名" />
@@ -872,20 +857,20 @@
       <div id="rtab-resume" class="card hidden">
         <div id="resumeTabLoading" class="loading-panel hidden">
           <div style="font-size:30px; margin-bottom:6px;">✍️</div>
-          <div style="font-weight:800; font-size:15px;">正在结合 JD 逐段改写你的简历 + 写面试口语范本...</div>
-          <div class="text-sm mt-2">可以先去「1. 岗位解析」看打分，这边好了顶部灵动岛会提醒你</div>
+          <div style="font-weight:700; font-size:15px; color:var(--gold);">正在结合 JD 逐段改写你的简历 + 写面试口语范本...</div>
+          <div class="text-sm mt-2">可以先去「1. 岗位解析」看打分，这边好了标签会亮绿灯</div>
           <div class="skeleton-line" style="width:70%;"></div>
           <div class="skeleton-line" style="width:52%;"></div>
         </div>
         <div id="resumeTabBody">
-          <h3 style="margin:0 0 12px; font-size:15.5px; font-weight:900;">一、经历排序与取舍建议</h3>
+          <h3 style="margin:0 0 12px; font-size:15.5px; font-weight:800; color:var(--gold);">一、经历排序与取舍建议</h3>
           <div id="resumeOrderBox" class="sub-card"></div>
 
-          <h3 style="margin:20px 0 12px; font-size:15.5px; font-weight:900;">二、原简历改写对比 & 面试怎么讲</h3>
+          <h3 style="margin:20px 0 12px; font-size:15.5px; font-weight:800; color:var(--gold);">二、原简历改写对比 & 面试怎么讲</h3>
           <div id="rewritesList"></div>
 
           <div class="flex-between" style="margin:22px 0 12px;">
-            <h3 style="margin:0; font-size:15.5px; font-weight:900;">三、相关经历填空式写法示范</h3>
+            <h3 style="margin:0; font-size:15.5px; font-weight:800; color:var(--gold);">三、相关经历填空式写法示范</h3>
             <div style="display:flex; gap:6px;">
               <button class="btn btn-primary btn-sm" id="tplWorkBtn" onclick="switchTemplateType('work')">按工作经历</button>
               <button class="btn btn-outline btn-sm" id="tplProjBtn" onclick="switchTemplateType('project')">按项目经历</button>
@@ -898,7 +883,7 @@
       <div id="rtab-selfIntro" class="card hidden">
         <div id="selfIntroTabLoading" class="loading-panel hidden">
           <div style="font-size:30px; margin-bottom:6px;">🎤</div>
-          <div style="font-weight:800; font-size:15px;">正在基于优化后的简历定制 1.5 分钟面试自我介绍...</div>
+          <div style="font-weight:700; font-size:15px; color:var(--gold);">正在基于优化后的简历定制 1.5 分钟面试自我介绍...</div>
           <div class="skeleton-line" style="width:65%;"></div>
           <div class="skeleton-line" style="width:46%;"></div>
         </div>
@@ -912,8 +897,8 @@
           <button class="btn btn-primary" onclick="generateEmbeddedInterview()">✨ 一键生成专属面试清单</button>
         </div>
         <div id="embeddedInterviewLoading" class="loading-panel hidden">
-          <div class="spinner dark" style="width:22px;height:22px;margin-bottom:10px;"></div>
-          <div id="embeddedInterviewLoadingText" style="font-weight:800;">正在结合简历与 JD 拆解面试必考追问...</div>
+          <div class="spinner light" style="width:22px;height:22px;margin-bottom:10px;"></div>
+          <div id="embeddedInterviewLoadingText" style="font-weight:700; color:var(--gold);">正在结合简历与 JD 拆解面试必考追问...</div>
         </div>
         <div id="embeddedInterviewContent" class="hidden"></div>
       </div>
@@ -927,8 +912,8 @@
         </div>
         <p class="text-sm" style="margin:4px 0 14px;">提示：若显示的是简称，建议改成工商全称后调研，结果更准确。</p>
         <div id="embeddedResearchLoading" class="loading-panel hidden">
-          <div class="spinner dark" style="width:22px;height:22px;margin-bottom:10px;"></div>
-          <div id="embeddedResearchLoadingText" style="font-weight:800;">正在调研公司业务基本盘、风控口碑与近期动态...</div>
+          <div class="spinner light" style="width:22px;height:22px;margin-bottom:10px;"></div>
+          <div id="embeddedResearchLoadingText" style="font-weight:700; color:var(--gold);">正在调研公司业务基本盘、风控口碑与近期动态...</div>
         </div>
         <div id="embeddedResearchContent" class="hidden"></div>
       </div>
@@ -938,7 +923,7 @@
     <section id="view-interview" class="view">
       <div class="card" style="max-width:840px; margin:0 auto;">
         <span class="tag yellow">独立快捷入口</span>
-        <h2 style="margin:8px 0 4px; font-weight:900;">面试准备清单生成器</h2>
+        <h2 style="margin:8px 0 4px; font-weight:800;">面试准备清单生成器</h2>
         <p class="text-sm" style="margin:0 0 16px;">临时约到面试？粘贴岗位 JD，快速生成岗位重点、高频追问与待办清单。</p>
         <div class="grid-2">
           <div class="form-row"><label>公司名称（选填）</label><input type="text" id="soloIntCompany" placeholder="如：字节跳动" /></div>
@@ -946,15 +931,15 @@
         </div>
         <div class="form-row"><label>岗位描述（JD）*</label><textarea id="soloIntJd" rows="5" placeholder="粘贴你要面试的岗位职责与任职要求..."></textarea></div>
         <div class="flex-between">
-          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; cursor:pointer;">
-            <input type="checkbox" id="soloIntUseResume" checked style="width:15px;height:15px;accent-color:var(--ink);" />
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer; color:#CBD5E1;">
+            <input type="checkbox" id="soloIntUseResume" checked style="width:15px;height:15px;accent-color:var(--gold-strong);" />
             结合我的求职档案定制问题
           </label>
           <button class="btn btn-primary" onclick="runSoloInterview()">✨ 生成面试清单</button>
         </div>
         <div id="soloIntLoading" class="loading-panel mt-3 hidden">
-          <div class="spinner dark" style="width:22px;height:22px;margin-bottom:10px;"></div>
-          <div id="soloIntLoadingText" style="font-weight:800;">正在生成结构化面试准备清单...</div>
+          <div class="spinner light" style="width:22px;height:22px;margin-bottom:10px;"></div>
+          <div id="soloIntLoadingText" style="font-weight:700; color:var(--gold);">正在生成结构化面试准备清单...</div>
         </div>
         <div id="soloIntResult" class="mt-4 hidden"></div>
       </div>
@@ -964,7 +949,7 @@
     <section id="view-research" class="view">
       <div class="card" style="max-width:840px; margin:0 auto;">
         <span class="tag yellow">防幻觉背调</span>
-        <h2 style="margin:8px 0 4px; font-weight:900;">公司背景调研</h2>
+        <h2 style="margin:8px 0 4px; font-weight:800;">公司背景调研</h2>
         <p class="text-sm" style="margin:0 0 16px;">输入公司名称，快速了解主营业务、避坑信号、近期动态及面试反问子弹。</p>
         <div class="grid-2">
           <div class="form-row"><label>公司全称或品牌名 *</label><input type="text" id="soloResCompany" placeholder="如：深度求索 / 某科技有限公司" /></div>
@@ -973,8 +958,8 @@
         <div class="form-row"><label>岗位描述 JD（选填）</label><textarea id="soloResJd" rows="3" style="min-height:74px;" placeholder="可粘贴岗位职责，不填则按通用维度生成反问..."></textarea></div>
         <button class="btn btn-primary" onclick="runSoloResearch()">🔍 开始背景调研</button>
         <div id="soloResLoading" class="loading-panel mt-3 hidden">
-          <div class="spinner dark" style="width:22px;height:22px;margin-bottom:10px;"></div>
-          <div id="soloResLoadingText" style="font-weight:800;">正在分析公司业务、风控口碑与近期动态...</div>
+          <div class="spinner light" style="width:22px;height:22px;margin-bottom:10px;"></div>
+          <div id="soloResLoadingText" style="font-weight:700; color:var(--gold);">正在分析公司业务、风控口碑与近期动态...</div>
         </div>
         <div id="soloResResult" class="mt-4 hidden"></div>
       </div>
@@ -984,7 +969,7 @@
     <section id="view-history" class="view">
       <div class="flex-between mb-2">
         <div>
-          <h2 style="margin:0; font-weight:900;">🗂️ 投递手账与面试看板</h2>
+          <h2 style="margin:0; font-weight:800; color:#FFF;">🌠 投递手账与许愿看板</h2>
           <p class="text-sm" style="margin:4px 0 0;">所有分析记录保存在你本机浏览器中，随时重新打开查看。</p>
         </div>
         <button class="btn btn-outline btn-sm" onclick="clearAllHistory()">清空全部</button>
@@ -997,13 +982,13 @@
   <div id="resumeDrawerOverlay" class="drawer-overlay" onclick="if(event.target===this) closeResumeDrawer()">
     <div class="drawer">
       <div class="flex-between mb-2">
-        <h3 style="margin:0; font-size:18px; font-weight:900;">📄 求职档案与排雷偏好</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeResumeDrawer()">关闭</button>
+        <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--gold);">📄 求职档案与排雷偏好</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeResumeDrawer()">完成</button>
       </div>
       <p class="text-sm">上传一次，全站复用（支持 PDF / DOCX / TXT / 图片简历）。</p>
       <div class="dropzone mt-3" onclick="document.getElementById('resumeFileInput').click()">
         <div style="font-size:22px; margin-bottom:4px;">📎</div>
-        <div style="font-weight:800; font-size:14px;">点击上传简历文件（图片支持多选）</div>
+        <div style="font-weight:700; font-size:14px;">点击上传简历文件（图片支持多选）</div>
         <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt,.md,image/*" multiple class="hidden" onchange="handleResumeFile(event)" />
       </div>
       <div id="resumeParseStatus" class="notice-box notice-ok hidden"></div>
@@ -1012,7 +997,7 @@
       <div class="form-row"><label>简历正文内容 *</label><textarea id="profResumeText" rows="7" placeholder="在此粘贴你的教育背景、工作/实习/项目经历、技能特长..."></textarea></div>
 
       <div class="form-row">
-        <label>当前求职阶段 / 工作年限 <span style="color:#DC2626;">*（必选）</span></label>
+        <label>当前求职阶段 / 工作年限 <span style="color:#FDA4AF;">*（必选）</span></label>
         <div class="exp-chip-group" id="expChipGroup">
           <button type="button" class="exp-chip" data-exp="在校实习生" onclick="selectExperienceLevel('在校实习生')">在校实习生</button>
           <button type="button" class="exp-chip" data-exp="应届毕业生" onclick="selectExperienceLevel('应届毕业生')">应届毕业生</button>
@@ -1037,16 +1022,16 @@
     <div class="modal">
       <div class="sheet-handle"></div>
       <div class="flex-between mb-2">
-        <h3 style="margin:0; font-size:18px; font-weight:900;">🎟️ 账号登录 & 会员中心</h3>
+        <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--gold);">✨ 账号登录 & 会员中心</h3>
         <button class="btn btn-outline btn-sm" onclick="closeAuthModal()">关闭</button>
       </div>
 
       <div class="sub-card highlight-box mt-2">
         <div class="flex-between">
-          <span style="font-weight:800; font-size:13.5px;" id="modalAccountLabel">当前状态：游客体验</span>
-          <strong id="modalQuotaBadge" style="font-size:18px;">--</strong>
+          <span style="font-weight:700; font-size:13.5px;" id="modalAccountLabel">当前状态：游客体验</span>
+          <strong id="modalQuotaBadge" style="font-size:18px; color:var(--gold);">--</strong>
         </div>
-        <div id="modalQuotaSub" class="text-sm mt-2" style="color:#78350F;">
+        <div id="modalQuotaSub" class="text-sm mt-2" style="color:#E2E8F0;">
           游客免费体验 2 次；登录邮箱再送 3 次免费解析！
         </div>
       </div>
@@ -1075,7 +1060,7 @@
             <button class="btn btn-primary" style="white-space:nowrap;" id="redeemSubmitBtn" onclick="submitVipRedeem()">兑换会员</button>
           </div>
         </div>
-        <div class="flex-between mt-3" style="padding-top:10px; border-top:1.5px dashed rgba(24,24,27,0.2);">
+        <div class="flex-between mt-3" style="padding-top:10px; border-top:1px solid var(--glass-border);">
           <span class="text-sm" id="loggedInEmailText">已登录：--</span>
           <button class="btn btn-outline btn-sm" onclick="logoutUser()">退出登录</button>
         </div>
@@ -1084,7 +1069,7 @@
       <div id="authFeedback" class="notice-box hidden"></div>
 
       <div class="sub-card mt-3" style="margin-bottom:0; font-size:12.5px; color:var(--text-muted);">
-        💡 体验次数用完后，可在小红书私信 <strong>「投递搭子」</strong> 获取月卡/季卡卡密，兑换后立享无限次深度解析、面试清单与公司背调。
+        💡 体验次数用完后，可在小红书私信 <strong style="color:var(--gold);">「投递搭子」</strong> 获取月卡/季卡卡密，兑换后立享无限次深度解析、面试清单与公司背调。
       </div>
     </div>
   </div>
@@ -1096,18 +1081,17 @@
       const field = document.getElementById('starField');
       if (!field || field.childElementCount > 0) return;
       const frag = document.createDocumentFragment();
-      const count = 90;
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < 95; i++) {
         const s = document.createElement('span');
         s.className = 'star';
-        const size = (i % 7 === 0) ? 3.5 : ((i % 3 === 0) ? 2.4 : 1.5);
+        const size = (i % 7 === 0) ? 3.4 : ((i % 3 === 0) ? 2.2 : 1.4);
         s.style.width = size + 'px';
         s.style.height = size + 'px';
         s.style.top = ((i * 37) % 100) + '%';
         s.style.left = ((i * 53 + 11) % 100) + '%';
-        s.style.animationDuration = (1.2 + (i % 10) * 0.25) + 's';
+        s.style.animationDuration = (1.3 + (i % 10) * 0.25) + 's';
         s.style.animationDelay = -((i * 0.37) % 3) + 's';
-        if (i % 9 === 0) s.style.background = '#FEF08A';
+        if (i % 8 === 0) s.style.background = '#F6D38A';
         else if (i % 11 === 0) s.style.background = '#BAE6FD';
         frag.appendChild(s);
       }
@@ -1121,8 +1105,8 @@
     }
 
     const MASCOT_LINES = [
-      '夜深还在改简历呀 ✨ 把 JD 甩给我，先出岗位排雷和打分，简历微调后台同步爆肝！',
-      '别海投啦！先让我看看这岗位值不值得花时间改简历 👀',
+      '对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，5 秒先出岗位排雷与打分，简历微调后台同步生成！',
+      '每一份认真改过的简历，都会在星光下收到回响 🌠',
       'Boss 截图直接 Ctrl+V 粘贴进来就行，最多一次贴 6 张长图 📋',
       '面试前别慌，点一下“一键面试清单”，高频追问我全帮你押好题了 🎯'
     ];
@@ -1132,11 +1116,18 @@
       document.getElementById('mascotBubble').textContent = MASCOT_LINES[mascotIdx];
     }
 
-    let islandHideTimer = null;
-    function showIsland(text, isDone = false) {
-  if (isDone) showToast(text);
-}
-function hideIsland() {}
+    function showIsland(text, isDone = false) { if (isDone) showToast(text); }
+    function hideIsland() {}
+
+    function startLiveTimer(onTick) {
+      const start = performance.now();
+      onTick('0.0s', 0);
+      const timerId = setInterval(() => {
+        const ms = performance.now() - start;
+        onTick((ms / 1000).toFixed(1) + 's', ms);
+      }, 100);
+      return () => { clearInterval(timerId); return ((performance.now() - start) / 1000).toFixed(1) + 's'; };
+    }
 
     const API_BASE = '';
     const STORE_KEYS = {
@@ -1535,9 +1526,8 @@ function hideIsland() {}
       const btn = document.getElementById('runOcrBtn'), status = document.getElementById('ocrStatusText');
       btn.disabled = true;
       const stopTimer = startLiveTimer(sec => {
-        btn.innerHTML = `<span class="spinner dark"></span> ${sec}`;
+        btn.innerHTML = `<span class="spinner light"></span> ${sec}`;
         status.textContent = `正在识图... (${sec})`;
-        showIsland(`🖼️ 正在合并识别 ${currentJobImgs.length} 张截图 · ${sec}`);
       });
       try {
         const raw = await callAI({
@@ -1559,9 +1549,9 @@ function hideIsland() {}
         document.getElementById('ocrMetaTag').textContent = `✓ 识图完成 (${elapsed})`;
         document.getElementById('ocrResultBox').classList.remove('hidden');
         status.textContent = `识图完成 (${elapsed})`;
-        showIsland(`✓ 识图完成 (${elapsed})`, true);
+        showToast(`✓ 识图完成 (${elapsed})`);
         return { jdText: jd, meta: p };
-      } catch (err) { stopTimer(); hideIsland(); throw err; }
+      } catch (err) { stopTimer(); throw err; }
       finally { btn.disabled = false; btn.textContent = '🔍 合并识图'; }
     }
 
@@ -1677,15 +1667,10 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
     }
 
     async function runParallelStages(record, jdText, overrideCompany, overrideJobTitle) {
-      let s1Done = false, s2Done = false;
-      const stopTimer = startLiveTimer(sec => {
-        if (!s1Done) showIsland(`🔍 岗位解析与打分中 · ${sec}`);
-        else if (!s2Done) showIsland(`✅ 岗位解析就绪 · ✍️ 简历微调爆肝中 ${sec}`);
-      });
+      const stopTimer = startLiveTimer(() => {});
 
       const p1 = callAI({ temperature: 0.35, messages: [{ role: 'user', content: buildStage1Prompt(jdText, overrideCompany, overrideJobTitle) }] })
         .then(raw => {
-          s1Done = true;
           const d1 = extractJSON(raw);
           record.company = overrideCompany || d1.company || record.company;
           record.jobTitle = overrideJobTitle || d1.jobTitle || record.jobTitle;
@@ -1694,10 +1679,10 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
           if (currentRecord?.id === record.id) {
             renderStage1UI(record);
             setTabPill('jobAnalysis', 'ready', '已就绪');
+            showToast('✨ 岗位解析已就绪，简历微调正在同步生成');
           }
         })
         .catch(err => {
-          s1Done = true;
           if (currentRecord?.id === record.id) {
             setTabPill('jobAnalysis', '', '');
             document.getElementById('jobAnalysisContent').innerHTML = `<div class="notice-box notice-err">岗位解析失败：${escapeHtml(err.message)}</div>`;
@@ -1706,7 +1691,6 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
       const p2 = callAI({ temperature: 0.45, isSubTask: true, messages: [{ role: 'user', content: buildStage2Prompt(jdText) }] })
         .then(raw => {
-          s2Done = true;
           const d2 = extractJSON(raw);
           record.analysis = { ...record.analysis, ...d2 };
           saveJSON(STORE_KEYS.HISTORY, historyRecords);
@@ -1717,7 +1701,6 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
           }
         })
         .catch(err => {
-          s2Done = true;
           if (currentRecord?.id === record.id) {
             setTabPill('resume', '', ''); setTabPill('selfIntro', '', '');
             document.getElementById('resumeTabLoading').innerHTML = `<div class="notice-box notice-err">简历微调失败：${escapeHtml(err.message)}</div>`;
@@ -1729,7 +1712,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       const totalSec = stopTimer();
       record.elapsed = totalSec;
       saveJSON(STORE_KEYS.HISTORY, historyRecords);
-      showIsland(`🎉 全部生成完毕（耗时 ${totalSec}）`, true);
+      showIsland(`🌠 全部生成完毕（耗时 ${totalSec}）`, true);
     }
 
     // ==================== RENDER RESULT VIEW ====================
@@ -1754,7 +1737,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       document.getElementById('resMatchScore').textContent = typeof a.matchScore === 'number' ? a.matchScore : '--';
       const arc = document.getElementById('scoreRingArc');
       arc.style.strokeDashoffset = 263.89 * (1 - Math.min(100, Math.max(0, score)) / 100);
-      arc.style.stroke = score >= 80 ? '#10B981' : (score >= 60 ? '#F59E0B' : '#EF4444');
+      arc.style.stroke = score >= 80 ? '#34D399' : (score >= 60 ? '#F6D38A' : '#FB7185');
 
       const vTag = document.getElementById('resVerdictTag');
       const vText = a.verdict || '评估完成';
@@ -1762,17 +1745,17 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       vTag.className = 'tag ' + (vText.includes('推荐') ? 'green' : (vText.includes('谨慎') ? 'red' : 'amber'));
       document.getElementById('resSummary').textContent = a.summary || '';
 
-      const pros = (a.pros || []).map(p => `<div>✅ <strong>加分项：</strong>${escapeHtml(p)}</div>`).join('');
-      const cons = (a.cons || []).map(c => `<div>⚠️ <strong>简历短板：</strong>${escapeHtml(c)}</div>`).join('');
+      const pros = (a.pros || []).map(p => `<div>✅ <strong style="color:#6EE7B7;">加分项：</strong>${escapeHtml(p)}</div>`).join('');
+      const cons = (a.cons || []).map(c => `<div>⚠️ <strong style="color:var(--gold);">简历短板：</strong>${escapeHtml(c)}</div>`).join('');
       document.getElementById('resProsCons').innerHTML = pros + cons;
       triggerStampAnimation(a.matchScore, vText);
 
       const ja = a.jobAnalysis || {};
       const bdHtml = (ja.scoreBreakdown || []).map(it => {
         const pct = Math.min(100, Math.round(((it.score || 0) / (it.max || 1)) * 100));
-        const bg = pct >= 80 ? '#34D399' : (pct >= 60 ? '#FACC15' : '#FB7185');
+        const bg = pct >= 80 ? '#34D399' : (pct >= 60 ? '#F6D38A' : '#FB7185');
         return `
-          <div class="sub-card" style="margin-bottom:0; background:rgba(255,255,255,0.92);">
+          <div class="sub-card" style="margin-bottom:0; background:rgba(7,11,22,0.48);">
             <div class="score-bar-row"><strong>${escapeHtml(it.name)}</strong><span class="tag yellow">${it.score}/${it.max}</span></div>
             <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%; background:${bg};"></div></div>
             <div class="text-sm">${escapeHtml(it.reason)}</div>
@@ -1781,17 +1764,17 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
       document.getElementById('jobAnalysisContent').innerHTML = `
         <div class="sub-card highlight-box">
-          <h4 style="margin:0 0 12px;">📊 4 维度匹配度拆解（总分：${a.matchScore ?? '--'} / 100）</h4>
+          <h4 style="margin:0 0 12px; color:var(--gold);">📊 4 维度匹配度拆解（总分：${a.matchScore ?? '--'} / 100）</h4>
           <div class="score-bar-grid">${bdHtml}</div>
         </div>
         <div class="grid-2 mt-3">
           <div class="sub-card" style="margin-bottom:0;">
-            <h4 style="margin:0 0 8px;">🎯 JD 核心业务痛点</h4>
-            <ul style="margin:0; padding-left:18px; font-size:14px;">${(ja.corePainPoints || []).map(p => `<li style="margin-bottom:6px;">${escapeHtml(p)}</li>`).join('')}</ul>
+            <h4 style="margin:0 0 8px; color:#FFF;">🎯 JD 核心业务痛点</h4>
+            <ul style="margin:0; padding-left:18px; font-size:14px; color:#CBD5E1;">${(ja.corePainPoints || []).map(p => `<li style="margin-bottom:6px;">${escapeHtml(p)}</li>`).join('')}</ul>
           </div>
           <div class="sub-card" style="margin-bottom:0;">
-            <h4 style="margin:0 0 8px;">🔎 隐形考察点与门槛</h4>
-            <ul style="margin:0; padding-left:18px; font-size:14px;">${(ja.hiddenRequirements || []).map(h => `<li style="margin-bottom:6px;">${escapeHtml(h)}</li>`).join('')}</ul>
+            <h4 style="margin:0 0 8px; color:#FFF;">🔎 隐形考察点与门槛</h4>
+            <ul style="margin:0; padding-left:18px; font-size:14px; color:#CBD5E1;">${(ja.hiddenRequirements || []).map(h => `<li style="margin-bottom:6px;">${escapeHtml(h)}</li>`).join('')}</ul>
           </div>
         </div>`;
     }
@@ -1804,24 +1787,24 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
       const ord = a.resumeOrder || {};
       document.getElementById('resumeOrderBox').innerHTML = `
-        <div style="margin-bottom:6px;"><strong>📌 建议置顶：</strong>${escapeHtml(ord.pinTop || '暂无')}</div>
-        <div><strong>✂️ 建议精简：</strong>${escapeHtml(ord.trimDown || '暂无')}</div>`;
+        <div style="margin-bottom:6px;"><strong style="color:var(--gold);">📌 建议置顶：</strong>${escapeHtml(ord.pinTop || '暂无')}</div>
+        <div><strong style="color:#FDA4AF;">✂️ 建议精简：</strong>${escapeHtml(ord.trimDown || '暂无')}</div>`;
 
       document.getElementById('rewritesList').innerHTML = (a.rewrites || []).map((rw, idx) => `
         <div class="sub-card">
           <div class="flex-between mb-2"><span class="tag">${escapeHtml(rw.section || '经历 ' + (idx + 1))}</span><span class="text-sm">改写 #${idx + 1}</span></div>
           <div class="text-sm mb-2"><strong>原句：</strong>${escapeHtml(rw.original)}</div>
           <div style="margin-bottom:8px; display:flex; gap:6px; flex-wrap:wrap;">${(rw.keywords || []).map(k => `<span class="tag yellow">${escapeHtml(k)}</span>`).join('')}</div>
-          <div id="rw-editable-${idx}" style="font-size:14.5px; background:#FFF; padding:12px 14px; border-radius:10px; border:1.5px solid var(--ink); line-height:1.75;">${formatEditablePills(rw.improved)}</div>
+          <div id="rw-editable-${idx}" class="glass-quote-box">${formatEditablePills(rw.improved)}</div>
           <div class="flex-between mt-2">
-            <span class="text-sm">点击橙色胶囊可直接修改为你的真实细节</span>
+            <span class="text-sm">点击金色胶囊可直接修改为你的真实细节</span>
             <button class="btn btn-outline btn-sm" onclick="copyCleanEditable('rw-editable-${idx}')">复制简历句子</button>
           </div>
           ${rw.pitch ? `
           <div class="pitch-box">
-            <div class="flex-between mb-2"><strong style="font-size:13.5px;">🎤 面试怎么讲（1.5 分钟口语范本）</strong><button class="btn btn-outline btn-sm" onclick="copyCleanEditable('rw-pitch-${idx}')">复制口语</button></div>
-            <div id="rw-pitch-${idx}" style="font-size:14px; line-height:1.8; white-space:pre-line;">${formatEditablePills(rw.pitch)}</div>
-            ${rw.followUp ? `<div class="text-sm mt-2" style="padding-top:8px; border-top:1.5px dashed rgba(24,24,27,0.2);"><strong>⚡ 高频追问：</strong>${escapeHtml(rw.followUp)}</div>` : ''}
+            <div class="flex-between mb-2"><strong style="font-size:13.5px; color:#7DD3FC;">🎤 面试怎么讲（1.5 分钟口语范本）</strong><button class="btn btn-outline btn-sm" onclick="copyCleanEditable('rw-pitch-${idx}')">复制口语</button></div>
+            <div id="rw-pitch-${idx}" style="font-size:14px; line-height:1.8; white-space:pre-line; color:#E2E8F0;">${formatEditablePills(rw.pitch)}</div>
+            ${rw.followUp ? `<div class="text-sm mt-2" style="padding-top:8px; border-top:1px dashed rgba(56,189,248,0.28); color:#CBD5E1;"><strong>⚡ 高频追问：</strong>${escapeHtml(rw.followUp)}</div>` : ''}
           </div>` : ''}
         </div>`).join('');
 
@@ -1835,11 +1818,11 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
             <span class="tag yellow">1–1.5 分钟自然口语版</span>
             <button class="btn btn-primary btn-sm" onclick="copyCleanEditable('self-intro-editable')">一键复制自我介绍</button>
           </div>
-          <div id="self-intro-editable" style="font-size:15px; background:#FFF; padding:15px 17px; border-radius:10px; border:1.5px solid var(--ink); line-height:1.85; white-space:pre-line;">${formatEditablePills(si.script)}</div>
+          <div id="self-intro-editable" class="glass-quote-box" style="font-size:15px; white-space:pre-line;">${formatEditablePills(si.script)}</div>
         </div>
         <div class="sub-card">
-          <h4 style="margin:0 0 8px;">🎯 暗藏的 JD 匹配点</h4>
-          <ul style="margin:0; padding-left:18px; font-size:14px;">${(si.matchHighlights || []).map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+          <h4 style="margin:0 0 8px; color:var(--gold);">🎯 暗藏的 JD 匹配点</h4>
+          <ul style="margin:0; padding-left:18px; font-size:14px; color:#CBD5E1;">${(si.matchHighlights || []).map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
         </div>` : '<div class="text-sm">暂无自我介绍内容</div>';
     }
 
@@ -1864,8 +1847,8 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
         setTabPill('jobAnalysis', 'loading', '拆解中');
         document.getElementById('jobAnalysisContent').innerHTML = `
           <div class="loading-panel">
-            <div style="font-size:32px;">🔍</div>
-            <div style="font-weight:800; font-size:15px; margin-top:6px;">正在拆解岗位核心痛点与匹配度...</div>
+            <div style="font-size:32px;">🌠</div>
+            <div style="font-weight:700; font-size:15px; margin-top:6px; color:var(--gold);">正在拆解岗位核心痛点与匹配度...</div>
             <div class="skeleton-line" style="width:72%;"></div>
             <div class="skeleton-line" style="width:50%;"></div>
           </div>`;
@@ -1915,8 +1898,8 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       if (!tpl) { box.innerHTML = '<div class="text-sm">暂无示范内容</div>'; return; }
       box.innerHTML = `
         <div class="text-sm mb-2"><strong>针对目标能力：</strong>${escapeHtml(tpl.targetSkill)}</div>
-        <div id="tpl-editable-box" style="font-size:14.5px; background:#FFF; padding:12px 14px; border-radius:10px; border:1.5px solid var(--ink); line-height:1.8;">${formatEditablePills(tpl.example)}</div>
-        <div class="flex-between mt-2"><span class="text-sm">⚠️ 橙色胶囊请点击替换为你的真实信息</span><button class="btn btn-primary btn-sm" onclick="copyCleanEditable('tpl-editable-box')">复制成品经历</button></div>`;
+        <div id="tpl-editable-box" class="glass-quote-box">${formatEditablePills(tpl.example)}</div>
+        <div class="flex-between mt-2"><span class="text-sm">⚠️ 金色胶囊请点击替换为你的真实信息</span><button class="btn btn-primary btn-sm" onclick="copyCleanEditable('tpl-editable-box')">复制成品经历</button></div>`;
     }
     function toggleJdBody() {
       const hidden = document.getElementById('resJdBody').classList.toggle('hidden');
@@ -1968,34 +1951,34 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       const qHtml = (d.questions || []).map((it, i) => `
         <div class="sub-card">
           <div class="flex-between mb-2"><span class="tag green">${escapeHtml(it.category || '精讲')}</span><span class="text-sm">Q${i + 1}</span></div>
-          <div style="font-weight:800; margin-bottom:6px;">${escapeHtml(it.q)}</div>
+          <div style="font-weight:700; margin-bottom:6px; color:#FFF;">${escapeHtml(it.q)}</div>
           <div class="text-sm mb-2"><strong>潜台词：</strong>${escapeHtml(it.subtext)}</div>
           <div class="text-sm mb-2"><strong>破题句：</strong>${escapeHtml(it.opener)}</div>
-          ${it.sampleAnswer ? `<div style="background:#FFF; border:1.5px solid var(--ink); border-radius:10px; padding:11px 13px; font-size:13.8px; line-height:1.75;">${formatEditablePills(it.sampleAnswer)}</div>` : ''}
+          ${it.sampleAnswer ? `<div class="glass-quote-box" style="font-size:13.8px;">${formatEditablePills(it.sampleAnswer)}</div>` : ''}
         </div>`).join('');
       const poolHtml = (d.highFreqPool || []).map((p, i) => `
         <div class="sub-card" style="padding:11px 14px;"><strong>高频 #${i + 1}：${escapeHtml(p.q)}</strong><div class="text-sm mt-2">${(p.points || []).map(escapeHtml).join(' ｜ ')}</div></div>`).join('');
       const todoHtml = (d.todos || []).map(t => `<label class="todo-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done', this.checked)" /><span><span class="tag yellow" style="margin-right:6px;">${escapeHtml(t.priority)}优</span>${escapeHtml(t.task)}</span></label>`).join('');
       const revHtml = (d.reverseQuestions || []).map(r => `<div class="sub-card flex-between" style="padding:10px 14px;"><span>${escapeHtml(r)}</span><button class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r)}')">复制</button></div>`).join('');
-      return `<div class="sub-card highlight-box"><h4 style="margin:0 0 8px;">01 岗位重点</h4><ul style="margin:0; padding-left:18px;">${(d.focusPoints || []).map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>
-        <h4 style="margin:16px 0 8px;">02 核心精讲题</h4>${qHtml}
-        ${poolHtml ? `<h4 style="margin:16px 0 8px;">03 高频快刷池</h4>${poolHtml}` : ''}
-        <h4 style="margin:16px 0 8px;">04 面前待办</h4>${todoHtml}
-        <h4 style="margin:16px 0 8px;">05 高质量反问</h4>${revHtml}`;
+      return `<div class="sub-card highlight-box"><h4 style="margin:0 0 8px; color:var(--gold);">01 岗位重点</h4><ul style="margin:0; padding-left:18px; color:#E2E8F0;">${(d.focusPoints || []).map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>
+        <h4 style="margin:16px 0 8px; color:var(--gold);">02 核心精讲题</h4>${qHtml}
+        ${poolHtml ? `<h4 style="margin:16px 0 8px; color:var(--gold);">03 高频快刷池</h4>${poolHtml}` : ''}
+        <h4 style="margin:16px 0 8px; color:var(--gold);">04 面前待办</h4>${todoHtml}
+        <h4 style="margin:16px 0 8px; color:var(--gold);">05 高质量反问</h4>${revHtml}`;
     }
 
     async function generateEmbeddedInterview() {
       if (!currentRecord) return;
       document.getElementById('embeddedInterviewEmpty').classList.add('hidden');
       document.getElementById('embeddedInterviewLoading').classList.remove('hidden');
-      const stop = startLiveTimer(s => { showIsland(`🧠 正在生成专属面试清单 · ${s}`); });
+      const stop = startLiveTimer(() => {});
       try {
         const res = await fetchInterviewPrepAI(currentRecord.jdText, currentRecord.company, currentRecord.jobTitle, true);
         currentRecord.interview = res; saveJSON(STORE_KEYS.HISTORY, historyRecords);
         document.getElementById('embeddedInterviewContent').innerHTML = buildInterviewHtml(res);
         document.getElementById('embeddedInterviewContent').classList.remove('hidden');
         showIsland(`✓ 面试清单已生成 (${stop()})`, true);
-      } catch (e) { stop(); hideIsland(); document.getElementById('embeddedInterviewEmpty').classList.remove('hidden'); showToast(e.message); }
+      } catch (e) { stop(); document.getElementById('embeddedInterviewEmpty').classList.remove('hidden'); showToast(e.message); }
       finally { document.getElementById('embeddedInterviewLoading').classList.add('hidden'); }
     }
 
@@ -2004,13 +1987,13 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       if (jd.length < 15) return showToast('请粘贴至少 15 字 JD');
       document.getElementById('soloIntLoading').classList.remove('hidden');
       document.getElementById('soloIntResult').classList.add('hidden');
-      const stop = startLiveTimer(s => { showIsland(`🧠 生成面试清单中 · ${s}`); });
+      const stop = startLiveTimer(() => {});
       try {
         const res = await fetchInterviewPrepAI(jd, document.getElementById('soloIntCompany').value.trim(), document.getElementById('soloIntTitle').value.trim(), document.getElementById('soloIntUseResume').checked);
         document.getElementById('soloIntResult').innerHTML = buildInterviewHtml(res);
         document.getElementById('soloIntResult').classList.remove('hidden');
         showIsland(`✓ 面试清单已生成 (${stop()})`, true);
-      } catch (e) { stop(); hideIsland(); showToast(e.message); }
+      } catch (e) { stop(); showToast(e.message); }
       finally { document.getElementById('soloIntLoading').classList.add('hidden'); }
     }
 
@@ -2020,9 +2003,9 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
     }
 
     function buildResearchHtml(d) {
-      return `<div class="sub-card highlight-box"><div class="flex-between mb-2"><h4 style="margin:0;">🏢 ${escapeHtml(d.company)}</h4><span class="tag yellow">${escapeHtml(d.stage)}</span></div><p style="margin:0; font-size:14px;">${escapeHtml(d.business)}</p></div>
-        <h4 style="margin:14px 0 8px;">⚠️ 避坑扫描</h4>${(d.risks || []).map(r => `<div class="sub-card" style="padding:10px 14px;"><span class="tag ${r.level === '风险' ? 'red' : 'amber'}" style="margin-right:6px;">${escapeHtml(r.level)}</span>${escapeHtml(r.text)}</div>`).join('')}
-        <h4 style="margin:14px 0 8px;">🎯 面试反问子弹</h4>${(d.reverseQuestions || []).map(r => `<div class="sub-card flex-between" style="padding:10px 14px;"><span><span class="tag green" style="margin-right:6px;">${escapeHtml(r.type || '反问')}</span>${escapeHtml(r.q || r)}</span><button class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r.q || r)}')">复制</button></div>`).join('')}`;
+      return `<div class="sub-card highlight-box"><div class="flex-between mb-2"><h4 style="margin:0; color:var(--gold);">🏢 ${escapeHtml(d.company)}</h4><span class="tag yellow">${escapeHtml(d.stage)}</span></div><p style="margin:0; font-size:14px; color:#E2E8F0;">${escapeHtml(d.business)}</p></div>
+        <h4 style="margin:14px 0 8px; color:var(--gold);">⚠️ 避坑扫描</h4>${(d.risks || []).map(r => `<div class="sub-card" style="padding:10px 14px;"><span class="tag ${r.level === '风险' ? 'red' : 'amber'}" style="margin-right:6px;">${escapeHtml(r.level)}</span>${escapeHtml(r.text)}</div>`).join('')}
+        <h4 style="margin:14px 0 8px; color:var(--gold);">🎯 面试反问子弹</h4>${(d.reverseQuestions || []).map(r => `<div class="sub-card flex-between" style="padding:10px 14px;"><span><span class="tag green" style="margin-right:6px;">${escapeHtml(r.type || '反问')}</span>${escapeHtml(r.q || r)}</span><button class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r.q || r)}')">复制</button></div>`).join('')}`;
     }
 
     async function generateEmbeddedResearch() {
@@ -2030,14 +2013,14 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       if (!comp) return showToast('请输入公司名称');
       document.getElementById('embeddedResearchLoading').classList.remove('hidden');
       document.getElementById('embeddedResearchContent').classList.add('hidden');
-      const stop = startLiveTimer(s => { showIsland(`🔎 全网排雷背调中 · ${s}`); });
+      const stop = startLiveTimer(() => {});
       try {
         const res = await fetchCompanyResearchAI(comp, currentRecord.jobTitle, currentRecord.jdText);
         currentRecord.research = res; saveJSON(STORE_KEYS.HISTORY, historyRecords);
         document.getElementById('embeddedResearchContent').innerHTML = buildResearchHtml(res);
         document.getElementById('embeddedResearchContent').classList.remove('hidden');
         showIsland(`✓ 背调完成 (${stop()})`, true);
-      } catch (e) { stop(); hideIsland(); showToast(e.message); }
+      } catch (e) { stop(); showToast(e.message); }
       finally { document.getElementById('embeddedResearchLoading').classList.add('hidden'); }
     }
 
@@ -2046,25 +2029,25 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       if (!comp) return showToast('请输入公司名称');
       document.getElementById('soloResLoading').classList.remove('hidden');
       document.getElementById('soloResResult').classList.add('hidden');
-      const stop = startLiveTimer(s => { showIsland(`🔎 全网排雷背调中 · ${s}`); });
+      const stop = startLiveTimer(() => {});
       try {
         const res = await fetchCompanyResearchAI(comp, document.getElementById('soloResRole').value.trim(), document.getElementById('soloResJd').value.trim());
         document.getElementById('soloResResult').innerHTML = buildResearchHtml(res);
         document.getElementById('soloResResult').classList.remove('hidden');
         showIsland(`✓ 背调完成 (${stop()})`, true);
-      } catch (e) { stop(); hideIsland(); showToast(e.message); }
+      } catch (e) { stop(); showToast(e.message); }
       finally { document.getElementById('soloResLoading').classList.add('hidden'); }
     }
 
     // ==================== HISTORY ====================
     function renderHistoryList() {
       const box = document.getElementById('historyList');
-      if (!historyRecords.length) { box.innerHTML = '<div class="card" style="text-align:center; padding:44px; color:var(--text-muted);">暂无记录，去「岗位快筛」开启第一份分析吧！</div>'; return; }
+      if (!historyRecords.length) { box.innerHTML = '<div class="card" style="text-align:center; padding:44px; color:var(--text-muted);">暂无记录，去「岗位快筛」许下你的第一个 Offer 愿望吧 🌠</div>'; return; }
       box.innerHTML = historyRecords.map((r, i) => `
         <div class="history-item">
           <div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong>${escapeHtml(r.company)} · ${escapeHtml(r.jobTitle)}</strong>
+              <strong style="color:#FFF;">${escapeHtml(r.company)} · ${escapeHtml(r.jobTitle)}</strong>
               ${typeof r.analysis?.matchScore === 'number' ? `<span class="tag yellow">${r.analysis.matchScore} 分</span>` : ''}
               <span class="tag">${escapeHtml(r.status || '待投递')}</span>
             </div>
