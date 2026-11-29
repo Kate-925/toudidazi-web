@@ -174,7 +174,7 @@
       background: linear-gradient(135deg, rgba(254, 240, 138, 0.22), rgba(245, 158, 11, 0.22));
       border-color: var(--gold-border); color: var(--gold);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; display: inline-block; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; display: inline-block; flex-shrink: 0; }
     .dot.ok { background: #34D399; box-shadow: 0 0 8px #34D399; }
     .dot.warn { background: #FBBF24; box-shadow: 0 0 8px #FBBF24; }
 
@@ -194,10 +194,9 @@
       .home-grid { grid-template-columns: 1fr; gap: 16px; }
       .home-right { display: contents; }
       .home-right .wish-banner { order: 1; margin-bottom: 0; }
-      .home-right .hero-title { order: 2; margin-bottom: 4px; font-size: 24px !important; }
-      .home-left { order: 3; }
-      .home-right .carousel-3d-wrap { order: 4; height: 360px; transform: scale(0.88); }
-      .home-right .carousel-hint { order: 5; }
+      .home-right .carousel-3d-wrap { order: 2; height: 350px; transform: scale(0.88); }
+      .home-right .hero-title { order: 3; margin-bottom: 4px; font-size: 24px !important; text-align: center; }
+      .home-left { order: 4; }
     }
 
     /* ===== Starlight Wish Note Banner ===== */
@@ -247,13 +246,6 @@
     }
 
     /* ===== 3D Hanging Carousel (Right Showcase) ===== */
-    .home-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 32px; align-items: center; }
-    @media (max-width: 960px) {
-      .home-grid { grid-template-columns: 1fr; }
-      .home-left { order: 1; }
-      .home-right { order: 2; }
-    }
-
     .carousel-3d-wrap {
       position: relative; width: 100%; height: 420px;
       perspective: 1150px; overflow: visible;
@@ -671,6 +663,7 @@
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 14px; } .mt-4 { margin-top: 20px; } .mb-2 { margin-bottom: 8px; }
     .text-sm { font-size: 13px; color: var(--text-muted); }
+
     /* ===== 3D Roman Trevi Fountain & Coin Toss ===== */
     .wish-fountain-card {
       position: relative;
@@ -801,6 +794,54 @@
       position: relative; z-index: 3; font-size: 12.5px; font-weight: 700;
       color: var(--gold); letter-spacing: 0.6px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    /* ===== Mobile Topbar Polish ===== */
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand {
+        width: 100%;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .nav-links {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        padding: 3px;
+      }
+      .nav-btn {
+        justify-content: center;
+        padding: 7px 2px;
+        font-size: 12px;
+        white-space: nowrap;
+        gap: 3px;
+      }
+      .nav-btn .tag {
+        font-size: 10px;
+        padding: 1px 5px;
+      }
+      .nav-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .pill-btn {
+        justify-content: center;
+        padding: 7px 8px;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .container {
+        padding: 16px 14px 64px;
+      }
     }
   </style>
 </head>
@@ -1073,8 +1114,6 @@
               </div>
             </div>
           </div>
-
-
         </div>
       </div>
     </section>
@@ -1292,7 +1331,7 @@
   </main>
 
   <!-- ==================== DRAWER: RESUME ==================== -->
-  <div id="resumeDrawerOverlay" class="drawer-overlay" >
+  <div id="resumeDrawerOverlay" class="drawer-overlay">
     <div class="drawer">
       <div class="flex-between mb-2">
         <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--gold);">📄 求职档案与排雷偏好</h3>
@@ -1870,7 +1909,7 @@
         document.getElementById('ocrJobTitleInput').value = p.jobTitle || '';
         document.getElementById('ocrJdTextarea').value = jd;
         document.getElementById('ocrMetaTag').textContent = `✓ 识图完成 (${elapsed})`;
-        
+
         status.textContent = `识图完成 (${elapsed})`;
         showToast(`✓ 识图完成 (${elapsed})`);
         return { jdText: jd, meta: p };
@@ -1973,7 +2012,6 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
         errBox.textContent = '请先在「求职档案」中必选当前求职阶段'; errBox.classList.remove('hidden'); openResumeDrawer(); return;
       }
 
-      // 1. 基础校验
       let jdText = '', jdSource = '手动粘贴 JD', overrideCompany = '', overrideJobTitle = '';
       let needOcr = false;
       if (currentInputMode === 'img') {
@@ -2000,13 +2038,11 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       const origLabel = coinLabel ? coinLabel.textContent : '';
       btn.disabled = true;
 
-      // 2. 立刻播放 3D 抛硬币 + 落水涟漪动画（1.1 秒）
       btn.classList.add('tossing');
       if (coinLabel) coinLabel.textContent = '✨ 许愿币已抛入，星光感应中...';
       setTimeout(() => { if (poolWrap) poolWrap.classList.add('splashing'); }, 600);
       await new Promise(r => setTimeout(r, 1100));
 
-      // 3. 动画结束，立刻重置首页按钮并跳转到报告页
       btn.disabled = false;
       btn.classList.remove('tossing');
       if (poolWrap) poolWrap.classList.remove('splashing');
@@ -2028,7 +2064,6 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
       openRecordResult(record, { loadingStage1: true, loadingStage2: true });
 
-      // 4. 在报告页后台执行识图（如需）+ 深度分析
       try {
         if (needOcr) {
           if (currentRecord?.id === record.id) {
@@ -2066,9 +2101,12 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
     async function runParallelStages(record, jdText, overrideCompany, overrideJobTitle) {
       const stopTimer = startLiveTimer(() => {});
+      record._loadingStage1 = true;
+      record._loadingStage2 = true;
 
       const p1 = callAI({ temperature: 0.35, messages: [{ role: 'user', content: buildStage1Prompt(jdText, overrideCompany, overrideJobTitle) }] })
         .then(raw => {
+          record._loadingStage1 = false;
           const d1 = extractJSON(raw);
           record.company = overrideCompany || d1.company || record.company;
           record.jobTitle = overrideJobTitle || d1.jobTitle || record.jobTitle;
@@ -2081,6 +2119,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
           }
         })
         .catch(err => {
+          record._loadingStage1 = false;
           if (currentRecord?.id === record.id) {
             setTabPill('jobAnalysis', '', '');
             document.getElementById('jobAnalysisContent').innerHTML = `<div class="notice-box notice-err">岗位解析失败：${escapeHtml(err.message)}</div>`;
@@ -2089,6 +2128,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
       const p2 = callAI({ temperature: 0.45, isSubTask: true, messages: [{ role: 'user', content: buildStage2Prompt(jdText) }] })
         .then(raw => {
+          record._loadingStage2 = false;
           const d2 = extractJSON(raw);
           record.analysis = { ...record.analysis, ...d2 };
           saveJSON(STORE_KEYS.HISTORY, historyRecords);
@@ -2099,6 +2139,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
           }
         })
         .catch(err => {
+          record._loadingStage2 = false;
           if (currentRecord?.id === record.id) {
             setTabPill('resume', '', ''); setTabPill('selfIntro', '', '');
             document.getElementById('resumeTabLoading').innerHTML = `<div class="notice-box notice-err">简历微调失败：${escapeHtml(err.message)}</div>`;
@@ -2235,7 +2276,10 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       document.getElementById('toggleJdBtn').textContent = '展开全文';
       document.getElementById('resJdEditBox').classList.add('hidden');
 
-      if (opts.loadingStage1) {
+      const isLoading1 = opts.loadingStage1 ?? !!record._loadingStage1;
+      const isLoading2 = opts.loadingStage2 ?? !!record._loadingStage2;
+
+      if (isLoading1) {
         document.getElementById('resMatchScore').textContent = '..';
         document.getElementById('scoreRingArc').style.strokeDashoffset = 263.89;
         document.getElementById('resVerdictTag').textContent = '拆解中...';
@@ -2252,7 +2296,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
           </div>`;
       } else { setTabPill('jobAnalysis', '', ''); renderStage1UI(record); }
 
-      if (opts.loadingStage2) {
+      if (isLoading2) {
         setTabPill('resume', 'loading', '生成中');
         setTabPill('selfIntro', 'loading', '生成中');
         document.getElementById('resumeTabLoading').classList.remove('hidden');
@@ -2517,7 +2561,8 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       if (!historyRecords.length || !confirm('确定清空全部记录？')) return;
       historyRecords = []; saveJSON(STORE_KEYS.HISTORY, historyRecords); refreshHeaderStatus(); renderHistoryList();
     }
-// ==================== 3D HANGING CAROUSEL ====================
+
+    // ==================== 3D HANGING CAROUSEL ====================
     let hangAngle = 0;
     let hangVelocity = 0;
     let hangDragging = false;
@@ -2563,9 +2608,9 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
             if (Math.abs(diff) < 0.2) { hangAngle = hangTargetAngle; hangTargetAngle = null; }
           } else if (Math.abs(hangVelocity) > 0.08) {
             hangAngle += hangVelocity;
-            hangVelocity *= 0.94; // 惯性阻尼
+            hangVelocity *= 0.94;
           } else {
-            hangAngle -= 0.12; // 静止时极慢自动巡航，想完全静止可把 0.12 改为 0
+            hangAngle -= 0.12;
           }
         }
         rotor.style.transform = `rotateY(${hangAngle}deg)`;
@@ -2573,6 +2618,7 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
       }
       requestAnimationFrame(tick);
     }
+
     function initUI() { generateStarField(); initHangCarousel(); ensurePdfWorker(); refreshHeaderStatus(); renderHistoryList(); setupDragDropAndPaste(); fetchQuotaStatus(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUI); else initUI();
   </script>
