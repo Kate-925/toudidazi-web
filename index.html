@@ -1157,8 +1157,12 @@
         <button class="rtab" data-rtab="selfIntro" onclick="switchResultTab('selfIntro')">
           3. 自我介绍 <span id="pill-selfIntro" class="tab-pill-status hidden"></span>
         </button>
-        <button class="rtab" data-rtab="interview" onclick="switchResultTab('interview')">4. 面试清单</button>
-        <button class="rtab" data-rtab="research" onclick="switchResultTab('research')">5. 公司背调</button>
+        <button class="rtab" data-rtab="interview" onclick="switchResultTab('interview')">
+          4. 面试清单 <span id="pill-interview" class="tab-pill-status hidden"></span>
+        </button>
+        <button class="rtab" data-rtab="research" onclick="switchResultTab('research')">
+          5. 公司背调 <span id="pill-research" class="tab-pill-status hidden"></span>
+        </button>
       </div>
 
       <div id="rtab-jobAnalysis" class="card"><div id="jobAnalysisContent"></div></div>
@@ -2257,20 +2261,39 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
         document.getElementById('selfIntroContent').innerHTML = '';
       } else { setTabPill('resume', '', ''); setTabPill('selfIntro', '', ''); renderStage2UI(record); }
 
-      if (record.interview) {
+      if (record._loadingInterview) {
+        setTabPill('interview', 'loading', '生成中');
         document.getElementById('embeddedInterviewEmpty').classList.add('hidden');
+        document.getElementById('embeddedInterviewLoading').classList.remove('hidden');
+        document.getElementById('embeddedInterviewContent').classList.add('hidden');
+      } else if (record.interview) {
+        setTabPill('interview', 'ready', '已就绪');
+        document.getElementById('embeddedInterviewEmpty').classList.add('hidden');
+        document.getElementById('embeddedInterviewLoading').classList.add('hidden');
         document.getElementById('embeddedInterviewContent').classList.remove('hidden');
         document.getElementById('embeddedInterviewContent').innerHTML = buildInterviewHtml(record.interview);
       } else {
+        setTabPill('interview', '', '');
         document.getElementById('embeddedInterviewEmpty').classList.remove('hidden');
+        document.getElementById('embeddedInterviewLoading').classList.add('hidden');
         document.getElementById('embeddedInterviewContent').classList.add('hidden');
       }
 
       document.getElementById('embCompanyInput').value = record.company || '';
-      if (record.research) {
+      if (record._loadingResearch) {
+        setTabPill('research', 'loading', '生成中');
+        document.getElementById('embeddedResearchLoading').classList.remove('hidden');
+        document.getElementById('embeddedResearchContent').classList.add('hidden');
+      } else if (record.research) {
+        setTabPill('research', 'ready', '已就绪');
+        document.getElementById('embeddedResearchLoading').classList.add('hidden');
         document.getElementById('embeddedResearchContent').classList.remove('hidden');
         document.getElementById('embeddedResearchContent').innerHTML = buildResearchHtml(record.research);
-      } else { document.getElementById('embeddedResearchContent').classList.add('hidden'); }
+      } else {
+        setTabPill('research', '', '');
+        document.getElementById('embeddedResearchLoading').classList.add('hidden');
+        document.getElementById('embeddedResearchContent').classList.add('hidden');
+      }
 
       switchResultTab('jobAnalysis');
       switchView('result');
@@ -2363,17 +2386,36 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
     async function generateEmbeddedInterview() {
       if (!currentRecord) return;
+      const targetRecord = currentRecord;
+      targetRecord._loadingInterview = true;
+      setTabPill('interview', 'loading', '生成中');
       document.getElementById('embeddedInterviewEmpty').classList.add('hidden');
       document.getElementById('embeddedInterviewLoading').classList.remove('hidden');
       const stop = startLiveTimer(() => {});
       try {
-        const res = await fetchInterviewPrepAI(currentRecord.jdText, currentRecord.company, currentRecord.jobTitle, true);
-        currentRecord.interview = res; saveJSON(STORE_KEYS.HISTORY, historyRecords);
-        document.getElementById('embeddedInterviewContent').innerHTML = buildInterviewHtml(res);
-        document.getElementById('embeddedInterviewContent').classList.remove('hidden');
+        const res = await fetchInterviewPrepAI(targetRecord.jdText, targetRecord.company, targetRecord.jobTitle, true);
+        targetRecord._loadingInterview = false;
+        targetRecord.interview = res;
+        saveJSON(STORE_KEYS.HISTORY, historyRecords);
+        if (currentRecord?.id === targetRecord.id) {
+          setTabPill('interview', 'ready', '已就绪');
+          document.getElementById('embeddedInterviewContent').innerHTML = buildInterviewHtml(res);
+          document.getElementById('embeddedInterviewContent').classList.remove('hidden');
+        }
         showIsland(`✓ 面试清单已生成 (${stop()})`, true);
-      } catch (e) { stop(); document.getElementById('embeddedInterviewEmpty').classList.remove('hidden'); showToast(e.message); }
-      finally { document.getElementById('embeddedInterviewLoading').classList.add('hidden'); }
+      } catch (e) {
+        targetRecord._loadingInterview = false;
+        stop();
+        if (currentRecord?.id === targetRecord.id) {
+          setTabPill('interview', '', '');
+          document.getElementById('embeddedInterviewEmpty').classList.remove('hidden');
+        }
+        showToast(e.message);
+      } finally {
+        if (currentRecord?.id === targetRecord.id) {
+          document.getElementById('embeddedInterviewLoading').classList.add('hidden');
+        }
+      }
     }
 
     async function runSoloInterview() {
@@ -2404,18 +2446,36 @@ ${overrideCompany || overrideJobTitle ? `用户确认：公司=${overrideCompany
 
     async function generateEmbeddedResearch() {
       const comp = document.getElementById('embCompanyInput').value.trim();
-      if (!comp) return showToast('请输入公司名称');
+      if (!comp || !currentRecord) return showToast('请输入公司名称');
+      const targetRecord = currentRecord;
+      targetRecord._loadingResearch = true;
+      setTabPill('research', 'loading', '生成中');
       document.getElementById('embeddedResearchLoading').classList.remove('hidden');
       document.getElementById('embeddedResearchContent').classList.add('hidden');
       const stop = startLiveTimer(() => {});
       try {
-        const res = await fetchCompanyResearchAI(comp, currentRecord.jobTitle, currentRecord.jdText);
-        currentRecord.research = res; saveJSON(STORE_KEYS.HISTORY, historyRecords);
-        document.getElementById('embeddedResearchContent').innerHTML = buildResearchHtml(res);
-        document.getElementById('embeddedResearchContent').classList.remove('hidden');
+        const res = await fetchCompanyResearchAI(comp, targetRecord.jobTitle, targetRecord.jdText);
+        targetRecord._loadingResearch = false;
+        targetRecord.research = res;
+        saveJSON(STORE_KEYS.HISTORY, historyRecords);
+        if (currentRecord?.id === targetRecord.id) {
+          setTabPill('research', 'ready', '已就绪');
+          document.getElementById('embeddedResearchContent').innerHTML = buildResearchHtml(res);
+          document.getElementById('embeddedResearchContent').classList.remove('hidden');
+        }
         showIsland(`✓ 背调完成 (${stop()})`, true);
-      } catch (e) { stop(); showToast(e.message); }
-      finally { document.getElementById('embeddedResearchLoading').classList.add('hidden'); }
+      } catch (e) {
+        targetRecord._loadingResearch = false;
+        stop();
+        if (currentRecord?.id === targetRecord.id) {
+          setTabPill('research', '', '');
+        }
+        showToast(e.message);
+      } finally {
+        if (currentRecord?.id === targetRecord.id) {
+          document.getElementById('embeddedResearchLoading').classList.add('hidden');
+        }
+      }
     }
 
     async function runSoloResearch() {
