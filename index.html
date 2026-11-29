@@ -88,14 +88,14 @@
 
     .shooting-star {
       position: absolute; width: 120px; height: 2px;
-      background: linear-gradient(90deg, rgba(246, 211, 138, 0), rgba(246, 211, 138, 0.92), #FFF);
+      background: linear-gradient(270deg, rgba(246, 211, 138, 0), rgba(246, 211, 138, 0.92), #FFF);
       border-radius: 999px; opacity: 0;
       transform: rotate(-28deg);
       will-change: transform, opacity;
       animation: shootAcross 3s ease-in infinite;
     }
     .shooting-star::after {
-      content: ''; position: absolute; right: 0; top: 50%;
+      content: ''; position: absolute; left: 0; top: 50%;
       width: 5px; height: 5px; border-radius: 50%;
       background: #FFF; transform: translateY(-50%);
       box-shadow: 0 0 10px 2px #F6D38A, 0 0 20px 5px rgba(255, 255, 255, 0.85);
