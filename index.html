@@ -187,11 +187,13 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .home-grid { display: grid; grid-template-columns: 1fr 1.22fr; gap: 32px; align-items: start; }
-    @media (max-width: 900px) {
+    .home-grid { display: grid; grid-template-columns: 1.15fr 1.05fr; gap: 32px; align-items: center; }
+    .home-left { order: 2; }
+    .home-right { order: 1; }
+    @media (max-width: 960px) {
       .home-grid { grid-template-columns: 1fr; }
-      .home-left { order: 2; }
-      .home-right { order: 1; }
+      .home-left { order: 1; }
+      .home-right { order: 2; }
     }
 
     /* ===== Starlight Wish Note Banner ===== */
