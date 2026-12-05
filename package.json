@@ -1,8 +1,7 @@
 {
   "name": "toudidazi-web",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "offer · 投递搭子 — AI 岗位快筛、简历微调、面试清单与公司背调（全平台可部署版）",
-  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/smoke.test.js",
