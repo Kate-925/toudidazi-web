@@ -3,6 +3,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/chat.js": { "maxDuration": 60 },
+    "api/parse-resume.js": { "maxDuration": 60 },
     "api/quota.js": { "maxDuration": 15 },
     "api/auth/*.js": { "maxDuration": 15 },
     "api/vip/*.js": { "maxDuration": 15 }

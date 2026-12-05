@@ -188,7 +188,7 @@ for (const driver of ['sqlite', 'file']) {
       assert.equal(blocked.status, 402);
       assert.equal(blocked.json.code, 'NEED_LOGIN');
 
-      // 7. Daily OCR limit enforced (6 for guest, 7th returns 429) & rejects non-image payload
+      // 7. OCR rejects non-image payload and blocks 0-credit guest (no free OCR when trial exhausted)
       const badOcr = await reqJson(srv.baseUrl, '/api/chat', {
         method: 'POST',
         headers: devHeaders,
@@ -196,21 +196,13 @@ for (const driver of ['sqlite', 'file']) {
       });
       assert.equal(badOcr.status, 400);
 
-      for (let i = 0; i < 6; i++) {
-        const ocrOk = await reqJson(srv.baseUrl, '/api/chat', {
-          method: 'POST',
-          headers: devHeaders,
-          body: { task: 'ocr_jd', payload: { images: [TINY_JPEG_DATA_URL] } }
-        });
-        assert.equal(ocrOk.status, 200);
-      }
       const ocrBlocked = await reqJson(srv.baseUrl, '/api/chat', {
         method: 'POST',
         headers: devHeaders,
         body: { task: 'ocr_jd', payload: { images: [TINY_JPEG_DATA_URL] } }
       });
-      assert.equal(ocrBlocked.status, 429);
-      assert.equal(ocrBlocked.json.code, 'OCR_DAILY_LIMIT');
+      assert.equal(ocrBlocked.status, 402);
+      assert.equal(ocrBlocked.json.code, 'NEED_LOGIN');
 
       // 8. Email OTP send, cooldown, wrong code, valid login, one-time OTP consumption
       const email = 'alice@example.com';
@@ -429,4 +421,201 @@ test('提示词升级校验：防锚定、排雷红线、去AI腔、动态时间
   assert.ok(rs.messages[0].content.includes(ym));
   assert.ok(rs.messages[1].content.includes(ym));
 });
+
+test('微信小程序一键登录：jscode2session 换取 openid、送 3 次额度与 Pro 兑换', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tdz-wx-'));
+  const store = createSqliteStore(path.join(tmpDir, 'wx.db'));
+  await store.seedVipCards([{ code: 'ODZ-WX-0001', days: 30 }]);
+
+  const mockFetch = async url => {
+    assert.match(String(url), /api\.weixin\.qq\.com\/sns\/jscode2session/);
+    assert.match(String(url), /js_code=mock_wx_code_123/);
+    return new Response(JSON.stringify({ openid: 'oX9abcDEF1234567890', session_key: 'sk_mock' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  };
+
+  const handlers = createHandlers({
+    store,
+    wxAppId: 'wx_test_appid',
+    wxAppSecret: 'wx_test_secret',
+    fetchImpl: mockFetch
+  });
+
+  const srv = http.createServer((req, res) => {
+    const p = (req.url || '/').split('?')[0];
+    if (p === '/api/auth/wx-login') return handlers.handleWxLogin(req, res);
+    if (p === '/api/quota') return handlers.handleQuota(req, res);
+    if (p === '/api/vip/redeem') return handlers.handleVipRedeem(req, res);
+    res.statusCode = 404; res.end('Not Found');
+  });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const baseUrl = `http://127.0.0.1:${srv.address().port}`;
+
+  try {
+    const loginRes = await reqJson(baseUrl, '/api/auth/wx-login', {
+      method: 'POST',
+      body: { code: 'mock_wx_code_123' }
+    });
+    assert.equal(loginRes.status, 200);
+    assert.ok(loginRes.json.token);
+    assert.equal(loginRes.json.provider, 'wechat');
+    assert.equal(loginRes.json.isNewUser, true);
+    assert.equal(loginRes.json.quota.loggedIn, true);
+    assert.equal(loginRes.json.quota.remaining, 3);
+
+    const authHeaders = { Authorization: `Bearer ${loginRes.json.token}` };
+    const redeemRes = await reqJson(baseUrl, '/api/vip/redeem', {
+      method: 'POST',
+      headers: authHeaders,
+      body: { code: 'ODZ-WX-0001' }
+    });
+    assert.equal(redeemRes.status, 200);
+    assert.equal(redeemRes.json.quota.plan, 'pro');
+  } finally {
+    await new Promise(r => srv.close(r));
+    store.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('简历文档解析 /api/parse-resume：TXT、DOCX、中文PDF本地解析与复杂PDF百炼兜底', async () => {
+  const zlib = require('zlib');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tdz-doc-'));
+  const store = createSqliteStore(path.join(tmpDir, 'doc.db'));
+
+  // Build minimal valid ZIP (.docx) in pure Node.js
+  function buildTestZip(name, contentStr) {
+    const nameBuf = Buffer.from(name, 'utf8');
+    const rawBuf = Buffer.from(contentStr, 'utf8');
+    const compBuf = zlib.deflateRawSync(rawBuf);
+    const localHeader = Buffer.alloc(30);
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(8, 8);
+    localHeader.writeUInt32LE(compBuf.length, 18);
+    localHeader.writeUInt32LE(rawBuf.length, 22);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+
+    const cdOffset = localHeader.length + nameBuf.length + compBuf.length;
+    const cdHeader = Buffer.alloc(46);
+    cdHeader.writeUInt32LE(0x02014b50, 0);
+    cdHeader.writeUInt16LE(20, 4);
+    cdHeader.writeUInt16LE(20, 6);
+    cdHeader.writeUInt16LE(8, 10);
+    cdHeader.writeUInt32LE(compBuf.length, 20);
+    cdHeader.writeUInt32LE(rawBuf.length, 24);
+    cdHeader.writeUInt16LE(nameBuf.length, 28);
+    cdHeader.writeUInt32LE(0, 42);
+
+    const eocd = Buffer.alloc(22);
+    eocd.writeUInt32LE(0x06054b50, 0);
+    eocd.writeUInt16LE(1, 8);
+    eocd.writeUInt16LE(1, 10);
+    eocd.writeUInt32LE(cdHeader.length + nameBuf.length, 12);
+    eocd.writeUInt32LE(cdOffset, 16);
+
+    return Buffer.concat([localHeader, nameBuf, compBuf, cdHeader, nameBuf, eocd]);
+  }
+
+  // Build minimal valid PDF with FlateDecode + ToUnicode CMap Chinese text
+  function buildChinesePdf(text) {
+    const chars = [...text];
+    const bfLines = chars.map((ch, i) => {
+      const cid = (i + 1).toString(16).toUpperCase().padStart(4, '0');
+      const uni = ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+      return `<${cid}> <${uni}>`;
+    });
+    const cmapStr = `begincmap\n${chars.length} beginbfchar\n${bfLines.join('\n')}\nendbfchar\nendcmap`;
+    const hexTokens = chars.map((_, i) => (i + 1).toString(16).toUpperCase().padStart(4, '0')).join('');
+    const contentStr = `BT /F1 12 Tf <${hexTokens}> Tj ET`;
+
+    const cmapComp = zlib.deflateSync(Buffer.from(cmapStr, 'latin1'));
+    const contComp = zlib.deflateSync(Buffer.from(contentStr, 'latin1'));
+    return Buffer.concat([
+      Buffer.from('%PDF-1.7\n1 0 obj\n<< /Filter /FlateDecode >>\nstream\n', 'latin1'),
+      cmapComp,
+      Buffer.from('\nendstream\nendobj\n2 0 obj\n<< /Filter /FlateDecode >>\nstream\n', 'latin1'),
+      contComp,
+      Buffer.from('\nendstream\nendobj\n%%EOF', 'latin1')
+    ]);
+  }
+
+  let deletedFileId = null;
+  const mockFetch = async (url, init) => {
+    const u = String(url);
+    if (u.endsWith('/files') && init.method === 'POST') {
+      return new Response(JSON.stringify({ id: 'file_mock_999' }), { status: 200 });
+    }
+    if (u.endsWith('/chat/completions')) {
+      return new Response(JSON.stringify({
+        choices: [{ message: { content: '张三｜5年高级数据分析师，精通 SQL、Python、商业化监控与 ROI 归因建模。' } }]
+      }), { status: 200 });
+    }
+    if (u.includes('/files/file_mock_999') && init.method === 'DELETE') {
+      deletedFileId = 'file_mock_999';
+      return new Response(JSON.stringify({ deleted: true }), { status: 200 });
+    }
+    throw new Error('Unexpected fetch: ' + u);
+  };
+
+  const handlers = createHandlers({ store, apiKey: 'sk-test-doc', fetchImpl: mockFetch });
+  const srv = http.createServer((req, res) => {
+    const p = (req.url || '/').split('?')[0];
+    if (p === '/api/parse-resume') return handlers.handleParseResume(req, res);
+    res.statusCode = 404; res.end('Not Found');
+  });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const baseUrl = `http://127.0.0.1:${srv.address().port}`;
+
+  try {
+    // 1. Reject old .doc
+    const oldDoc = await reqJson(baseUrl, '/api/parse-resume', {
+      method: 'POST',
+      body: { fileName: 'resume.doc', base64: Buffer.from('abc').toString('base64') }
+    });
+    assert.equal(oldDoc.status, 400);
+    assert.match(oldDoc.json.error, /\.docx/);
+
+    // 2. Parse DOCX (zero-dependency ZIP)
+    const docxXml = `<?xml version="1.0" encoding="UTF-8"?><w:document><w:body><w:p><w:r><w:t>李四 — 高级产品经理</w:t></w:r></w:p><w:p><w:r><w:t>负责商业化增长与 AI 对话产品从 0 到 1 上线，精通 SQL 与数据分析。</w:t></w:r></w:p></w:body></w:document>`;
+    const docxBuf = buildTestZip('word/document.xml', docxXml);
+    const docxRes = await reqJson(baseUrl, '/api/parse-resume', {
+      method: 'POST',
+      body: { fileName: '李四_简历.docx', base64: docxBuf.toString('base64') }
+    });
+    assert.equal(docxRes.status, 200);
+    assert.equal(docxRes.json.method, 'local-docx');
+    assert.match(docxRes.json.text, /高级产品经理/);
+    assert.match(docxRes.json.text, /AI 对话产品/);
+
+    // 3. Parse Chinese PDF locally via FlateDecode + ToUnicode CMap
+    const cnPdfBuf = buildChinesePdf('王五三年数据分析师擅长指标体系搭建监控预警与商业化策略归因优化');
+    const pdfRes = await reqJson(baseUrl, '/api/parse-resume', {
+      method: 'POST',
+      body: { fileName: '王五_简历.pdf', base64: cnPdfBuf.toString('base64') }
+    });
+    assert.equal(pdfRes.status, 200);
+    assert.equal(pdfRes.json.method, 'local-pdf');
+    assert.match(pdfRes.json.text, /数据分析师/);
+
+    // 4. Scanned PDF falls back seamlessly to DashScope qwen-long + cleans up uploaded file
+    const scanPdfBuf = Buffer.from('%PDF-1.7\n1 0 obj << /Subtype /Image >> stream\nIMGDATA\nendstream\nendobj\n%%EOF', 'latin1');
+    const aiPdfRes = await reqJson(baseUrl, '/api/parse-resume', {
+      method: 'POST',
+      body: { fileName: '扫描件.pdf', base64: scanPdfBuf.toString('base64') }
+    });
+    assert.equal(aiPdfRes.status, 200);
+    assert.equal(aiPdfRes.json.method, 'ai-pdf');
+    assert.match(aiPdfRes.json.text, /高级数据分析师/);
+    assert.equal(deletedFileId, 'file_mock_999');
+  } finally {
+    await new Promise(r => srv.close(r));
+    store.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+
 

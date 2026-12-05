@@ -8,8 +8,10 @@ const {
   handleQuota,
   handleSendCode,
   handleLogin,
+  handleWxLogin,
   handleVipRedeem,
-  handleChat
+  handleChat,
+  handleParseResume
 } = require('../lib/handlers');
 
 const ROOT_DIR = path.join(__dirname, '..');
@@ -58,9 +60,11 @@ async function handleRequest(req, res) {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (urlPath === '/api/chat') return handleChat(req, res);
+  if (urlPath === '/api/parse-resume') return handleParseResume(req, res);
   if (urlPath === '/api/quota') return handleQuota(req, res);
   if (urlPath === '/api/auth/send-code') return handleSendCode(req, res);
   if (urlPath === '/api/auth/login') return handleLogin(req, res);
+  if (urlPath === '/api/auth/wx-login') return handleWxLogin(req, res);
   if (urlPath === '/api/vip/redeem') return handleVipRedeem(req, res);
 
   if (urlPath === '/health') {
