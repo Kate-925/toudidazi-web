@@ -1191,7 +1191,7 @@
           <span id="resStatusBadge" class="tag yellow">待投递</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="exportCurrentReportMd()">📥 导出报告</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCurrentReportPdf()">📄 导出 PDF</button>
           <select id="resStatusSelect" style="width:auto; padding:7px 12px; font-size:13px;" onchange="updateCurrentRecordStatus(this.value)">
             <option value="待投递">状态：待投递</option>
             <option value="已投递">状态：已投递</option>
@@ -2985,91 +2985,394 @@ function updateCurrentRecordStatus(s) {
   showToast('状态已更新：' + s);
 }
 
-// ==================== EXPORT MARKDOWN REPORT ====================
-function exportCurrentReportMd() {
-  if (!currentRecord) return;
-  const r = currentRecord;
+// ==================== EXPORT COMPLETE PDF REPORT ====================
+function formatPdfText(text) {
+  return escapeHtml(text || '').replace(
+    /\[([^\]]+)\]/g,
+    (_, inner) => `<span class="pdf-pill">[${inner}]</span>`
+  );
+}
+
+function buildPrintableReportHtml(r, pdfTitle) {
   const a = r.analysis || {};
   const ja = a.jobAnalysis || {};
-  const lines = [
-    `# ${r.company} · ${r.jobTitle} — offer 投递搭子深度分析报告`,
-    '',
-    `- 生成时间：${r.createdAt || ''}`,
-    `- 投递状态：${r.status || '待投递'}`,
-    `- 匹配度得分：${computeVerifiedScore(a) ?? '--'} / 100（${a.verdict || '未评定'}）`,
-    `- 综合判断：${a.summary || ''}`,
-    ''
-  ];
+  const score = computeVerifiedScore(a);
+  const scoreColor = typeof score === 'number' ? (score >= 80 ? '#059669' : (score >= 60 ? '#D97706' : '#E11D48')) : '#64748B';
 
-  if (a.pros?.length) {
-    lines.push('## ✅ 加分项', ...a.pros.map(p => `- ${p}`), '');
+  const sections = [];
+
+  // 1. 岗位解析
+  if (ja.scoreBreakdown?.length || ja.corePainPoints?.length || ja.hiddenRequirements?.length) {
+    const bdCards = (ja.scoreBreakdown || []).map(it => {
+      const sVal = Number(it.score) || 0;
+      const mVal = Number(it.max) || 1;
+      const pct = Math.min(100, Math.max(0, Math.round((sVal / mVal) * 100)));
+      const barColor = pct >= 80 ? '#10B981' : (pct >= 60 ? '#F59E0B' : '#F43F5E');
+      return `
+        <div class="mini-card">
+          <div class="row-between"><strong>${escapeHtml(it.name)}</strong><span class="badge badge-gold">${sVal} / ${mVal}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barColor};"></div></div>
+          <div class="muted">${escapeHtml(it.reason)}</div>
+        </div>`;
+    }).join('');
+
+    sections.push(`
+      <section class="sec">
+        <h2>一、岗位解析与匹配度拆解</h2>
+        ${bdCards ? `<div class="grid-2">${bdCards}</div>` : ''}
+        <div class="grid-2 mt-12">
+          ${ja.corePainPoints?.length ? `
+            <div class="card">
+              <h3>🎯 JD 核心业务痛点</h3>
+              <ul>${ja.corePainPoints.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+            </div>` : ''}
+          ${ja.hiddenRequirements?.length ? `
+            <div class="card">
+              <h3>🔎 隐形考察点与门槛</h3>
+              <ul>${ja.hiddenRequirements.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+            </div>` : ''}
+        </div>
+      </section>`);
   }
-  if (a.cons?.length) {
-    lines.push('## ⚠️ 简历短板与补强', ...a.cons.map(c => `- ${c}`), '');
+
+  // 2. 简历微调 + 口语范本 + 工作/项目两套填空示范
+  if (a.resumeOrder || a.rewrites?.length || a.templates) {
+    const ord = a.resumeOrder || {};
+    const rewritesHtml = (a.rewrites || []).map((rw, idx) => `
+      <div class="card avoid-break">
+        <div class="row-between mb-6">
+          <span class="badge">${escapeHtml(rw.section || '经历 ' + (idx + 1))}</span>
+          <span class="muted">改写 #${idx + 1}</span>
+        </div>
+        <div class="muted mb-6"><strong>原句：</strong>${escapeHtml(rw.original)}</div>
+        ${rw.keywords?.length ? `<div class="tags mb-6">${rw.keywords.map(k => `<span class="badge badge-gold">${escapeHtml(k)}</span>`).join('')}</div>` : ''}
+        <div class="quote-box"><strong>改写后书面句：</strong><div class="pre-line mt-4">${formatPdfText(rw.improved)}</div></div>
+        ${rw.pitch ? `<div class="pitch-box"><strong>🎤 面试怎么讲（1.5 分钟口语范本）：</strong><div class="pre-line mt-4">${formatPdfText(rw.pitch)}</div></div>` : ''}
+        ${rw.followUp ? `<div class="followup-box"><strong>⚡ 高频追问与应对思路：</strong>${escapeHtml(rw.followUp)}</div>` : ''}
+      </div>`).join('');
+
+    const tplWork = a.templates?.work;
+    const tplProj = a.templates?.project;
+    const tplHtml = (tplWork || tplProj) ? `
+      <h3 class="sub-h3">相关经历填空式写法示范</h3>
+      <div class="grid-2">
+        ${tplWork ? `
+          <div class="card avoid-break">
+            <div class="mb-6"><span class="badge badge-gold">按工作/实习经历</span> <span class="muted">目标能力：${escapeHtml(tplWork.targetSkill)}</span></div>
+            <div class="quote-box pre-line">${formatPdfText(tplWork.example)}</div>
+          </div>` : ''}
+        ${tplProj ? `
+          <div class="card avoid-break">
+            <div class="mb-6"><span class="badge badge-blue">按项目/比赛经历</span> <span class="muted">目标能力：${escapeHtml(tplProj.targetSkill)}</span></div>
+            <div class="quote-box pre-line">${formatPdfText(tplProj.example)}</div>
+          </div>` : ''}
+      </div>` : '';
+
+    sections.push(`
+      <section class="sec">
+        <h2>二、简历微调建议 & 面试口语范本</h2>
+        ${(ord.pinTop || ord.trimDown) ? `
+          <div class="card avoid-break">
+            <div class="mb-6"><strong>📌 建议置顶：</strong>${escapeHtml(ord.pinTop || '暂无')}</div>
+            <div><strong>✂️ 建议精简：</strong>${escapeHtml(ord.trimDown || '暂无')}</div>
+          </div>` : ''}
+        ${rewritesHtml}
+        ${tplHtml}
+      </section>`);
   }
-  if (ja.scoreBreakdown?.length) {
-    lines.push('## 📊 4 维度匹配度拆解', ...ja.scoreBreakdown.map(b => `- **${b.name}**（${b.score}/${b.max}）：${b.reason}`), '');
-  }
-  if (ja.corePainPoints?.length) {
-    lines.push('## 🎯 JD 核心业务痛点', ...ja.corePainPoints.map(p => `- ${p}`), '');
-  }
-  if (ja.hiddenRequirements?.length) {
-    lines.push('## 🔎 隐形考察点与门槛', ...ja.hiddenRequirements.map(h => `- ${h}`), '');
-  }
-  if (a.resumeOrder?.pinTop || a.resumeOrder?.trimDown) {
-    lines.push('## ✍️ 简历经历排序建议', `- **建议置顶**：${a.resumeOrder.pinTop || ''}`, `- **建议精简**：${a.resumeOrder.trimDown || ''}`, '');
-  }
-  if (a.rewrites?.length) {
-    lines.push('## ✍️ 简历改写对比 & 面试口语');
-    a.rewrites.forEach((rw, i) => {
-      lines.push(
-        `### ${i + 1}. ${rw.section || '经历'}`,
-        `- **原句**：${rw.original || ''}`,
-        `- **改写后**：${rw.improved || ''}`,
-        rw.pitch ? `- **面试怎么讲**：${rw.pitch}` : '',
-        rw.followUp ? `- **高频追问**：${rw.followUp}` : '',
-        ''
-      );
-    });
-  }
+
+  // 3. 专属自我介绍 + 暗藏匹配点
   if (a.selfIntro?.script) {
-    lines.push('## 🎤 专属面试自我介绍', a.selfIntro.focusNote ? `> 构思说明：${a.selfIntro.focusNote}` : '', '', a.selfIntro.script, '');
+    const si = a.selfIntro;
+    sections.push(`
+      <section class="sec">
+        <h2>三、专属面试自我介绍（1–1.5 分钟口语版）</h2>
+        ${si.focusNote ? `<div class="callout callout-green"><strong>💡 构思说明：</strong>${escapeHtml(si.focusNote)}</div>` : ''}
+        <div class="card avoid-break">
+          <div class="quote-box pre-line" style="font-size:13px;">${formatPdfText(si.script)}</div>
+        </div>
+        ${si.matchHighlights?.length ? `
+          <div class="card avoid-break">
+            <h3>🎯 暗藏的 JD 匹配点</h3>
+            <ul>${si.matchHighlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+          </div>` : ''}
+      </section>`);
   }
+
+  // 4. 完整面试准备清单（含高频快刷池 & 面前待办）
   if (r.interview) {
     const iv = r.interview;
-    lines.push('## 📋 面试准备清单');
-    if (iv.focusPoints?.length) lines.push('### 岗位重点', ...iv.focusPoints.map(f => `- ${f}`), '');
-    if (iv.questions?.length) {
-      lines.push('### 核心精讲题');
-      iv.questions.forEach((q, i) => {
-        lines.push(`#### Q${i + 1} [${q.category || '精讲'}] ${q.q}`, `- 潜台词：${q.subtext || ''}`, `- 破题句：${q.opener || ''}`);
-        if (q.keyPoints?.length) lines.push(`- 得分要点：${q.keyPoints.join('；')}`);
-        if (q.sampleAnswer) lines.push(`- 示范回答：${q.sampleAnswer}`);
-        lines.push('');
-      });
-    }
-    if (iv.reverseQuestions?.length) lines.push('### 高质量反问', ...iv.reverseQuestions.map(q => `- ${q}`), '');
-  }
-  if (r.research) {
-    const rs = r.research;
-    lines.push(`## 🛡️ 公司背调：${rs.company || r.company}（${rs.stage || ''}）`, rs.business || '', '');
-    if (rs.risks?.length) lines.push('### 避坑扫描', ...rs.risks.map(x => `- [${x.level}] ${x.text}`), '');
-    if (rs.recentNews?.length) lines.push('### 近期动态', ...rs.recentNews.map(n => `- ${n.date ? `[${n.date}] ` : ''}${n.text}`), '');
-    if (rs.selfCheckTips?.length) lines.push('### 自查建议', ...rs.selfCheckTips.map(t => `- ${t}`), '');
+    const qCards = (iv.questions || []).map((q, i) => `
+      <div class="card avoid-break">
+        <div class="row-between mb-6"><span class="badge badge-green">${escapeHtml(q.category || '精讲')}</span><span class="muted">Q${i + 1}</span></div>
+        <div class="q-title">${escapeHtml(q.q)}</div>
+        ${q.subtext ? `<div class="muted mb-4"><strong>潜台词：</strong>${escapeHtml(q.subtext)}</div>` : ''}
+        ${q.opener ? `<div class="muted mb-4"><strong>破题句：</strong>${escapeHtml(q.opener)}</div>` : ''}
+        ${q.keyPoints?.length ? `<div class="muted mb-6"><strong>得分要点：</strong><ul>${q.keyPoints.map(k => `<li>${escapeHtml(k)}</li>`).join('')}</ul></div>` : ''}
+        ${q.sampleAnswer ? `<div class="quote-box pre-line">${formatPdfText(q.sampleAnswer)}</div>` : ''}
+      </div>`).join('');
+
+    const poolHtml = iv.highFreqPool?.length ? `
+      <h3 class="sub-h3">高频快刷池</h3>
+      ${iv.highFreqPool.map((p, i) => `
+        <div class="card avoid-break">
+          <div class="row-between mb-4"><strong>高频 #${i + 1}：${escapeHtml(p.q)}</strong>${p.focus ? `<span class="badge">${escapeHtml(p.focus)}</span>` : ''}</div>
+          <div class="muted">${(p.points || []).map(escapeHtml).join(' ｜ ')}</div>
+        </div>`).join('')}` : '';
+
+    const todoHtml = iv.todos?.length ? `
+      <div class="card avoid-break">
+        <h3>面前待办 Checklist</h3>
+        <ul class="todo-list">${iv.todos.map(t => `
+          <li class="${t.done ? 'todo-done' : ''}">
+            <span class="chk">${t.done ? '☑' : '☐'}</span>
+            <span class="badge badge-gold">${escapeHtml(t.priority || '高')}优</span>
+            <span>${escapeHtml(t.task)}</span>
+          </li>`).join('')}</ul>
+      </div>` : '';
+
+    const revHtml = iv.reverseQuestions?.length ? `
+      <div class="card avoid-break">
+        <h3>高质量反问问题</h3>
+        <ul>${iv.reverseQuestions.map(q => `<li>${escapeHtml(typeof q === 'string' ? q : (q?.q || ''))}</li>`).join('')}</ul>
+      </div>` : '';
+
+    sections.push(`
+      <section class="sec">
+        <h2>四、面试准备清单</h2>
+        ${iv.focusPoints?.length ? `<div class="card avoid-break"><h3>01 岗位重点</h3><ul>${iv.focusPoints.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>` : ''}
+        ${qCards ? `<h3 class="sub-h3">核心精讲题</h3>${qCards}` : ''}
+        ${poolHtml}
+        ${todoHtml}
+        ${revHtml}
+      </section>`);
   }
 
-  const md = lines.filter(l => l !== undefined).join('\n');
-  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const aEl = document.createElement('a');
-  const safeName = `${r.company}_${r.jobTitle}`.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60);
-  aEl.href = url;
-  aEl.download = `${safeName}_offer分析报告.md`;
-  document.body.appendChild(aEl);
-  aEl.click();
-  document.body.removeChild(aEl);
-  URL.revokeObjectURL(url);
-  showToast('✓ 已导出 Markdown 报告');
+  // 5. 完整公司背调（含面试反问子弹）
+  if (r.research) {
+    const rs = r.research;
+    sections.push(`
+      <section class="sec">
+        <h2>五、公司背景调研：${escapeHtml(rs.company || r.company)}</h2>
+        ${rs.isSmallOrUnknown ? `<div class="callout callout-warn">⚠️ 提示：该公司公开信息较少或存在简称歧义，建议结合下方「自查清单」核对工商全称与风险记录。</div>` : ''}
+        <div class="card avoid-break">
+          <div class="row-between mb-6"><strong>主营业务与商业逻辑</strong><span class="badge badge-gold">${escapeHtml(rs.stage || '待核实')}</span></div>
+          <div>${escapeHtml(rs.business || '')}</div>
+        </div>
+        ${rs.risks?.length ? `
+          <div class="card avoid-break">
+            <h3>⚠️ 避坑扫描</h3>
+            <ul>${rs.risks.map(x => `<li><span class="badge ${x.level === '风险' ? 'badge-red' : 'badge-gold'}">${escapeHtml(x.level || '关注')}</span> ${escapeHtml(x.text)}</li>`).join('')}</ul>
+          </div>` : ''}
+        ${rs.recentNews?.length ? `
+          <div class="card avoid-break">
+            <h3>📰 近期动态</h3>
+            <ul>${rs.recentNews.map(n => `<li>${n.date ? `<span class="badge">${escapeHtml(n.date)}</span> ` : ''}${escapeHtml(n.text)}</li>`).join('')}</ul>
+          </div>` : ''}
+        ${rs.reverseQuestions?.length ? `
+          <div class="card avoid-break">
+            <h3>🎯 面试反问子弹</h3>
+            <ul>${rs.reverseQuestions.map(q => {
+              const txt = typeof q === 'string' ? q : (q?.q || '');
+              const typ = typeof q === 'object' && q?.type ? q.type : '反问';
+              return `<li><span class="badge badge-green">${escapeHtml(typ)}</span> ${escapeHtml(txt)}</li>`;
+            }).join('')}</ul>
+          </div>` : ''}
+        ${rs.selfCheckTips?.length ? `
+          <div class="card avoid-break">
+            <h3>🔎 面试前自查清单</h3>
+            <ul>${rs.selfCheckTips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+          </div>` : ''}
+      </section>`);
+  }
+
+  // 6. 附录：岗位 JD 原文
+  if (r.jdText) {
+    sections.push(`
+      <section class="sec">
+        <h2>附录：岗位 JD 原文</h2>
+        <div class="card"><div class="jd-pre">${escapeHtml(r.jdText)}</div></div>
+      </section>`);
+  }
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(pdfTitle)}</title>
+  <style>
+    @page { size: A4; margin: 13mm 14mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body {
+      margin: 0; color: #0F172A; background: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 12px; line-height: 1.65;
+    }
+    .header {
+      border-bottom: 2px solid #0F172A; padding-bottom: 12px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+    }
+    .brand { font-size: 11px; font-weight: 800; color: #B45309; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .header h1 { margin: 0; font-size: 20px; font-weight: 800; color: #0F172A; line-height: 1.3; }
+    .meta { margin-top: 5px; font-size: 11px; color: #475569; }
+    .score-pill {
+      flex-shrink: 0; text-align: center; border: 2px solid ${scoreColor};
+      border-radius: 12px; padding: 8px 14px; min-width: 96px;
+    }
+    .score-num { font-size: 24px; font-weight: 900; color: ${scoreColor}; line-height: 1.1; }
+    .score-label { font-size: 10.5px; font-weight: 700; color: ${scoreColor}; margin-top: 2px; }
+    .summary-box {
+      background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #D97706;
+      border-radius: 8px; padding: 11px 14px; margin-bottom: 14px;
+    }
+    .sec { margin-bottom: 16px; }
+    h2 {
+      font-size: 14.5px; font-weight: 800; color: #0F172A; margin: 14px 0 9px;
+      padding: 4px 0 4px 9px; border-left: 3.5px solid #D97706;
+      background: linear-gradient(90deg, #FFFBEB, transparent);
+      page-break-after: avoid; break-after: avoid;
+    }
+    h3 { font-size: 12.5px; font-weight: 700; color: #1E293B; margin: 0 0 6px; }
+    .sub-h3 { margin: 10px 0 7px; color: #334155; page-break-after: avoid; break-after: avoid; }
+    .card {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 9px;
+    }
+    .mini-card {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 9px 11px;
+      break-inside: avoid;
+    }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mt-4 { margin-top: 4px; } .mt-12 { margin-top: 10px; } .mb-4 { margin-bottom: 4px; } .mb-6 { margin-bottom: 6px; }
+    .muted { color: #475569; font-size: 11.5px; }
+    .pre-line { white-space: pre-line; }
+    .jd-pre { white-space: pre-wrap; font-size: 11px; color: #334155; line-height: 1.6; }
+    ul { margin: 4px 0 0; padding-left: 17px; }
+    li { margin-bottom: 4px; }
+    .badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px;
+      border-radius: 999px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;
+    }
+    .badge-gold { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .badge-green { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
+    .badge-red { background: #FFE4E6; color: #9F1239; border-color: #FDA4AF; }
+    .badge-blue { background: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+    .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .bar-track { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 5px 0; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .quote-box {
+      background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px;
+      padding: 8px 10px; color: #0F172A; font-size: 12px;
+    }
+    .pitch-box {
+      margin-top: 7px; background: #F0F9FF; border: 1px solid #BAE6FD;
+      border-left: 3px solid #0284C7; border-radius: 6px; padding: 8px 10px; font-size: 11.8px;
+    }
+    .followup-box {
+      margin-top: 6px; padding-top: 6px; border-top: 1px dashed #CBD5E1;
+      font-size: 11.5px; color: #334155;
+    }
+    .callout { border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 11.5px; }
+    .callout-green { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .callout-warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+    .pdf-pill {
+      display: inline-block; background: #FEF3C7; color: #92400E;
+      border: 1px dashed #D97706; border-radius: 4px; padding: 0 4px; font-weight: 700;
+    }
+    .q-title { font-size: 13px; font-weight: 800; color: #0F172A; margin-bottom: 5px; }
+    .todo-list { list-style: none; padding-left: 0; }
+    .todo-list li { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 5px; }
+    .todo-done span:last-child { text-decoration: line-through; color: #94A3B8; }
+    .chk { font-size: 13px; line-height: 1.4; }
+    .footer {
+      margin-top: 18px; padding-top: 8px; border-top: 1px solid #E2E8F0;
+      text-align: center; font-size: 10.5px; color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">✨ offer · 投递搭子 — AI 深度求职分析报告</div>
+      <h1>${escapeHtml(r.company || '目标公司')} · ${escapeHtml(r.jobTitle || '目标岗位')}</h1>
+      <div class="meta">
+        生成时间：${escapeHtml(r.createdAt || '')} ｜ 投递状态：${escapeHtml(r.status || '待投递')} ｜ 关联简历：${escapeHtml(r.resumeName || '个人简历')}${r.experienceLevel ? `（${escapeHtml(r.experienceLevel)}）` : ''}
+      </div>
+    </div>
+    <div class="score-pill">
+      <div class="score-num">${typeof score === 'number' ? score : '--'}<span style="font-size:12px;font-weight:600;">/100</span></div>
+      <div class="score-label">${escapeHtml(a.verdict || '评估报告')}</div>
+    </div>
+  </div>
+
+  <div class="summary-box avoid-break">
+    <div style="font-weight:800; font-size:13px; margin-bottom:5px;">综合判断：${escapeHtml(a.summary || '请查看下方详细分析')}</div>
+    ${a.pros?.length ? `<div class="mb-4">${a.pros.map(p => `<div>✅ <strong>加分项：</strong>${escapeHtml(p)}</div>`).join('')}</div>` : ''}
+    ${a.cons?.length ? `<div>${a.cons.map(c => `<div>⚠️ <strong>简历短板与补强：</strong>${escapeHtml(c)}</div>`).join('')}</div>` : ''}
+  </div>
+
+  ${sections.join('')}
+
+  <div class="footer">由 offer · 投递搭子 生成 · 祝你接住心仪 Offer 🌠</div>
+</body>
+</html>`;
+}
+
+function exportCurrentReportPdf() {
+  if (!currentRecord) return;
+  const safeName = `${currentRecord.company || '岗位'}_${currentRecord.jobTitle || '报告'}`
+    .replace(/[\\/:*?"<>|\s]+/g, '_')
+    .slice(0, 60);
+  const pdfTitle = `${safeName}_offer分析报告`;
+  const reportHtml = buildPrintableReportHtml(currentRecord, pdfTitle);
+
+  const prevTitle = document.title;
+  const oldFrame = document.getElementById('pdfPrintFrame');
+  if (oldFrame) oldFrame.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'pdfPrintFrame';
+  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;';
+  document.body.appendChild(iframe);
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    document.title = prevTitle;
+    setTimeout(() => { try { iframe.remove(); } catch {} }, 800);
+  };
+
+  try {
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(reportHtml);
+    doc.close();
+
+    document.title = pdfTitle;
+    iframe.contentWindow.addEventListener('afterprint', cleanup, { once: true });
+    window.addEventListener('afterprint', cleanup, { once: true });
+    setTimeout(cleanup, 15000);
+
+    showToast('📄 正在打开 PDF 打印预览，请选择「另存为 PDF」');
+    setTimeout(() => {
+      try {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch {
+        // Fallback for restricted WebViews: open printable page in new tab
+        const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+        window.open(URL.createObjectURL(blob), '_blank');
+        cleanup();
+      }
+    }, 150);
+  } catch {
+    const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+    window.open(URL.createObjectURL(blob), '_blank');
+    cleanup();
+  }
 }
 
 // ==================== INTERVIEW & RESEARCH (XSS-SAFE + ALL FIELDS) ====================
