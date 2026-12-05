@@ -667,7 +667,8 @@
     .wish-fountain-card {
       position: relative;
       overflow: hidden;
-      height: 670px;
+      min-height: 670px;
+      height: auto;
       display: flex;
       flex-direction: column;
     }
@@ -677,7 +678,7 @@
       flex-shrink: 0;
     }
     .wish-fountain-card .dropzone {
-      max-height: 250px;
+      max-height: 210px;
       overflow-y: auto;
     }
     .trevi-bg {
@@ -1058,7 +1059,7 @@
                   <input type="text" id="ocrCompanyInput" placeholder="公司名称" />
                   <input type="text" id="ocrJobTitleInput" placeholder="岗位名称" />
                 </div>
-                <textarea id="ocrJdTextarea" rows="5" placeholder="完整 JD 内容"></textarea>
+                <textarea id="ocrJdTextarea" rows="3" style="min-height:84px; max-height:150px;" placeholder="完整 JD 内容"></textarea>
               </div>
             </div>
 
@@ -1185,7 +1186,7 @@
     <section id="view-result" class="view">
       <div class="result-topbar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="switchView('home')">← 录入新岗位</button>
+          <button class="btn btn-outline btn-sm" onclick="startNewJobEntry()">← 录入新岗位</button>
           <h2 id="resHeaderTitle" style="margin:0; font-size:20px; font-weight:800; color:#FFF;">岗位分析中...</h2>
           <span id="resStatusBadge" class="tag yellow">待投递</span>
         </div>
@@ -2106,6 +2107,15 @@ function switchView(viewId) {
   if (viewId === 'history') renderHistoryList();
   updateCarouselLoopState();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startNewJobEntry() {
+  clearJobImgs();
+  const manualJd = document.getElementById('manualJdTextarea');
+  if (manualJd) manualJd.value = '';
+  const errBox = document.getElementById('homeErrorBox');
+  if (errBox) errBox.classList.add('hidden');
+  switchView('home');
 }
 
 function switchInputMode(mode) {
