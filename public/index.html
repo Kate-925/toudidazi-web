@@ -2535,7 +2535,11 @@ function runStage1(record, jdText, overrideCompany, overrideJobTitle) {
     record._loadingStage1 = false;
     if (currentRecord?.id === record.id) {
       setTabPill('jobAnalysis', '', '');
-      document.getElementById('resSummary').textContent = '岗位解析未完成';
+      document.getElementById('resMatchScore').textContent = '--';
+      const vTag = document.getElementById('resVerdictTag');
+      vTag.textContent = '解析未完成';
+      vTag.className = 'tag red';
+      document.getElementById('resSummary').textContent = '岗位解析未完成，点击下方按钮可免费重试';
       document.getElementById('jobAnalysisContent').innerHTML = `
         <div class="notice-box notice-err" style="justify-content:space-between; align-items:center;">
           <span>岗位解析失败：${escapeHtml(err.message)}</span>
