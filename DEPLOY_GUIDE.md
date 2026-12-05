@@ -28,7 +28,7 @@ toudidazi/
 │   ├── store.js              # Upstash Redis / SQLite / 原子 JSON 存储层
 │   └── handlers.js           # 核心业务逻辑
 ├── scripts/gen-cards.js      # 批量生成 Pro 卡密工具
-├── server.js                 # ECS / 阿里云 FC / 本地启动入口
+├── scripts/server.js                 # ECS / 阿里云 FC / 本地启动入口
 ├── vercel.json               # Vercel 函数超时配置
 └── .env.example              # 环境变量配置模板
 ```
@@ -71,10 +71,10 @@ export EMAIL_FROM="offer · 投递搭子 <你的邮箱@qq.com>"
 export VIP_CARDS="ODZ-TEST-0001:30,ODZ-TEST-0002:90"
 
 # 本地/前台运行测试
-node server.js
+node scripts/server.js
 
 # 生产守护运行（建议配合 Nginx/Caddy 绑定 HTTPS 域名）
-pm2 start server.js --name toudidazi
+pm2 start scripts/server.js --name toudidazi
 ```
 
 > Nginx 反向代理记得设置 `client_max_body_size 12m;` 和 `proxy_read_timeout 70s;`，防止多图上传或长分析超时。
@@ -98,7 +98,7 @@ pm2 start server.js --name toudidazi
 ## 部署方式三：阿里云函数计算 FC（国内直连·无服务器按量计费）
 
 1. 登录 **阿里云函数计算 FC** → 创建 **Web 函数**（运行环境选 **Node.js 20** 或 **Node.js 22**）。
-2. 上传 `toudidazi/` 压缩包，启动命令填 `node server.js`，监听端口填 `9000`，函数执行超时建议设为 `65` 秒。
+2. 上传 `toudidazi/` 压缩包，启动命令填 `node scripts/server.js`，监听端口填 `9000`，函数执行超时建议设为 `65` 秒。
 3. **持久化配置（二选一）**：
    - 配置 `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`（推荐，多实例共享）；
    - 或挂载阿里云 NAS 文件系统到 `/mnt/auto`，设置 `DATA_FILE=/mnt/auto/toudidazi.db`。

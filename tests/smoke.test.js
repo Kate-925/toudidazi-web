@@ -12,7 +12,7 @@ process.env.JWT_SECRET = 'test-secret-key-for-toudidazi-smoke-suite-32bytes';
 const { createSqliteStore, createFileStore } = require('../lib/store');
 const { createHandlers } = require('../lib/handlers');
 const { sendViaSmtp } = require('../lib/mailer');
-const { createServer } = require('../server');
+const { createServer } = require('../scripts/server');
 
 const TINY_JPEG_DATA_URL = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==';
 

@@ -1,20 +1,21 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { CONFIG } = require('./lib/config');
-const { getStore } = require('./lib/store');
-const { sendJson } = require('./lib/http');
+const { CONFIG } = require('../lib/config');
+const { getStore } = require('../lib/store');
+const { sendJson } = require('../lib/http');
 const {
   handleQuota,
   handleSendCode,
   handleLogin,
   handleVipRedeem,
   handleChat
-} = require('./lib/handlers');
+} = require('../lib/handlers');
 
-const PUBLIC_DIR = path.join(__dirname, 'public');
-const INDEX_FILE = fs.existsSync(path.join(__dirname, 'public', 'index.html'))
-  ? path.join(__dirname, 'public', 'index.html')
+const ROOT_DIR = path.join(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const INDEX_FILE = fs.existsSync(path.join(PUBLIC_DIR, 'index.html'))
+  ? path.join(PUBLIC_DIR, 'index.html')
   : path.join(process.cwd(), 'public', 'index.html');
 
 const MIME_TYPES = {
