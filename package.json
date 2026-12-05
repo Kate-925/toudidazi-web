@@ -1,10 +1,12 @@
 {
   "name": "toudidazi-web",
-  "version": "1.0.0",
-  "description": "offer · 投递搭子 — AI 求职排雷、打招呼语与面试助手（可部署上线版）",
+  "version": "2.0.0",
+  "description": "offer · 投递搭子 — AI 岗位快筛、简历微调、面试清单与公司背调（全平台可部署版）",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/smoke.test.js",
+    "gen-cards": "node scripts/gen-cards.js"
   },
   "engines": {
     "node": ">=18.0.0"
