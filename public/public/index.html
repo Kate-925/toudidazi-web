@@ -187,55 +187,19 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .home-grid { display: grid; grid-template-columns: 1.15fr 1.05fr; gap: 32px; align-items: center; }
+    .home-grid { display: grid; grid-template-columns: 1.08fr 1.08fr; gap: 30px; align-items: start; }
     .home-left { order: 2; }
-    .home-right { order: 1; }
+    .home-right { order: 1; display: flex; flex-direction: column; gap: 16px; }
     @media (max-width: 960px) {
       .home-grid { grid-template-columns: 1fr; gap: 16px; }
-      .home-right { display: contents; }
-      .home-right .wish-banner { order: 1; margin-bottom: 0; }
-      .home-right .carousel-3d-wrap { order: 2; height: 350px; transform: scale(0.88); }
-      .home-right .hero-title { order: 3; margin-bottom: 4px; font-size: 24px !important; text-align: center; }
-      .home-left { order: 4; }
+      .home-right { order: 1; gap: 12px; }
+      .home-right .hero-title { margin-bottom: 0; font-size: 23px !important; text-align: center; }
+      .home-left { order: 2; }
+      .feature-mini-grid { display: none !important; }
     }
-
-    /* ===== Starlight Wish Note Banner ===== */
-    .wish-banner {
-      display: flex; align-items: center; gap: 14px;
-      padding: 4px 0; margin-bottom: 18px;
-      position: relative;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: none;
-      box-shadow: none;
-    }
-    .wish-orb-icon {
-      width: 54px; height: 54px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 42px; cursor: pointer;
-      filter: drop-shadow(0 0 10px rgba(246, 211, 138, 0.55));
-      animation: gentleFloat 3.4s ease-in-out infinite;
-      transition: transform 0.2s var(--bounce), filter 0.2s;
-    }
-    .wish-orb-icon:active { transform: scale(0.9); }
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    .wish-text-wrap { flex: 1; }
-    .wish-kicker {
-      font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px;
-      color: var(--gold); margin-bottom: 4px; text-transform: uppercase;
-    }
-    .speech-bubble {
-      font-size: 13.8px; font-weight: 500; color: #E2E8F0; line-height: 1.55;
-      transition: opacity 0.3s ease, transform 0.3s var(--spring);
-    }
-    .speech-bubble.fading { opacity: 0; transform: translateY(-4px); }
 
     .hero-title {
-      font-size: 31px; font-weight: 800; line-height: 1.32; margin: 0 0 20px;
+      font-size: 30px; font-weight: 800; line-height: 1.3; margin: 4px 0 2px;
       letter-spacing: -0.5px; color: #FFF;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
     }
@@ -244,79 +208,340 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    /* ===== 3D Hanging Carousel (Right Showcase) ===== */
-    .carousel-3d-wrap {
-      position: relative; width: 100%; height: 420px;
-      perspective: 1150px; overflow: visible;
-      display: flex; align-items: center; justify-content: center;
-      cursor: grab; user-select: none; touch-action: pan-y;
+    /* ===== B Module: Daily Fortune Card + Draw Effects ===== */
+    .fortune-stage {
+      position: relative;
+      perspective: 1100px;
     }
-    .carousel-3d-wrap:active { cursor: grabbing; }
-
-    /* 顶部金属香槟金环形吊轨 */
-    .rail-ring {
-      position: absolute; top: 68px; left: 50%;
-      width: 370px; height: 370px; border-radius: 50%;
-      transform: translate(-50%, -50%) rotateX(78deg);
-      border: 6px solid rgba(246, 211, 138, 0.55);
-      box-shadow:
-        0 0 24px rgba(246, 211, 138, 0.25),
-        inset 0 0 18px rgba(255, 255, 255, 0.25);
-      pointer-events: none;
-    }
-    .rail-ring::after {
-      content: ''; position: absolute; inset: 5px; border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .carousel-3d-rotor {
-      position: relative; width: 220px; height: 260px;
-      margin-top: 52px;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .hang-card {
-      position: absolute; inset: 0;
-      background: linear-gradient(155deg, rgba(22, 33, 62, 0.84), rgba(11, 17, 32, 0.45));
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    .fortune-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, rgba(246, 211, 138, 0.16), rgba(15, 23, 42, 0.72) 55%, rgba(245, 158, 11, 0.11));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
       border: 1px solid var(--gold-border);
-      border-radius: 18px;
-      padding: 20px 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      backface-visibility: visible;
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(254, 240, 138, 0.22);
+      transition: transform 0.22s var(--spring), border-color 0.2s, box-shadow 0.2s;
     }
-    /* 卡片顶部衣架挂钩 */
-    .hanger-hook {
-      position: absolute; top: -44px; left: 50%; transform: translateX(-50%);
-      width: 84px; height: 46px; pointer-events: none;
+    .fortune-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(246, 211, 138, 0.65);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.5), 0 0 26px rgba(246, 211, 138, 0.18);
     }
-    .hang-top { display: flex; align-items: center; justify-content: space-between; }
-    .hang-badge {
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(246, 211, 138, 0.16); border: 1px solid var(--gold-border);
-      color: var(--gold); letter-spacing: 0.4px;
-    }
-    .hang-card h4 { margin: 12px 0 8px; font-size: 16.5px; font-weight: 800; color: #FFF; line-height: 1.35; }
-    .hang-card p { margin: 0; font-size: 13px; color: #CBD5E1; line-height: 1.6; }
-    .hang-foot {
-      margin-top: 12px; padding-top: 10px;
-      border-top: 1px dashed rgba(246, 211, 138, 0.25);
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 11.5px; color: var(--gold); font-weight: 700;
+    .fortune-card:active { transform: scale(0.99); }
+    .fortune-card.fortune-sealed {
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.2), rgba(22, 33, 62, 0.82) 55%, rgba(245, 158, 11, 0.16));
+      border-color: rgba(246, 211, 138, 0.58);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.46), 0 0 28px rgba(246, 211, 138, 0.18);
     }
 
-    .carousel-hint {
-      text-align: center; font-size: 12.5px; color: var(--text-muted);
-      margin-top: -6px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    /* 常驻鎏金流光扫过 */
+    .fortune-shimmer {
+      position: absolute;
+      top: -30%;
+      left: -70%;
+      width: 46%;
+      height: 160%;
+      background: linear-gradient(105deg, transparent 0%, rgba(254, 240, 138, 0.16) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      animation: fortuneShimmer 5.2s ease-in-out infinite;
     }
-    .carousel-hint button {
-      width: 28px; height: 28px; border-radius: 50%;
-      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
-      color: var(--gold); cursor: pointer; font-size: 13px;
+    body.bg-paused .fortune-shimmer,
+    body.bg-paused .fortune-orb,
+    body.bg-paused .fortune-draw-pill { animation-play-state: paused !important; }
+    @keyframes fortuneShimmer {
+      0%, 62% { left: -70%; opacity: 0; }
+      70% { opacity: 1; }
+      96% { left: 135%; opacity: 1; }
+      100% { left: 135%; opacity: 0; }
     }
-    .carousel-hint button:hover { background: rgba(246, 211, 138, 0.18); border-color: var(--gold-border); }
+
+    /* 阶段1：摇签抖动 */
+    .fortune-card.is-shaking {
+      border-color: #FEF08A;
+      box-shadow: 0 0 36px rgba(254, 240, 138, 0.42), 0 18px 40px rgba(0, 0, 0, 0.5);
+      animation: fortuneShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes fortuneShake {
+      0% { transform: rotate(0deg) scale(1); }
+      16% { transform: rotate(-2.2deg) translateY(-2px) scale(0.985); }
+      34% { transform: rotate(2.4deg) translateY(1px) scale(1.01); }
+      52% { transform: rotate(-2deg) translateY(-2px) scale(0.99); }
+      72% { transform: rotate(1.6deg) translateY(1px) scale(1.012); }
+      100% { transform: rotate(0deg) scale(0.975); }
+    }
+
+    /* 阶段2：3D 翻牌揭晓 */
+    .fortune-card.is-flipping {
+      border-color: #FEF08A;
+      box-shadow: 0 0 42px rgba(254, 240, 138, 0.48), 0 20px 42px rgba(0, 0, 0, 0.48);
+      animation: fortuneFlipReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fortuneFlipReveal {
+      0% { transform: rotateX(78deg) scale(0.94); opacity: 0.45; }
+      60% { transform: rotateX(-7deg) scale(1.02); opacity: 1; }
+      100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+    }
+
+    /* 每日首开神秘封皮 */
+    .fortune-cover {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 4px 2px;
+    }
+    .fortune-cover-left {
+      display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1;
+    }
+    .fortune-orb {
+      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      background: rgba(246, 211, 138, 0.16);
+      border: 1px solid rgba(246, 211, 138, 0.45);
+      box-shadow: 0 0 16px rgba(246, 211, 138, 0.25);
+      animation: fortuneOrbFloat 2.8s ease-in-out infinite;
+    }
+    .fortune-card.is-shaking .fortune-orb {
+      animation: fortuneOrbShake 0.18s linear infinite;
+    }
+    @keyframes fortuneOrbFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes fortuneOrbShake {
+      0%, 100% { transform: rotate(-12deg) scale(1.08); }
+      50% { transform: rotate(12deg) scale(1.08); }
+    }
+    .fortune-cover-title { font-size: 15px; font-weight: 800; color: #FEF08A; }
+    .fortune-cover-sub { font-size: 12.5px; color: #CBD5E1; margin-top: 3px; }
+    .fortune-draw-pill {
+      padding: 8px 15px; border-radius: 999px; flex-shrink: 0;
+      font-size: 12.5px; font-weight: 800; color: #1E1B18;
+      background: linear-gradient(135deg, #FEF08A, #F59E0B);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.36);
+      animation: fortuneDrawPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes fortuneDrawPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.34); }
+      50% { transform: scale(1.04); box-shadow: 0 4px 24px rgba(254, 240, 138, 0.62); }
+    }
+
+    .fortune-content { position: relative; z-index: 2; }
+    .fortune-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .fortune-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fortune-badge {
+      font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #FEF08A, #F59E0B);
+      color: #1E1B18; letter-spacing: 0.4px;
+      box-shadow: 0 2px 10px rgba(246, 211, 138, 0.35);
+    }
+    .fortune-tag {
+      font-size: 12px; font-weight: 700; color: var(--gold);
+    }
+    .fortune-swap {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 700; color: #E2E8F0;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .fortune-card:hover .fortune-swap {
+      background: rgba(246, 211, 138, 0.16);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+    .fortune-swap-icon { display: inline-block; }
+    .fortune-swap-icon.spin { animation: fortuneSwapSpin 0.55s ease-out; }
+    @keyframes fortuneSwapSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .fortune-line {
+      font-size: 14.5px; font-weight: 600; color: #F8FAFC; line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .fortune-tip {
+      font-size: 12.5px; color: #CBD5E1; line-height: 1.55;
+      padding: 8px 12px; border-radius: 10px;
+      background: rgba(7, 11, 22, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* 8 颗金色星芒迸发粒子 */
+    .fortune-sparks {
+      position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: visible;
+    }
+    .f-spark {
+      position: absolute; left: 50%; top: 46%;
+      font-size: 16px; color: #FEF08A;
+      text-shadow: 0 0 12px rgba(254, 240, 138, 0.92);
+      opacity: 0;
+    }
+    .fortune-sparks.active .sp1 { animation: webSpark1 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .fortune-sparks.active .sp2 { animation: webSpark2 0.76s cubic-bezier(0.16, 1, 0.3, 1) forwards; font-size: 14px; color: #F6D38A; }
+    .fortune-sparks.active .sp3 { animation: webSpark3 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; font-size: 13px; color: #FFF; }
+    .fortune-sparks.active .sp4 { animation: webSpark4 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .fortune-sparks.active .sp5 { animation: webSpark5 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; font-size: 14px; color: #FDBA74; }
+    .fortune-sparks.active .sp6 { animation: webSpark6 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; font-size: 13px; }
+    .fortune-sparks.active .sp7 { animation: webSpark7 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; color: #FFF; }
+    .fortune-sparks.active .sp8 { animation: webSpark8 0.76s cubic-bezier(0.16, 1, 0.3, 1) forwards; font-size: 12px; }
+
+    @keyframes webSpark1 { 0% { opacity: 1; transform: translate(0, 0) scale(0.4); } 100% { opacity: 0; transform: translate(-135px, -68px) scale(1.25) rotate(-45deg); } }
+    @keyframes webSpark2 { 0% { opacity: 1; transform: translate(0, 0) scale(0.4); } 100% { opacity: 0; transform: translate(135px, -72px) scale(1.2) rotate(55deg); } }
+    @keyframes webSpark3 { 0% { opacity: 1; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(-75px, -88px) scale(1.1) rotate(-30deg); } }
+    @keyframes webSpark4 { 0% { opacity: 1; transform: translate(0, 0) scale(0.4); } 100% { opacity: 0; transform: translate(75px, -86px) scale(1.25) rotate(40deg); } }
+    @keyframes webSpark5 { 0% { opacity: 1; transform: translate(0, 0) scale(0.4); } 100% { opacity: 0; transform: translate(-160px, 22px) scale(1.1) rotate(-65deg); } }
+    @keyframes webSpark6 { 0% { opacity: 1; transform: translate(0, 0) scale(0.4); } 100% { opacity: 0; transform: translate(160px, 24px) scale(1.15) rotate(65deg); } }
+    @keyframes webSpark7 { 0% { opacity: 1; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(-65px, 64px) scale(1) rotate(-25deg); } }
+    @keyframes webSpark8 { 0% { opacity: 1; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(65px, 64px) scale(1) rotate(30deg); } }
+
+    /* ===== A Module: Dynamic Onboarding / Progress Hub ===== */
+    .hub-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-glass);
+    }
+    .hub-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hub-title {
+      font-size: 14px; font-weight: 800; color: #FFF;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .hub-link-btn {
+      background: transparent; border: none; padding: 4px 8px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--gold);
+      cursor: pointer; transition: background 0.18s;
+    }
+    .hub-link-btn:hover { background: rgba(246, 211, 138, 0.14); }
+
+    /* Onboarding 4-Step Flow Strip */
+    .flow-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .flow-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .flow-step {
+      padding: 9px 8px; border-radius: 12px; text-align: center;
+      background: rgba(7, 11, 22, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .flow-step-num {
+      font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 2px;
+    }
+    .flow-step-name {
+      font-size: 12.5px; font-weight: 700; color: #F1F5F9;
+    }
+
+    .demo-cta-btn {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.18), rgba(245, 158, 11, 0.16));
+      border: 1px solid var(--gold-border);
+      color: #FFF; cursor: pointer; text-align: left;
+      transition: transform 0.2s var(--spring), background 0.2s, box-shadow 0.2s;
+    }
+    .demo-cta-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.26), rgba(245, 158, 11, 0.24));
+      box-shadow: 0 10px 26px rgba(246, 211, 138, 0.18);
+    }
+    .demo-cta-btn:active { transform: scale(0.99); }
+    .demo-cta-main { font-size: 14px; font-weight: 800; color: #FEF08A; }
+    .demo-cta-sub { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+    .demo-cta-arrow {
+      font-size: 18px; font-weight: 800; color: var(--gold); flex-shrink: 0;
+    }
+
+    /* Returning User Progress Dashboard */
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-cell {
+      padding: 10px 8px; border-radius: 12px; text-align: center;
+      background: rgba(7, 11, 22, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stat-val {
+      font-size: 20px; font-weight: 900; color: #FFF; line-height: 1.2;
+    }
+    .stat-val.gold { color: var(--gold); }
+    .stat-lbl {
+      font-size: 11.5px; color: var(--text-muted); margin-top: 3px;
+    }
+    .recent-bar {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F1F5F9; cursor: pointer; text-align: left;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .recent-bar:hover {
+      background: rgba(246, 211, 138, 0.12);
+      border-color: var(--gold-border);
+    }
+    .recent-bar-info { min-width: 0; flex: 1; }
+    .recent-bar-kicker { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+    .recent-bar-title {
+      font-size: 13.5px; font-weight: 700; color: #FFF;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Desktop Flat 2x2 Feature Mini-Grid (Replaces Mirrored 3D Carousel) */
+    .feature-mini-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .feature-mini-card {
+      padding: 13px 15px; border-radius: 16px;
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s, transform 0.2s var(--spring);
+    }
+    .feature-mini-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+    .feature-mini-top {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13.5px; font-weight: 800; color: #FFF; margin-bottom: 5px;
+    }
+    .feature-mini-desc {
+      font-size: 12.2px; color: #94A3B8; line-height: 1.5;
+    }
+
+    /* Demo Mode Banner inside Result View */
+    .demo-result-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px; margin-bottom: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.16), rgba(245, 158, 11, 0.12));
+      border: 1px solid var(--gold-border);
+      color: #FEF08A; font-size: 13.5px; font-weight: 600;
+    }
 
     /* ===== Liquid Glass Cards & Controls ===== */
     .card {
@@ -1098,84 +1323,76 @@
           </div>
         </div>
 
-        <!-- 右侧：许愿条 + 3D 环形旋转吊轨卡片 -->
+        <!-- 左侧（视觉左列 / 移动端顶部）：A+B 智能看板与今日求职星签 -->
         <div class="home-right">
-          <div class="wish-banner">
-            <div class="wish-orb-icon" onclick="cycleMascotLine()" title="点我许个拿 Offer 的愿">🪄</div>
-            <div class="wish-text-wrap">
-              <div class="wish-kicker">✨ Starlight Offer Wish</div>
-              <div class="speech-bubble" id="mascotBubble">
-                对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，帮你一眼看透匹配度与简历改法！
-              </div>
-            </div>
-          </div>
-
-          <h1 class="hero-title" style="font-size:28px; margin-bottom:10px;">
+          <h1 class="hero-title">
             对着流星许愿，<span class="mark">接住你的心仪 Offer</span>
           </h1>
 
-          <div class="carousel-3d-wrap" id="hangCarouselWrap">
-            <div class="rail-ring"></div>
-            <div class="carousel-3d-rotor" id="hangRotor">
-              <!-- Card 1 -->
-              <div class="hang-card" style="transform: rotateY(0deg) translateZ(185px);">
-                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
-                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
-                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
-                </svg>
-                <div>
-                  <div class="hang-top"><span class="hang-badge">CARD 01</span><span>🧭</span></div>
-                  <h4>值不值得投，一眼看透</h4>
-                  <p>读懂 JD 背后的真实需求与隐形门槛，多维度评估匹配度，告别盲目海投与内耗。</p>
+          <!-- B 模块：今日求职星签（每日摇签翻牌 + 金色星芒迸发 + 鎏金流光） -->
+          <div class="fortune-stage">
+            <div class="fortune-card fortune-sealed" id="fortuneCard" onclick="drawWebFortune()" title="点击抽签 / 再抽一签">
+              <div class="fortune-shimmer"></div>
+
+              <!-- 未揭晓：每日首开神秘星签封皮 -->
+              <div class="fortune-cover" id="fortuneCover">
+                <div class="fortune-cover-left">
+                  <div class="fortune-orb">🎋</div>
+                  <div>
+                    <div class="fortune-cover-title">今日求职星签 · 待揭晓</div>
+                    <div class="fortune-cover-sub">点击摇一摇，解锁今日运势与求职锦囊</div>
+                  </div>
                 </div>
-                <div class="hang-foot"><span>岗位快筛</span><span>STEP 01 →</span></div>
+                <span class="fortune-draw-pill" id="fortuneDrawPill">✦ 抽一签</span>
               </div>
 
-              <!-- Card 2 -->
-              <div class="hang-card" style="transform: rotateY(90deg) translateZ(185px);">
-                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
-                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
-                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
-                </svg>
-                <div>
-                  <div class="hang-top"><span class="hang-badge">CARD 02</span><span>✍️</span></div>
-                  <h4>简历精准对齐，开口就有底</h4>
-                  <p>按求职阶段逐段优化项目与实习表达，附带自然口语版“面试怎么讲”和高频追问。</p>
+              <!-- 已揭晓：星签正文 -->
+              <div class="fortune-content hidden" id="fortuneContent">
+                <div class="fortune-top">
+                  <div class="fortune-meta">
+                    <span class="fortune-badge" id="fortuneBadge">上上签</span>
+                    <span class="fortune-tag" id="fortuneTag">✦ 宜冲核心岗</span>
+                  </div>
+                  <span class="fortune-swap">再抽一签 <span class="fortune-swap-icon" id="fortuneSwapIcon">↻</span></span>
                 </div>
-                <div class="hang-foot"><span>简历微调</span><span>STEP 02 →</span></div>
+                <div class="fortune-line" id="fortuneLine">星轨正顺，你过往踩过的坑正在变成面试官最看重的业务直觉。</div>
+                <div class="fortune-tip" id="fortuneTip">💡 今日行动贴士：反问别只问加班，改问「这个岗入职前 90 天最看重哪项交付成果」。</div>
               </div>
+            </div>
 
-              <!-- Card 3 -->
-              <div class="hang-card" style="transform: rotateY(180deg) translateZ(185px);">
-                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
-                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
-                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
-                </svg>
-                <div>
-                  <div class="hang-top"><span class="hang-badge">CARD 03</span><span>🎤</span></div>
-                  <h4>专属自我介绍，直击痛点</h4>
-                  <p>基于优化后的核心经历量身定制，不背模板、不堆砌生硬数字，1 分钟建立专业好感。</p>
-                </div>
-                <div class="hang-foot"><span>自我介绍</span><span>STEP 03 →</span></div>
-              </div>
+            <!-- 8 颗金色星芒粒子迸发层 -->
+            <div class="fortune-sparks" id="fortuneSparks" aria-hidden="true">
+              <span class="f-spark sp1">✦</span>
+              <span class="f-spark sp2">★</span>
+              <span class="f-spark sp3">✧</span>
+              <span class="f-spark sp4">✦</span>
+              <span class="f-spark sp5">★</span>
+              <span class="f-spark sp6">✧</span>
+              <span class="f-spark sp7">✦</span>
+              <span class="f-spark sp8">✧</span>
+            </div>
+          </div>
 
-              <!-- Card 4 -->
-              <div class="hang-card" style="transform: rotateY(270deg) translateZ(185px);">
-                <svg class="hanger-hook" viewBox="0 0 84 46" fill="none">
-                  <path d="M42 18 C42 8, 52 5, 52 12 C52 16, 46 17, 42 20" stroke="#F6D38A" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M42 20 L12 44 M42 20 L72 44" stroke="rgba(246,211,138,0.65)" stroke-width="2"/>
-                  <rect x="37" y="16" width="10" height="6" rx="2" fill="#F6D38A"/>
-                </svg>
-                <div>
-                  <div class="hang-top"><span class="hang-badge">CARD 04</span><span>🛡️</span></div>
-                  <h4>面试押题 + 公司排雷</h4>
-                  <p>自动沉淀你的投递手账，一键生成定制面试清单与公司背景排雷，全程护航拿 Offer。</p>
-                </div>
-                <div class="hang-foot"><span>面试与背调</span><span>STEP 04 →</span></div>
-              </div>
+          <!-- A 模块：动态智能主面板（新用户展示4步引导+示范样例；老用户展示投递进度看板） -->
+          <div class="hub-card" id="homeHubPanel"></div>
+
+          <!-- 桌面端轻量 2x2 核心能力卡（平铺清晰可读，移动端自动隐藏） -->
+          <div class="feature-mini-grid">
+            <div class="feature-mini-card">
+              <div class="feature-mini-top"><span>🧭</span><span>岗位快筛</span></div>
+              <div class="feature-mini-desc">4 维量化匹配打分，提前揪出 JD 隐形门槛与排雷点。</div>
+            </div>
+            <div class="feature-mini-card">
+              <div class="feature-mini-top"><span>✍️</span><span>简历微调</span></div>
+              <div class="feature-mini-desc">按求职阶段逐段改写，附带 1.5 分钟自然口语讲法。</div>
+            </div>
+            <div class="feature-mini-card">
+              <div class="feature-mini-top"><span>🎤</span><span>自我介绍</span></div>
+              <div class="feature-mini-desc">拒绝模板腔与空洞形容词，1 分钟讲透核心匹配亮点。</div>
+            </div>
+            <div class="feature-mini-card">
+              <div class="feature-mini-top"><span>🛡️</span><span>面试与背调</span></div>
+              <div class="feature-mini-desc">简历×JD 交叉押题、避坑扫描与高质量反问一键搞定。</div>
             </div>
           </div>
         </div>
@@ -1199,6 +1416,11 @@
             <option value="已放弃">状态：已放弃</option>
           </select>
         </div>
+      </div>
+
+      <div id="demoReportBanner" class="demo-result-banner hidden">
+        <span>✨ 当前为完整 5 模块示范报告样例（不消耗体验次数 · 不会写入个人记录，支持导出 PDF 体验）</span>
+        <button class="btn btn-primary btn-sm" onclick="startNewJobEntry()">分析我的目标岗位 →</button>
       </div>
 
       <div class="score-card">
@@ -1615,7 +1837,7 @@ function stripTransientRecordFields(rec) {
 }
 
 function saveHistory() {
-  const payload = historyRecords.slice(0, MAX_HISTORY_ITEMS).map(stripTransientRecordFields);
+  const payload = historyRecords.filter(r => r && !r.isDemo).slice(0, MAX_HISTORY_ITEMS).map(stripTransientRecordFields);
   try {
     window.localStorage.setItem(STORE_KEYS.HISTORY, JSON.stringify(payload));
   } catch {
@@ -1628,10 +1850,12 @@ function saveHistory() {
         window.localStorage.setItem(STORE_KEYS.HISTORY, JSON.stringify(trimmed));
         historyRecords = historyRecords.slice(0, trimmed.length);
         showToast('本地存储空间接近上限，已自动清理最早的记录');
+        renderHomeHub();
         return;
       } catch {}
     }
   }
+  renderHomeHub();
 }
 
 function saveJSON(k, v) {
@@ -1719,30 +1943,498 @@ function generateStarField() {
   field.appendChild(frag);
 }
 
-const MASCOT_LINES = [
-  '对着流星许愿拿 Offer ✨ 把目标 JD 甩给我，先出岗位排雷与打分，简历微调后台同步生成！',
-  '每一份认真改过的简历，都会在星光下收到回响 🌠',
-  'Boss 截图直接 Ctrl+V 粘贴进来就行，最多一次贴 6 张长图 📋',
-  '面试前别慌，点一下“一键面试清单”，高频追问我全帮你押好题了 🎯'
-];
-let mascotIdx = 0;
-let mascotTimer = null;
+// ==================== DAILY FORTUNES (B) & DEMO REPORT (A) ====================
+// 100 支多风格求职星签库：涵盖海投安抚 / 简历实战 / 约面破冰 / 面试高光 / 谈薪反问 / 避坑清醒 / 答案之书与积极心理暗示
+const DAILY_FORTUNES = [
+  // ===== 一、海投焦虑 & 情绪安抚（1-15） =====
+  { grade: '治愈签', tag: '宜放过自己', line: '已读不回不是对你的否定，只是对面那张工位恰好还没准备好接住你。', tip: '每天刷招聘软件超过 2 小时只会放大焦虑，把精力留给最想去的 3 个岗位。' },
+  { grade: '治愈签', tag: '宜稳住节奏', line: '投递没有回音的日子里，你并不是在原地踏步，而是在悄悄蓄力。', tip: '今晚 9 点后合上招聘 App，去散步或泡个热水澡，好状态本身就是竞争力。' },
+  { grade: '星光签', tag: '宜接纳慢热', line: '别人拿到 Offer 的时间表，从来不是你的截止日期。', tip: '少看社交平台上的“全员大厂”焦虑帖，把注意力拉回自己下一份简历优化。' },
+  { grade: '治愈签', tag: '宜停止自责', line: '市场起风的时候，慢一点是常态，不是你不够优秀。', tip: '每周挑 1 个半天彻底离线休息，给自己留出恢复精力的安全区。' },
+  { grade: '星光签', tag: '宜温柔待己', line: '哪怕今天只投出一份认真改过的简历，你也已经赢过昨天的焦虑了。', tip: '用“今天完成了几件可控小事”代替“今天收到了几个面试”来评价自己。' },
+  { grade: '治愈签', tag: '宜清理情绪', line: '被拒只是双向筛选里的正常损耗，好工作只需要一次精准命中。', tip: '建立一个「投递回收站」心态：没过就翻篇，不拿一家公司的标准否定整个自己。' },
+  { grade: '好运签', tag: '宜等风来', line: '有时候好岗位晚来两周，是为了替你绕开一个本来会内耗半年的坑。', tip: '把心仪公司放进收藏夹，隔一周再看一次，很多好机会是在第二轮补录里冒出来的。' },
+  { grade: '治愈签', tag: '宜松口气', line: '你不需要讨好所有面试官，只需要找到那个懂你价值的同路人。', tip: '面试聊得特别拧巴的团队，大概率入职后也会拧巴，没通过反而是种保护。' },
+  { grade: '底气签', tag: '宜看见自己', line: '回头看看，你早就一个人扛过很多当时以为过不去的难关了。', tip: '打开备忘录写下 3 件你过去搞定过的硬骨头，面试前读一遍找回底气。' },
+  { grade: '治愈签', tag: '宜轻装上阵', line: '空窗期不是简历上的污点，它只是你人生进度条里的一次认真校准。', tip: '被问到空窗期时大大方方说自己在复盘方向、充电或陪家人，不卑不亢最加分。' },
+  { grade: '星光签', tag: '宜保持期待', line: '星轨正顺，你过往踩过的坑正在悄悄变成面试官最看重的业务直觉。', tip: '把曾经做砸过的项目复盘成“避坑经验”，往往比一帆风顺的故事更有说服力。' },
+  { grade: '治愈签', tag: '宜允许暂停', line: '实在投不动的那一天，允许自己理直气壮地摆烂半天。', tip: '情绪见底时发出去的招呼语自带疲惫感，睡饱一觉再出击转化率高得多。' },
+  { grade: '好运签', tag: '宜微调步频', line: '找工作像等公交，明明快到了，最可惜的就是在前一分钟失去了耐心。', tip: '固定在工作日上午 9:30-11:00 投递和活跃，这是 HR 刷新收件箱的高峰期。' },
+  { grade: '治愈签', tag: '宜告别内耗', line: '你的人生价值远比一纸简历厚重，别让一个岗位定义全部的你。', tip: '把求职当成一场限时项目来推进，下班时间一到就切换回自己的生活。' },
+  { grade: '星光签', tag: '宜相信积累', line: '每一份认真修改过的简历、每一次复盘，都在替你攒下那封终极 Offer。', tip: '哪怕一场面试没过，花 5 分钟记下卡壳的 2 个问题，下次碰到就是送分题。' },
 
-function cycleMascotLine() {
-  if (document.hidden || currentView !== 'home') return;
-  const el = document.getElementById('mascotBubble');
-  if (!el) return;
-  el.classList.add('fading');
-  setTimeout(() => {
-    mascotIdx = (mascotIdx + 1) % MASCOT_LINES.length;
-    el.textContent = MASCOT_LINES[mascotIdx];
-    el.classList.remove('fading');
-  }, 260);
+  // ===== 二、改简历 & 经历包装（16-30） =====
+  { grade: '星光签', tag: '宜精改简历', line: '海投十份不如精修两份，把核心项目对齐 JD 痛点，约面率立刻翻倍。', tip: '简历第一页上半屏决定 80% 初筛结果，最匹配的经历务必置顶。' },
+  { grade: '进阶签', tag: '宜写清结果', line: 'HR 不想看你有多辛苦，他们只想一眼看到你帮上家公司解决了什么麻烦。', tip: '把“负责日常运营”改成“通过 XX 动作解决 XX 痛点，让核心指标变化了多少”。' },
+  { grade: '破局签', tag: '宜做减法', line: '简历不是回忆录，和目标岗位无关的经历越长，核心亮点越容易被淹没。', tip: '把 3 年前不相关的杂项工作压缩到 2 行，把篇幅留给最值钱的 2 段代表作。' },
+  { grade: '进阶签', tag: '宜埋关键词', line: '机器初筛看关键词，业务负责人看场景词，两手都抓才能稳进面试间。', tip: '从目标 JD 里圈出 5 个高频业务词，自然融进你的核心项目和技能栏里。' },
+  { grade: '稳赢签', tag: '宜打磨首屏', line: '如果招聘方只有 15 秒扫简历，请确保他们第一眼就看见你的王牌。', tip: '在个人优势前 3 条直接写清「年限/背景 + 核心战绩 + 擅长领域」，别写空洞形容词。' },
+  { grade: '破局签', tag: '宜讲清个人贡献', line: '写团队成绩时别只说“我们”，大胆写清楚你亲手主导了哪一环。', tip: '用“独立搭建 / 主导推动 / 从 0 到 1 落地”替代模糊的“参与 / 协助”。' },
+  { grade: '进阶签', tag: '宜备多版简历', line: '用同一份简历打天下，就像拿同一把钥匙开十把锁，换个侧重点立刻丝滑。', tip: '按主攻方向准备 2 版简历（如偏业务策略版 / 偏执行落地版），按 JD 对号入座。' },
+  { grade: '稳赢签', tag: '宜防细节扣分', line: '干净克制的排版，本身就在替你证明你是个做事靠谱、有条理的人。', tip: '投递前导出 PDF 亲自打开看一遍，检查是否断页错位、文件名改为「姓名-岗位-年限」。' },
+  { grade: '破局签', tag: '宜亮出作品', line: '一百句“擅长分析与策划”，抵不上一页看得见逻辑的作品集或案例摘要。', tip: '没有正式作品集也没关系，整理 1 份 3 页的「核心项目复盘 PDF」就能甩开大半对手。' },
+  { grade: '进阶签', tag: '宜诚实有度', line: '简历上每一句漂亮话，都要经得起面试官连问三个“为什么”。', tip: '没有确切数字时别硬编百分比，用“从人工排查升级为自动预警”等具体变化一样有力。' },
+  { grade: '底气签', tag: '宜挖掘迁移力', line: '跨行投递最大的底牌不是从头学起，而是把旧行业的成熟方法降维用到新场景。', tip: '跨行简历专门加一行“可迁移核心能力”，帮面试官主动完成能力翻译。' },
+  { grade: '进阶签', tag: '宜删去废话', line: '“吃苦耐劳、抗压能力强”大家都会写，不如直接写一次你扛住高压交付的真事。', tip: '删掉自我评价里的套话，腾出空间多写一条能体现你方法论的项目细节。' },
+  { grade: '星光签', tag: '宜精准狙击', line: '写简历的最高境界，是让业务方看完心想：“这不就是我正缺的那个人吗？”', tip: '对照 JD 前三条核心职责，逐条检查你的简历里有没有对应的成功案例。' },
+  { grade: '稳赢签', tag: '宜定期迭代', line: '如果连投 20 份回复率不到 10%，问题多半不在你的人，而在简历的表达方式。', tip: '每周日晚上做一次小复盘：看哪版简历被要微信最多，立刻以它为母版继续打磨。' },
+  { grade: '高光签', tag: '宜突出提效', line: '现在的团队都爱“一个人能顶半个流程”的提效型选手，别藏起你的工具能力。', tip: '如果你用过 AI、自动化脚本或模板帮团队省过时间，务必在简历里单拎出来写。' },
+
+  // ===== 三、约面破冰 & 主动沟通（31-44） =====
+  { grade: '好运签', tag: '宜主动沟通', line: '真正缺人的业务团队，最喜欢能一句话讲清自己怎么帮团队省事的人。', tip: '打招呼别只发“您好在吗”，用「1 句核心匹配经历 + 1 个岗位关键词」直接破冰。' },
+  { grade: '破局签', tag: '宜抢占先机', line: '新发布的岗位前 24 小时响应最快，敢先开口的人总能多拿一半机会。', tip: '在招聘软件里按“最新发布”和“今日活跃”筛选，优先撩刚在线的业务负责人。' },
+  { grade: '好运签', tag: '宜二次跟进', line: '对方已读不回，很多时候只是刚开完会忘回，礼貌补一句常有意外惊喜。', tip: '隔 2 天对极心仪的岗位发一条简短追问：“补充一个与贵司 XX 需求高度贴合的案例供参考”。' },
+  { grade: '稳赢签', tag: '宜找业务方', line: 'HR 负责按门槛筛人，业务 Leader 负责按潜力捞人，能直聊主管就别犹豫。', tip: '看到职位发布者头衔是“总监 / 经理 / 负责人”时，打招呼直接聊业务痛点最有效。' },
+  { grade: '锦鲤签', tag: '宜借力内推', line: '校友、前同事和行业群里的一句靠谱推荐，能帮你直接跳过 80% 的海选队列。', tip: '找人内推时把「岗位链接 + 3 句话自我亮点 + PDF 简历」一次发齐，帮对方省事就是帮自己提速。' },
+  { grade: '好运签', tag: '宜挑好时段', line: '发消息也有黄金窗口，选在对方喘口气的间隙出现，最容易被认真点开。', tip: '周二到周四的上午 10 点和下午 3 点，是招聘方集中看简历约面的黄金时段。' },
+  { grade: '底气签', tag: '宜平等对话', line: '打招呼不必小心翼翼，你是来和对方做价值交换的专业伙伴，不是来求施舍的。', tip: '把“希望您能给个面试机会”换成“期待有机会进一步交流这个岗位的业务方向”。' },
+  { grade: '破局签', tag: '宜精准提问', line: '在约面沟通时顺手问清一个关键点，既显专业，又能提前过滤无效面试。', tip: '如果 JD 写得模糊，约面前可以礼貌确认一下“这个岗位当前最核心的交付重点是哪块”。' },
+  { grade: '好运签', tag: '宜保持活跃', line: '招聘平台的推荐算法偏爱活跃简历，每天上线微调一次曝光就能往前排。', tip: '每天上午登录刷一下简历状态或更新一个标点，让你的简历持续浮在 HR 搜索页前排。' },
+  { grade: '稳赢签', tag: '宜善用猎头', line: '好猎头手里往往握着没公开挂出来的核心岗位，聊得来就能长期互通情报。', tip: '和猎头沟通时直接说清「目标方向 + 期望薪资底线 + 绝对不去的雷区」，效率最高。' },
+  { grade: '锦鲤签', tag: '宜破格尝试', line: 'JD 上写的是“理想完美人选”，只要你满足 60% 核心要求，就大胆投出去。', tip: '很多高薪岗位最后录用的人，一开始也觉得自己差了一两条门槛。' },
+  { grade: '好运签', tag: '宜及时回复', line: '对方主动发来约面邀请时，干脆利落的回复会立刻拉高第一印象分。', tip: '收到约面直接给 2 个明确的可选时间段，省去来回拉扯，显得专业又爽快。' },
+  { grade: '进阶签', tag: '宜做好记录', line: '投得多不可怕，可怕的是对方打来电话时你完全想不起自己投了哪家。', tip: '每投出一个重点岗位就存进「许愿记录」，接电话前扫一眼公司和岗位名立刻稳住。' },
+  { grade: '星光签', tag: '宜真诚破冰', line: '模板化的客套话千篇一律，一句看过对方产品后的真实感受反而自带光芒。', tip: '投心仪大厂或明星团队前，花 5 分钟体验一下他们的产品，把 1 个细节写进开场白。' },
+
+  // ===== 四、面试前夜 & 临场高光（45-59） =====
+  { grade: '破局签', tag: '宜复盘项目', line: '面试官考的不是标准答案，而是你在资源不够时怎么权衡取舍。', tip: '每个核心项目准备 1 个「当时做错/踩坑后如何修正」的真实细节。' },
+  { grade: '进阶签', tag: '宜练口语表达', line: '简历决定能不能进门，口语逻辑决定定级和薪资上限。', tip: '回答任何复杂问题前，先用一句话亮结论，再按 1-2-3 展开。' },
+  { grade: '上上签', tag: '宜冲核心岗', line: '你今天状态在线，开口自带沉稳气场，难点问题反而会成为你的加分舞台。', tip: '反问别只问加班，改问「这个岗入职前 90 天最看重哪项交付成果」。' },
+  { grade: '底气签', tag: '宜掌控节奏', line: '面试不是单向审讯，而是一场两个同行坐下来聊“这事怎么干更漂亮”的探讨。', tip: '语速刻意放慢 10%，停顿 2 秒再开口不会显笨，反而显得思虑周全、从容自信。' },
+  { grade: '高光签', tag: '宜打好开局', line: '前 90 秒的自我介绍定下整场基调，把话题主动引向你最拿手的战场。', tip: '自我介绍结尾加一句“我最擅长解决 XX 类问题，也很期待聊聊贵司这块现状”。' },
+  { grade: '稳赢签', tag: '宜坦然应对', line: '遇到完全不会的难题别硬编，拆解思路本身就能拿走 70% 的分数。', tip: '卡壳时可以说：“这块我还没直接做过，但如果我来接手，我会分这三步去拆解……”' },
+  { grade: '高光签', tag: '宜大声试讲', line: '脑子里想顺的答案和嘴里说出来的往往差很远，开口练两遍立马脱胎换骨。', tip: '面试前把自我介绍和 1 个王牌项目用手机录音讲一遍，删掉卡顿和口头禅。' },
+  { grade: '稳赢签', tag: '宜备好环境', line: '线上视频面试的清晰画质与稳定网络，会在潜意识里替你拉满专业度。', tip: '提前 15 分钟测麦、调正面光、把简历和重点提纲贴在摄像头正下方方便余光看。' },
+  { grade: '破局签', tag: '宜接住压力面', line: '面试官刻意挑刺时别慌，他多半不是讨厌你，而是在测试你上战场后稳不稳。', tip: '面对质疑先点头认可对方视角，再平静补充你的判断依据，情绪稳赢一半。' },
+  { grade: '底气签', tag: '宜讲真故事', line: '背诵痕迹太重的满分范文让人犯困，带点真实波折的亲历复盘最抓人眼球。', tip: '讲项目时多说“当时遇到的最大阻力是什么、我为什么选 B 没选 A”，画面感瞬间拉满。' },
+  { grade: '高光签', tag: '宜亮出好奇心', line: '面试官问“你有什么想问我的”时，千万别说“没有了”，那是你反客为主的高光时刻。', tip: '提前准备 2 个高质量反问：1 个问团队当前业务痛点，1 个问核心考核指标。' },
+  { grade: '稳赢签', tag: '宜早睡蓄能', line: '面试前夜临时抱佛脚不如睡个好觉，清醒的脑子比硬塞的笔记管用十倍。', tip: '睡前只过一遍核心项目数字和自我介绍开场白，然后立刻关灯休息。' },
+  { grade: '底气签', tag: '宜抬头微笑', line: '进门或打开视频的那一秒，一个松弛自然的微笑就能融化一半紧张气氛。', tip: '聊到自己做成的事时眼睛放点光，热情和自驱力是任何话术都演不出来的。' },
+  { grade: '破局签', tag: '宜主动复盘', line: '把每一场面试都当成免费的行业情报课，不管过没过你都赚到了。', tip: '面完趁记忆还热，花 5 分钟写下 3 个亮点和 1 个下次想答得更好的地方。' },
+  { grade: '锦鲤签', tag: '宜顺势而上', line: '二面三面聊的不再只是“能不能干活”，而是“愿不愿意和你一起并肩作战”。', tip: '高阶面试多站在团队和老板视角看 ROI、成本和协同，格局一下子就打开了。' },
+
+  // ===== 五、谈薪反问 & Offer 决策（60-72） =====
+  { grade: '底气签', tag: '宜硬气谈薪', line: '谈薪阶段不是在讨价还价，而是在确认你未来一整年工作的合理定价。', tip: '报价时别一口气给死底价，给出略高于心理预期的区间，为双方留出体面空间。' },
+  { grade: '稳赢签', tag: '宜算清总包', line: '高年终画饼听着香，落进每个月银行卡里的固定 Base 才是真安全感。', tip: '谈薪必问 4 件事：Base、绩效占比、年终发放历史均值、试用期薪资是否打折。' },
+  { grade: '破局签', tag: '宜争取筹码', line: '手里有备选方案时，你的语气都会不自觉地多出三分从容和底气。', tip: '哪怕心仪公司发了口头 Offer，在正式书面签字前也别急着推掉其他终面。' },
+  { grade: '底气签', tag: '宜淡定接招', line: 'HR 压价只是她的本职工作，微笑坚持你的价值区间并不会把 Offer 谈飞。', tip: '被压价时可以说：“我很认可团队方向，但结合岗位职责和我的经验，希望能靠近 XX。”' },
+  { grade: '稳赢签', tag: '宜看清成长', line: '选 Offer 别只看眼前多两千，看看这份履历 2 年后能不能帮你卖上更高的价。', tip: '做选择题时按「直属老板靠谱度 > 业务前景 > 现金总包 > 团队氛围」打个分。' },
+  { grade: '高光签', tag: '宜直面老板', line: '好老板能带你连跳两级，消耗型老板能让你半年怀疑人生，面试时记得反向考察他。', tip: '反问直属主管：“您平时带团队更倾向于结果导向放手，还是过程高频对齐？”' },
+  { grade: '稳赢签', tag: '宜确认试用期', line: '口头承诺再动听，落到白纸黑字 Offer 邮件里的条款才算数。', tip: '接 Offer 前核对清楚：试用期时长、转正考核标准、社保公积金缴纳基数和比例。' },
+  { grade: '底气签', tag: '宜不贱卖自己', line: '你越敢清晰说出自己值这个价的理由，对方反而越相信你是稀缺人才。', tip: '谈薪前准备好 2 条支撑高薪的硬核理由（如直接可复用的经验、能省下的试错成本）。' },
+  { grade: '破局签', tag: '宜礼貌拖延', line: '面对催签别慌，真正好团队会尊重你花 1-2 天认真思考的权利。', tip: '需要时间等另一家结果时，真诚表示“非常看重这次机会，希望和家人商量后明晚前答复”。' },
+  { grade: '稳赢签', tag: '宜问清汇报线', line: '入职后干得顺不顺，一半看能力，一半看你的位置离业务核心有多近。', tip: '终面记得问：“这个岗位是新增扩招还是替代补位？日常核心对接哪几个部门？”' },
+  { grade: '好运签', tag: '宜相信直觉', line: '两个 Offer 旗鼓相当时，闭上眼想周一早上更愿意走进哪栋楼，答案就出来了。', tip: '如果某家公司面试全程让你觉得被尊重、很舒服，这种隐形文化红利非常值钱。' },
+  { grade: '底气签', tag: '宜体面收尾', line: '哪怕最后决定拒绝一家 Offer，留一句真诚体面的感谢，江湖很小总有再见时。', tip: '拒 Offer 尽量在确定后第一时间礼貌告知，既不耽误对方，也攒下好口碑。' },
+  { grade: '高光签', tag: '宜接住丰收', line: '你一路扛住焦虑、认真准备的每一关，最终都会变成薪资单上漂亮的回报。', tip: '拿到心仪 Offer 那天，记得好好吃顿大餐犒劳一下这段时间拼尽全力的自己！' },
+
+  // ===== 六、避坑止损 & 清醒毒舌（73-84） =====
+  { grade: '稳赢签', tag: '宜查清背调', line: '好工作是筛出来的，提前看清业务基本盘，能帮你避开 90% 的内耗。', tip: '约面前先查公司近一年参保人数趋势，确认岗位是健康扩招还是频繁填坑。' },
+  { grade: '清醒签', tag: '宜果断止损', line: '面试时都对你傲慢不尊重的公司，入职后只会把这种傲慢放大十倍。', tip: '遇到无故爽约、全程看手机、开口就打压贬低你的面试官，体面结束直接拉黑。' },
+  { grade: '清醒签', tag: '宜警惕画饼', line: '凡是只谈情怀期权、绝口不提明确薪资和考核标准的，八成在找廉价劳动力。', tip: '谈到“期权/分红”时笑笑就好，做决策只按确定能落袋的现金部分来算。' },
+  { grade: '清醒签', tag: '宜防白嫖方案', line: '让你做一份落地级全案却连一面都没安排的，请直接把警惕心拉满。', tip: '遇到过度复杂的面试作业，可以给框架思路与脱敏旧案例，别无偿交出完整可执行方案。' },
+  { grade: '清醒签', tag: '宜看穿空话', line: 'JD 写着“扁平化、弹性工作、年轻人多”，翻译一下前记得多问两句真相。', tip: '面试委婉打听一下“团队平常大概几点下班、周末消息响应频率高不高”。' },
+  { grade: '清醒签', tag: '宜远离 PUA', line: '如果一场面试让你出来后只想自我怀疑，那不是你菜，是对方在用打压式压薪。', tip: '真正高水平的面试官会引导你发挥上限，而不是靠贬低你来显示自己高明。' },
+  { grade: '清醒签', tag: '宜核对主体', line: '挂着大牌光环的岗位，签合同前务必看清到底是直签、外包还是关联子公司。', tip: '发现社保代缴、试用期不交社保或合同主体与面试公司不符，立刻停步核实。' },
+  { grade: '清醒签', tag: '宜拒绝内耗', line: '为了逃离烂环境而病急乱投医，往往只是从一个坑跳进另一个更深的坑。', tip: '提前写下你的「绝对底线清单」（如通勤极限、薪资底线、绝不碰的行业），守住不破。' },
+  { grade: '清醒签', tag: '宜看透流动性', line: '一个常年挂在招聘首页、永远在急招的岗位，背后多半藏着留不住人的秘密。', tip: '去脉脉或小红书搜“公司名 + 避雷 / 加班 / 裁员”，重点看最近半年的在职反馈。' },
+  { grade: '清醒签', tag: '宜保护隐私', line: '还没发正式 Offer 就要你提供银行流水、在职薪资截图的，完全有权礼貌拒绝。', tip: '流水和背调属于录用后核验环节，前期只需口头如实沟通当前薪资结构即可。' },
+  { grade: '清醒签', tag: '宜理性止损', line: '一家面了四轮还一直拖着不给准信的公司，别傻傻吊死在一棵树上。', tip: '礼貌追问一次节点后立刻继续推进其他面试，把主动权永远攥在自己手里。' },
+  { grade: '清醒签', tag: '宜清醒自爱', line: '工作只是用来支撑更好生活的工具，绝不能拿健康和尊严去换一份薪水。', tip: '面试完觉得浑身不舒服的地方，千万别替对方找借口，相信身体给你的预警信号。' },
+
+  // ===== 七、答案之书 & 积极心理暗示 & 星光浪漫（85-134，共 50 支） =====
+  { grade: '答案签', tag: '答案之书', line: '放心去投吧，你心里早就悄悄偏向那个选项了。', tip: '犹豫超过 10 分钟的岗位，投出去成本为零，不投才会一直惦记。' },
+  { grade: '答案签', tag: '答案之书', line: '好消息已经在路上了，只是比你预想的晚拐了一个弯。', tip: '把手机通知声音打开，接下来几天保持心情轻快，准备接住惊喜。' },
+  { grade: '答案签', tag: '答案之书', line: '别再回头看那扇没为你开的门，真正属于你的那扇更大、更亮。', tip: '把不再推进的投递标记为「已放弃」，给新机会腾出清爽的心流空间。' },
+  { grade: '答案签', tag: '答案之书', line: '这一次，你比自己想象中更有胜算。', tip: '今天挑一个你觉得“有点高攀”的梦中情岗，大胆把简历送出去！' },
+  { grade: '答案签', tag: '答案之书', line: '答案是：值得试一试，哪怕只是去刷一次高阶面试经验。', tip: '把每次“够一够”的面试当成免费升级副本，去见见更厉害的人。' },
+  { grade: '答案签', tag: '答案之书', line: '慢一点没关系，走对方向比跑得气喘吁吁重要得多。', tip: '花 10 分钟确认自己未来 2 年最想积累的核心标签，别被短期焦虑带偏。' },
+  { grade: '答案签', tag: '答案之书', line: '再坚持一下，转机往往就藏在下一次看似普通的沟通里。', tip: '今天再多撩 2 位新在线的业务负责人，幸运偏爱持续出手的人。' },
+  { grade: '答案签', tag: '答案之书', line: '放下完美主义，先完成、先投出，边走边修才是最快的捷径。', tip: '简历改到 85 分就可以先投一批测反馈，市场会亲自告诉你剩下 15 分怎么改。' },
+  { grade: '上上签', tag: '心想事成', line: '你许下的 Offer 愿望，星空已经签收，正在加速派送中。', tip: '保持自信的肢体和语气，当你相信自己配得上好工作时，别人也会相信。' },
+  { grade: '锦鲤签', tag: '好运爆棚', line: '今日宜大胆许愿：你最想去的那个团队，此刻也在寻找像你一样认真的人。', tip: '把目标公司的核心产品和最近动态看一眼，缘分到来时一把稳稳接住。' },
+  { grade: '星光签', tag: '星光回响', line: '凡是认真走过的路都不会白走，每一段经历都在悄悄替你铺路。', tip: '多给自己一点正向肯定，你正在一点点靠近那个既体面又舒心的位子。' },
+  { grade: '高光签', tag: '气场全开', line: '今天的你自带发光体体质，开口清晰、眼神笃定，很难不被一眼记住。', tip: '出门或开机前深呼吸三次，告诉自己：“我准备得很充分，今天稳了。”' },
+  { grade: '答案签', tag: '答案之书', line: '如果一件事让你反复内耗，那宇宙给你的提示就是：换条更轻盈的路。', tip: '别和明显不匹配的岗位较劲，把时间省给真正欣赏你的人。' },
+  { grade: '锦鲤签', tag: '贵人相助', line: '近期有贵人运，多和圈内朋友、前同事聊聊天，好机会可能就在一句话里。', tip: '主动联系一位聊得来的前同事或学长学姐，更新近况的同时顺手交换行业信息。' },
+  { grade: '上上签', tag: '双向奔赴', line: '最好的 Offer 从来不是勉强凑合，而是对方刚好需要，而你刚好专业。', tip: '保持真诚和专业，静待属于你的那场高质量双向奔赴。' },
+  { grade: '星光签', tag: '万事胜意', line: '关关难过关关过，前路漫漫亦灿灿，你的好日子正在前头等你。', tip: '对着流星许个愿，然后踏踏实实迈出今天的这一小步 ✨' },
+  { grade: '答案签', tag: '答案之书', line: '答案是肯定的，但需要你先主动迈出第一步。', tip: '别等完全准备好再行动，现在就发出那条你草稿箱里放了很久的消息。' },
+  { grade: '答案签', tag: '答案之书', line: '不要低估接下来七天里，可能突然闯进来的好运。', tip: '保持简历处于最新状态，惊喜往往在毫无防备的午后突然敲门。' },
+  { grade: '答案签', tag: '答案之书', line: '你所担心的最坏结果，几乎不会发生。', tip: '把脑海里预演的尴尬画面关掉，换成自己从容对答、顺利拿到意向书的画面。' },
+  { grade: '答案签', tag: '答案之书', line: '相信你的第一直觉，它比反复权衡更诚实。', tip: '如果第一眼看到某家团队就心跳加速，说明你的潜意识已经认出了好机会。' },
+  { grade: '答案签', tag: '答案之书', line: '现在还不是下定论的时候，再多给它一点发酵的时间。', tip: '流程走得慢不代表凉了，大公司审批动辄一周，稳住心态继续看新机会。' },
+  { grade: '答案签', tag: '答案之书', line: '换个角度看，这件事其实正在悄悄朝对你有利的方向发展。', tip: '把这次求职当成重新筛选生活方式的契机，你会发现选择权其实在你手里。' },
+  { grade: '答案签', tag: '答案之书', line: '是的，你完全配得上更高的薪资与更舒心的平台。', tip: '把“我能行吗”换成“我值得”，底气会直接透过你的声音传给面试官。' },
+  { grade: '答案签', tag: '答案之书', line: '别急着妥协，真正合适的那一份正在靠近。', tip: '不要因为怕空窗就草率接下明显不喜欢的 Offer，多给自己一周缓冲期。' },
+  { grade: '答案签', tag: '答案之书', line: '把注意力收回自己身上，一切就会突然顺起来。', tip: '今天关掉和别人比较的开关，专心把自己的核心故事打磨得再亮一点。' },
+  { grade: '答案签', tag: '答案之书', line: '你想要的那个结果，只需要再多一点点耐心。', tip: '种子埋进土里后不会第二天就开花，继续按节奏浇水，静候破土时刻。' },
+  { grade: '答案签', tag: '答案之书', line: '放弃那个让你犹豫不决的选项，你会瞬间松一口气。', tip: '凡是让你反复纠结到失眠的选择，往往心里早就知道它不是最优解。' },
+  { grade: '答案签', tag: '答案之书', line: '去吧，哪怕过程有点小波折，结局会比你预想的更圆满。', tip: '面完觉得有一两题没答完美别泄气，很多时候面试官看重的是你的整体潜力。' },
+  { grade: '答案签', tag: '答案之书', line: '一个意料之外的好机会，正藏在你原本没打算看的方向里。', tip: '今天试着把搜索关键词稍微拓宽一层，也许会撞见意想不到的宝藏岗位。' },
+  { grade: '答案签', tag: '答案之书', line: '此刻最该做的事，不是想太多，而是先好好照顾自己。', tip: '去喝一杯喜欢的热饮、晒十分钟太阳，身心舒展时好运最容易贴近你。' },
+  { grade: '答案签', tag: '答案之书', line: '你已经做得足够好了，剩下的交给时间和缘分。', tip: '尽完人事就安心睡大觉，过度复盘细节不会改变结果，只会偷走明天的精力。' },
+  { grade: '答案签', tag: '答案之书', line: '大胆一点，世界比你以为的更宽容，也更偏爱勇敢的人。', tip: '哪怕只是抱着聊一聊的心态去面一次梦中情司，你也已经赢过了大多数人。' },
+  { grade: '星光签', tag: '星河作伴', line: '你熬过的所有深夜与独自修改的文档，都会在某个晴朗的上午收到回响。', tip: '把手机壁纸换成一句让你心安的话，每次解锁都给自己充一次电。' },
+  { grade: '星光签', tag: '自有光芒', line: '花不必羡慕另一朵花的花期，你的盛放就在属于你的季节里。', tip: '按自己的节奏找工作，走得稳的人往往比走得急的人站得更远。' },
+  { grade: '星光签', tag: '微光成炬', line: '你身上那种认真做事的劲儿，早晚会被识货的人一眼捧在手心。', tip: '面试时别刻意装成别人喜欢的样子，真诚展示你的专业与踏实最打动人。' },
+  { grade: '星光签', tag: '满怀热望', line: '愿你推开的下一扇会议室门后，是眼里有光、互相成就的好同事。', tip: '进面试间前在心里默念一句“今天来认识一群有趣的新同行”，紧张感立刻减半。' },
+  { grade: '星光签', tag: '轻舟已过', line: '那些曾经让你难过的小插曲，很快就会变成你拿到 Offer 后笑着讲起的往事。', tip: '把眼前的低谷当成故事转折点，主角的逆袭从来都是从这里开始的。' },
+  { grade: '星光签', tag: '星愿成真', line: '你正在和一份很棒的工作双向奔赴，彼此都在穿过人海寻找对方。', tip: '保持邮箱与消息畅通，说不定下一条提醒就是心仪公司的约面邀请。' },
+  { grade: '上上签', tag: '紫气东来', line: '今日运势极佳，凡是认真投递的简历都自带被点开、被欣赏的好运。', tip: '趁今天手感正好，把清单里排名前三的目标岗位一鼓作气全部投出去！' },
+  { grade: '上上签', tag: '顺风顺水', line: '前方的路正在一点点变宽，你很快就会站在更高、更敞亮的新起点上。', tip: '提前想象一下新工作第一天从容打卡的画面，积极的心理暗示真的会带来好运。' },
+  { grade: '锦鲤签', tag: '喜讯将至', line: '叮！检测到你的 Offer 进度条正在悄悄冲刺，近期极易迎来好消息。', tip: '提前把期望薪资、最快到岗时间想清楚，好消息砸过来时可以优雅秒答。' },
+  { grade: '锦鲤签', tag: '逢面必顺', line: '好运加持中：下一场面试大概率会遇到温和投缘、爱听你讲故事的面试官。', tip: '把你最得意的一段经历再顺一遍，等下聊到它时你一定会闪闪发光。' },
+  { grade: '锦鲤签', tag: '峰回路转', line: '以为没戏的地方也许突然柳暗花明，宇宙最喜欢在最后关头递上彩蛋。', tip: '别急着给任何一段尚未尘埃落定的流程判死刑，保持开放与期待。' },
+  { grade: '底气签', tag: '天生我材', line: '你并不缺能力，你只是需要一个足够好的舞台，让自己的才华被正大光明看见。', tip: '面试官问“你为什么适合这个岗”时，抬头挺胸说出你最不可替代的两点优势。' },
+  { grade: '底气签', tag: '稳操胜券', line: '深呼吸，你的专业积累早已刻进骨子里，开口的那一刻你就是主场。', tip: '进场前做 10 秒舒展肩膀的动作，身体放松下来，声音自然沉稳有力量。' },
+  { grade: '底气签', tag: '步步生花', line: '无论今天的结果如何，你都在成为更清醒、更笃定、更值钱的自己。', tip: '每天睡前夸自己一句具体的话，比如“今天认真准备了自我介绍，真棒”。' },
+  { grade: '高光签', tag: '惊艳四座', line: '你随口说出的一句业务洞察，很可能就是让面试官当场拍板的那记绝杀。', tip: '准备 1 条针对目标公司业务现状的小观察，找机会自然抛出来，瞬间拉高段位。' },
+  { grade: '高光签', tag: '破茧时刻', line: '这一次跳槽不是逃离，而是你亲手为自己升级人生版本的高光起点。', tip: '写下你对新工作最期待的 3 个画面（氛围、薪资、成长），把它当成你的指南针。' },
+  { grade: '治愈签', tag: '如沐春风', line: '愿你在奔赴理想的路上，不被催促、不被消耗，永远保有松弛和底气。', tip: '觉得紧绷时停下来拉伸 2 分钟，你的情绪稳定比多背十道题更有感染力。' },
+  { grade: '星光签', tag: '未来可期', line: '别怕前路有雾，你心里那盏想要过得更好的小灯，足以照亮脚下每一步。', tip: '此刻就对自己说一声加油吧——属于你的那封金色 Offer，一定不会缺席 🌠' }
+];
+
+const FORTUNE_DRAW_KEY = 'offer_dazi_fortune_draw_v1';
+
+function getTodayDateKey() {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
 }
 
-function resetMascotInterval() {
-  clearInterval(mascotTimer);
-  mascotTimer = setInterval(cycleMascotLine, 4500);
+function getTodayFortuneIndex() {
+  const d = new Date();
+  const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  return seed % DAILY_FORTUNES.length;
+}
+
+function pickRandomFortuneIndex(recentList) {
+  const total = DAILY_FORTUNES.length;
+  const exclude = new Set(Array.isArray(recentList) ? recentList : []);
+  const candidates = [];
+  for (let i = 0; i < total; i++) {
+    if (!exclude.has(i)) candidates.push(i);
+  }
+  const pool = candidates.length ? candidates : Array.from({ length: total }, (_, i) => i);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+let fortuneIdx = getTodayFortuneIndex();
+let fortuneDrawnToday = false;
+let fortuneAnimating = false;
+let recentWebFortunes = [];
+
+function loadDailyFortuneState() {
+  const today = getTodayDateKey();
+  fortuneIdx = getTodayFortuneIndex();
+  fortuneDrawnToday = false;
+  try {
+    const raw = safeStorageGet(FORTUNE_DRAW_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && saved.date === today && typeof saved.idx === 'number') {
+        fortuneIdx = saved.idx % DAILY_FORTUNES.length;
+        fortuneDrawnToday = true;
+      }
+    }
+  } catch {}
+  recentWebFortunes = fortuneDrawnToday ? [fortuneIdx] : [];
+}
+
+function renderFortuneCard() {
+  const card = document.getElementById('fortuneCard');
+  const cover = document.getElementById('fortuneCover');
+  const content = document.getElementById('fortuneContent');
+  const pill = document.getElementById('fortuneDrawPill');
+  const f = DAILY_FORTUNES[fortuneIdx] || DAILY_FORTUNES[0];
+
+  if (card) card.classList.toggle('fortune-sealed', !fortuneDrawnToday);
+  if (cover) cover.classList.toggle('hidden', fortuneDrawnToday);
+  if (content) content.classList.toggle('hidden', !fortuneDrawnToday);
+  if (pill && !fortuneAnimating) pill.textContent = '✦ 抽一签';
+
+  const badge = document.getElementById('fortuneBadge');
+  const tag = document.getElementById('fortuneTag');
+  const line = document.getElementById('fortuneLine');
+  const tip = document.getElementById('fortuneTip');
+  if (badge) badge.textContent = f.grade;
+  if (tag) tag.textContent = '✦ ' + f.tag;
+  if (line) line.textContent = f.line;
+  if (tip) tip.textContent = '💡 今日行动贴士：' + f.tip;
+}
+
+function triggerWebFortuneSparks() {
+  const sparks = document.getElementById('fortuneSparks');
+  if (!sparks) return;
+  sparks.classList.remove('active');
+  void sparks.offsetWidth;
+  sparks.classList.add('active');
+  clearTimeout(window._fortuneSparkTimer);
+  window._fortuneSparkTimer = setTimeout(() => sparks.classList.remove('active'), 850);
+}
+
+function drawWebFortune() {
+  if (fortuneAnimating) return;
+  fortuneAnimating = true;
+
+  const isFirstDraw = !fortuneDrawnToday;
+  const nextIdx = isFirstDraw ? fortuneIdx : pickRandomFortuneIndex(recentWebFortunes);
+  recentWebFortunes.push(nextIdx);
+  if (recentWebFortunes.length > 15) recentWebFortunes.shift();
+
+  const card = document.getElementById('fortuneCard');
+  const pill = document.getElementById('fortuneDrawPill');
+  const icon = document.getElementById('fortuneSwapIcon');
+
+  if (pill && isFirstDraw) pill.textContent = '摇签中...';
+  if (icon) {
+    icon.classList.remove('spin');
+    void icon.offsetWidth;
+    icon.classList.add('spin');
+  }
+  if (card) {
+    card.classList.remove('is-flipping');
+    card.classList.add('is-shaking');
+  }
+
+  // 阶段1：摇签抖动 360ms → 阶段2：3D 翻牌揭晓 + 星芒迸发
+  setTimeout(() => {
+    fortuneDrawnToday = true;
+    fortuneIdx = nextIdx;
+    try {
+      safeStorageSet(FORTUNE_DRAW_KEY, JSON.stringify({ date: getTodayDateKey(), idx: nextIdx }));
+    } catch {}
+
+    renderFortuneCard();
+    if (card) {
+      card.classList.remove('is-shaking');
+      void card.offsetWidth;
+      card.classList.add('is-flipping');
+    }
+    triggerWebFortuneSparks();
+
+    setTimeout(() => {
+      if (card) card.classList.remove('is-flipping');
+      if (icon) icon.classList.remove('spin');
+      fortuneAnimating = false;
+    }, 450);
+  }, 360);
+}
+
+const DEMO_REPORT = {
+  id: 'demo_sample_report',
+  isDemo: true,
+  createdAt: '示范报告样例（不消耗次数）',
+  status: '待投递',
+  company: '星辰智算科技',
+  jobTitle: '数据分析师（商业化与风控）',
+  jdSource: '示范样例 JD',
+  resumeName: '示范简历 · 3-5年',
+  experienceLevel: '3-5年',
+  jdText: '岗位：数据分析师（商业化与风控）\n公司：星辰智算科技\n薪资：22-32K·16薪\n地点：上海 · 浦东新区\n\n岗位职责：\n1、负责核心业务监控体系搭建，对接审批/商业化策略团队，产出自动化看板并快速定位异常波动；\n2、负责外部三方数据效果评估与 ROI 测算，推动数据成本优化与策略迭代；\n3、结合 AI 工具探索智能取数、异常归因预警等提效场景落地。\n\n任职要求：\n1、本科及以上学历，3 年以上互联网或金融数据分析经验；\n2、精通 SQL、Python，具备指标体系搭建与 AB 实验/ROI 归因实战能力；\n3、具备良好的业务拆解与跨部门推动能力，有 AI 提效工具落地经验优先。',
+  analysis: {
+    matchScore: 84,
+    verdict: '推荐投递',
+    summary: '核心数据建模与监控经验高度契合，补齐 AI 提效案例后可直接冲面',
+    pros: [
+      '【核心技能命中】熟练掌握 SQL/Python 与自动化看板搭建，精准覆盖 JD 职责 1 的日常监控与脚本开发需求，初筛通过率高。',
+      '【业务场景贴合】具备 3 年以上策略分析与 ROI 测算背景，能直接听懂商业化与风控中台语言，上手周期短。'
+    ],
+    cons: [
+      '【AI 提效案例偏弱】JD 职责 3 明确提到“结合 AI 工具推动智能取数与预警”，但原简历缺少相关实践。建议补强：在最近一段看板项目中补充你用大模型/脚本优化 SQL 编写或自动生成周报的提效动作。',
+      '【跨部门推动证据不足】简历偏重个人取数交付，对“对接审批/策略团队推动落地”的协同过程写得较浅，建议补充推动策略上线的具体推进动作。'
+    ],
+    jobAnalysis: {
+      scoreBreakdown: [
+        { name: '核心技能与工具匹配', score: 30, max: 35, reason: '已满足：SQL、Python 及可视化监控能力扎实；扣分点：AI 智能取数/自动化预警工具经验在简历中体现偏弱。' },
+        { name: '业务场景与经历契合', score: 29, max: 35, reason: '已满足：具备中台监控与指标体系经验；扣分点：外部三方数据成本效能评估与 ROI 压降案例不够突出。' },
+        { name: '求职阶段与资历门槛', score: 13, max: 15, reason: '已满足：3-5 年工作年限与本科学历完全符合 JD 要求；扣分点：管理/项目 Owner 视角可再加强。' },
+        { name: '求职偏好与硬性条件', score: 12, max: 15, reason: '已满足：目标城市上海、薪资区间与岗位高度吻合，未触发任何排雷词；扣分点：团队加班节奏需面试确认。' }
+      ],
+      corePainPoints: [
+        '【三方数据花钱多但算不清账】部门当前外部数据采购成本高，急需有人建立清晰的投入产出比（ROI）评估框架，砍掉低效数据源。',
+        '【人工取数响应慢、异常发现滞后】业务方临时取数需求杂，团队急需通过自动化看板和 AI 智能取数把分析师从重复 SQL 里解放出来。',
+        '【中台与业务策略割裂】审批、产品、策略各看各的数据口径，需要既懂代码又懂业务的分析师统一指标并推动策略落地。'
+      ],
+      hiddenRequirements: [
+        '【隐形门槛 1：成本与商业意识】面试官会重点追问你是否算过数据/策略的投入产出比，而不仅仅是“把数取出来”。',
+        '【隐形门槛 2：跨部门推力】中台岗位没有业务拍板权，面试大概率会通过“业务方不采纳你的结论怎么办”来考察推动力。',
+        '【隐形门槛 3：AI 实操而非概念】不要只说了解大模型，面试官会追问你具体用 AI 解决过什么分析提效场景。'
+      ]
+    },
+    resumeOrder: {
+      pinTop: '建议将「核心业务监控看板与策略效能分析」置顶为第一段核心经历，直接命中 JD 前两条核心职责。',
+      trimDown: '建议将早期纯日常手工报表、与策略/ROI 无关的杂项支持合并精简为 1 行，腾出篇幅写清楚归因方法与落地结果。'
+    },
+    rewrites: [
+      {
+        section: '业务监控体系与异常预警项目',
+        original: '负责部门日常数据报表制作和监控看板开发，协助业务方查看数据波动。',
+        keywords: ['风险监控看板', '自动化脚本', '异常归因'],
+        improved: '主导重构核心业务风险监控看板，通过 Python+SQL 自动化脚本统一审批与策略口径，覆盖 [待补充：核心指标数] 项核心指标，将异常波动定位耗时从小时级压缩至 [待补充：分钟级/具体时长]。',
+        pitch: '当时业务和风控团队每天早会都要临时拉数，口径经常对不上，出了异常得花半天查。我接手后没有直接堆新报表，而是先拉着审批和策略负责人把核心漏斗和风险指标统一成一套底层宽表，再用 Python 脚本跑定时校验和阈值预警。中间最麻烦的是老指标历史口径不兼容，我做了新老双轨并行两周验证后才切换。上线后团队日常排查时间省掉大半，我也把精力腾出来做策略归因了。',
+        followUp: '追问：如果业务方觉得你的监控阈值太敏感、天天误报怎么处理？思路：说明“分级别预警 + 结合历史分位数动态设阈值 + 定期复盘误报率”的迭代机制。'
+      },
+      {
+        section: '外部数据源效能评估与成本优化',
+        original: '参与三方数据测试和效果分析，输出测试报告给业务部门参考。',
+        keywords: ['三方数据测算', '成本效能 ROI', '策略落地'],
+        improved: '建立外部三方数据接入评估与 ROI 监控框架，基于 KS 区分度、覆盖率与单次调用成本开展离线回测与线上分流验证，推动下线 [待补充：低效数据源数量] 个低效接口，月度数据采购成本下降 [待补充：具体比例]。',
+        pitch: '之前接外部数据主要是谁提需求就接谁，接完也没人持续追踪性价比。我做了一套标准测算流程：先看历史样本的覆盖率和区分度，再算单条查询成本，把效果重叠的数据源做了分层路由——高价值客群走精准付费接口，低风险客群优先走内部规则过滤。这样既没拉低通过率，又实打实把调用费压了下来。',
+        followUp: '追问：数据源效果变差时怎么第一时间发现？思路：盯紧覆盖率、PSI 分布稳定性以及分渠道坏账/转化表现的周度监控。'
+      }
+    ],
+    templates: {
+      work: {
+        targetSkill: '监控体系搭建与策略推动',
+        example: '围绕 [待补充：核心业务模块] 搭建自动化监控与异常归因体系，用 SQL/Python 沉淀 [待补充：数量] 张核心主题表并联动 [待补充：协同团队] 落地 [待补充：策略动作]，推动核心指标提升 [待补充：具体幅度]。'
+      },
+      project: {
+        targetSkill: 'AI 智能取数与分析提效',
+        example: '针对高频临时取数痛点，基于 [待补充：AI工具/Prompt方案] 梳理业务指标词典与标准 SQL 模板，在团队内试点智能取数与周报初稿生成，将常规取数响应时间缩短 [待补充：具体比例]。'
+      }
+    },
+    selfIntro: {
+      focusNote: '用「3-5 年业务型分析师定位 + 监控看板与三方数据降本两段高契合经历 + 贴合团队 AI 提效方向」自然破冰。',
+      script: '面试官你好，我过去四年一直深耕业务与风控方向的数据分析，平时核心做两件事：一是把零散报表升级成能真正驱动决策的监控和预警体系，二是通过数据测算帮业务把钱花在刀刃上。上一份工作里，我从头梳理了中台审批和策略的统一口径，用自动化脚本把原本靠人工排查的异常定位做成了实时看板；另外也专门负责过外部三方数据的 ROI 测算与分层调用优化，帮团队在不影响业务表现的前提下明显压降了调用成本。看到贵司这个岗位既看重三方数据效能监控，也在推进 AI 智能取数和预警落地，和我过往的积累以及最近正在实践的提效方向非常契合，所以特别希望能有机会加入团队一起把这块做深。',
+      matchHighlights: [
+        '开篇直接点出「监控预警 + 成本效能」两条主线，与 JD 职责 1、2 完全同频',
+        '用具体工作场景代替空洞形容词，体现 3-5 年独立负责人的业务成熟度',
+        '结尾自然衔接 JD 职责 3 的 AI 提效方向，主动把面试话题引向自己的优势区'
+      ]
+    }
+  },
+  interview: {
+    company: '星辰智算科技',
+    jobTitle: '数据分析师（商业化与风控）',
+    focusPoints: [
+      '三方数据 ROI 评估方法论（覆盖率、区分度、边际成本与替代性测算）',
+      '指标体系统一与跨部门推动落地（面对业务方质疑时的沟通策略）',
+      'SQL/Python 复杂数据处理与 AI 提效场景的实际落地经验'
+    ],
+    questions: [
+      {
+        category: '项目深挖',
+        q: '你提到做过三方数据成本优化，具体怎么判断一个数据源该留还是该砍？',
+        subtext: '考察你是否具备完整的商业 ROI 思维，而不是只会跑静态指标。',
+        opener: '我会从「增量效果、替代成本、边际收益」三个维度建立量化评估矩阵。',
+        keyPoints: ['先测增量价值而非单独看指标（排除与现有特征重叠）', '结合单次查询价格算清单位增益成本', '采用灰度分层调用而不是一刀切下线'],
+        sampleAnswer: '我一般不会只看单个数据源的覆盖率或区分度，而是先做增量测试，看把现有内部特征固定后，加上它到底能多拦截多少风险或提升多少转化。第二步算经济账，把接口单价乘以调用量，对比它带来的挽损或收益。最后落地时我会做分层路由，只在模型中间不确定区间触发高价接口，这样既稳住效果又把成本降下来。'
+      },
+      {
+        category: '压力短板题',
+        q: 'JD 里我们很看重用 AI 做智能取数和预警，但你简历里这块写得不多，你怎么切入？',
+        subtext: '验证你对 AI 提效是跟风喊口号，还是有务实的工程与业务落地思路。',
+        opener: '我认为 AI 取数落地最大的瓶颈不在模型本身，而在底层指标口径和语义层的治理。',
+        keyPoints: ['先治理 20% 高频指标的口径词典与标准宽表', '从“辅助分析师写 SQL + 异动初稿归因”小步快跑', '设置结果校验与人工复核边界，防止幻觉误导决策'],
+        sampleAnswer: '我平时已经高频用大模型辅助写复杂 SQL 和做归因初稿，不过要做成团队级智能取数，我认为第一步不能直接让业务随便问，而是先把最常用的核心主题表和指标定义整理成结构化文档喂给模型，先把 80% 重复取数需求自动化，同时加上口径校验和 SQL 审计，这样落地快、业务也敢用。'
+      }
+    ],
+    highFreqPool: [
+      { q: 'SQL 窗口函数解决连续活跃/去重留存问题', focus: 'SQL 硬实力', points: ['ROW_NUMBER / DENSE_RANK', '日期差值分组法', '大数据量分区裁剪'] },
+      { q: '核心指标突然下跌 15%，你的排查思路是什么？', focus: '异动归因框架', points: ['先核查埋点与 ETL 口径故障', '按渠道/客群/地域下钻拆解', '排除外部季节与竞品影响后给行动建议'] }
+    ],
+    todos: [
+      { priority: '高', task: '复盘自己最熟悉的一段监控/ROI 项目，把具体数字指标背熟', done: false },
+      { priority: '高', task: '准备 1 个真实用 AI 辅助写 SQL 或做自动预警的小案例', done: false },
+      { priority: '中', task: '刷 5 道 SQL 窗口函数与多表关联真题保持手感', done: false }
+    ],
+    reverseQuestions: [
+      '目前团队在三方数据效能评估这块，最迫切想解决的痛点是接入评估还是存量降本？',
+      '这个岗位入职前 90 天，您最希望我先拿下哪一项具体交付成果？',
+      '团队目前的 AI 智能取数/预警是处于调研试点阶段，还是已经有内部工具在跑了？'
+    ]
+  },
+  research: {
+    company: '星辰智算科技（示范样例）',
+    isSmallOrUnknown: false,
+    stage: '成长型科技企业（示范）',
+    business: '聚焦金融与泛互联网企业级智能风控与数据中台服务，通过 SaaS 订阅与数据决策引擎向中大型客户收费；该数据分析岗位处于核心交付与策略优化中台，直接影响客户留存与数据毛利。',
+    risks: [
+      { level: '关注', text: '【面试需核实】中台岗位需同时对接审批、产品、策略多个业务方，建议确认需求排期与汇报线是否清晰。' },
+      { level: '关注', text: '【面试需核实】薪资结构中含年终奖月数较高（如 16 薪），谈薪时需确认年终奖发放比例与绩效挂钩规则。' }
+    ],
+    recentNews: [
+      { date: '2026-09', text: '示范动态：公司发布新一代智能数据决策平台，重点强调 AI 异常预警与低代码取数能力。' }
+    ],
+    reverseQuestions: [
+      { type: '团队定位', q: '数据分析团队是独立向中台负责人汇报，还是按业务线虚线派驻？' },
+      { type: '考核预期', q: '团队平时在「临时取数支持」和「深度专题/提效建设」上的时间占比大概是多少？' }
+    ],
+    selfCheckTips: [
+      '在企查查/天眼查核对工商全称、实缴资本及近 3 年参保人数变化趋势',
+      '在脉脉/小红书搜索「公司名 + 避雷 / 面试 / 加班」，重点关注近半年在职员工评价'
+    ]
+  }
+};
+
+function renderHomeHub() {
+  const panel = document.getElementById('homeHubPanel');
+  if (!panel) return;
+  const realRecords = historyRecords.filter(r => r && !r.isDemo);
+  if (realRecords.length === 0) {
+    panel.innerHTML = `
+      <div class="hub-head">
+        <div class="hub-title"><span>✦</span><span>一次投递，生成 5 大实战报告</span></div>
+        <span class="tag yellow">新手指引</span>
+      </div>
+      <div class="flow-strip">
+        <div class="flow-step"><div class="flow-step-num">STEP 01</div><div class="flow-step-name">排雷打分</div></div>
+        <div class="flow-step"><div class="flow-step-num">STEP 02</div><div class="flow-step-name">简历改写</div></div>
+        <div class="flow-step"><div class="flow-step-num">STEP 03</div><div class="flow-step-name">自我介绍</div></div>
+        <div class="flow-step"><div class="flow-step-num">STEP 04</div><div class="flow-step-name">面试背调</div></div>
+      </div>
+      <button type="button" class="demo-cta-btn" onclick="openDemoReport()">
+        <div>
+          <div class="demo-cta-main">👀 先看一份 84 分真实报告样例</div>
+          <div class="demo-cta-sub">免上传简历 · 零消耗体验 5 大模块与 PDF 导出</div>
+        </div>
+        <span class="demo-cta-arrow">→</span>
+      </button>`;
+    return;
+  }
+
+  let applied = 0;
+  let interview = 0;
+  let bestScore = null;
+  realRecords.forEach(r => {
+    if (r.status === '已投递') applied++;
+    if (r.status === '已约面') interview++;
+    const s = computeVerifiedScore(r.analysis);
+    if (typeof s === 'number' && (bestScore === null || s > bestScore)) bestScore = s;
+  });
+  const recent = realRecords[0];
+  const recentScore = computeVerifiedScore(recent.analysis);
+  const safeRecentId = escapeHtml(recent.id);
+
+  panel.innerHTML = `
+    <div class="hub-head">
+      <div class="hub-title"><span>📊</span><span>我的投递进度</span></div>
+      <button type="button" class="hub-link-btn" onclick="openDemoReport()">看示范样例 ›</button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-val">${realRecords.length}</div><div class="stat-lbl">已筛岗位</div></div>
+      <div class="stat-cell"><div class="stat-val">${applied}</div><div class="stat-lbl">已投递</div></div>
+      <div class="stat-cell"><div class="stat-val">${interview}</div><div class="stat-lbl">已约面</div></div>
+      <div class="stat-cell"><div class="stat-val gold">${bestScore !== null ? bestScore + '分' : '--'}</div><div class="stat-lbl">最高匹配</div></div>
+    </div>
+    <button type="button" class="recent-bar" onclick="openHistoryById('${safeRecentId}')">
+      <div class="recent-bar-info">
+        <div class="recent-bar-kicker">最近分析 · ${escapeHtml(recent.status || '待投递')}</div>
+        <div class="recent-bar-title">${escapeHtml(recent.company || '目标公司')} · ${escapeHtml(recent.jobTitle || '目标岗位')}</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+        ${typeof recentScore === 'number' ? `<span class="tag yellow">${recentScore} 分</span>` : ''}
+        <span style="color:var(--gold); font-weight:800; font-size:13px;">查看 ›</span>
+      </div>
+    </button>`;
+}
+
+function openDemoReport() {
+  const demoCopy = JSON.parse(JSON.stringify(DEMO_REPORT));
+  openRecordResult(demoCopy, { loadingStage1: false, loadingStage2: false });
 }
 
 // ==================== CDN LOADER FOR PDF & DOCX ====================
@@ -1836,6 +2528,7 @@ function refreshHeaderStatus() {
     document.getElementById('homePrefSummary').textContent = '点击右侧上传简历并必选当前求职阶段 / 工作年限';
   }
   document.getElementById('historyCount').textContent = historyRecords.length;
+  renderHomeHub();
 }
 
 function updateAuthModalUI() {
@@ -2104,7 +2797,7 @@ function switchView(viewId) {
   if (t) t.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
   if (viewId === 'history') renderHistoryList();
-  updateCarouselLoopState();
+  if (viewId === 'home') renderHomeHub();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2787,8 +3480,10 @@ function renderStage2UI(record) {
 
 function openRecordResult(record, opts = {}) {
   currentRecord = record;
+  const demoBanner = document.getElementById('demoReportBanner');
+  if (demoBanner) demoBanner.classList.toggle('hidden', !record.isDemo);
   document.getElementById('resHeaderTitle').textContent = `${record.company} · ${record.jobTitle}`;
-  document.getElementById('resStatusBadge').textContent = record.status || '待投递';
+  document.getElementById('resStatusBadge').textContent = record.isDemo ? '示范样例' : (record.status || '待投递');
   document.getElementById('resStatusSelect').value = record.status || '待投递';
   document.getElementById('resJdSourceTag').textContent = record.jdSource || 'JD';
   document.getElementById('resJdBody').textContent = record.jdText || '';
@@ -2844,7 +3539,7 @@ function openRecordResult(record, opts = {}) {
     document.getElementById('embeddedInterviewEmpty').classList.add('hidden');
     document.getElementById('embeddedInterviewLoading').classList.add('hidden');
     document.getElementById('embeddedInterviewContent').classList.remove('hidden');
-    document.getElementById('embeddedInterviewContent').innerHTML = buildInterviewHtml(record.interview, true);
+    document.getElementById('embeddedInterviewContent').innerHTML = buildInterviewHtml(record.interview, !record.isDemo);
   } else {
     setTabPill('interview', '', '');
     document.getElementById('embeddedInterviewEmpty').classList.remove('hidden');
@@ -2936,6 +3631,10 @@ function toggleJdBody() {
 function toggleJdEditMode(force) {
   const box = document.getElementById('resJdEditBox');
   const open = typeof force === 'boolean' ? force : box.classList.contains('hidden');
+  if (open && currentRecord?.isDemo) {
+    showToast('示范样例不可修改，点击「录入新岗位」分析你自己的岗位吧');
+    return;
+  }
   if (open && currentRecord) {
     document.getElementById('editResCompany').value = currentRecord.company || '';
     document.getElementById('editResJobTitle').value = currentRecord.jobTitle || '';
@@ -2946,6 +3645,7 @@ function toggleJdEditMode(force) {
 
 function saveJdManualEditOnly() {
   if (!currentRecord) return;
+  if (currentRecord.isDemo) return showToast('示范样例不可修改，请先录入你自己的岗位');
   const newJd = document.getElementById('editResJdText').value.trim();
   if (newJd.length < 15) return showToast('JD 内容至少需要 15 字');
   currentRecord.company = document.getElementById('editResCompany').value.trim() || currentRecord.company;
@@ -2958,6 +3658,7 @@ function saveJdManualEditOnly() {
 
 function saveAndReanalyzeRecord() {
   if (!currentRecord) return;
+  if (currentRecord.isDemo) return showToast('示范样例不可重新分析，请先录入你自己的岗位');
   const newJd = document.getElementById('editResJdText').value.trim();
   if (newJd.length < 15) return showToast('JD 内容至少需要 15 字');
   currentRecord.company = document.getElementById('editResCompany').value.trim() || currentRecord.company;
@@ -2978,6 +3679,11 @@ function switchResultTab(tabName) {
 
 function updateCurrentRecordStatus(s) {
   if (!currentRecord) return;
+  if (currentRecord.isDemo) {
+    document.getElementById('resStatusSelect').value = currentRecord.status || '待投递';
+    showToast('示范样例仅用于浏览体验，不写入个人进度');
+    return;
+  }
   currentRecord.status = s;
   document.getElementById('resStatusBadge').textContent = s;
   saveHistory();
@@ -3443,6 +4149,7 @@ function buildInterviewHtml(d, persistTodos = false) {
 
 async function generateEmbeddedInterview() {
   if (!currentRecord) return;
+  if (currentRecord.isDemo) return showToast('示范样例已包含完整面试押题，点击「录入新岗位」体验真实分析吧');
   const targetRecord = currentRecord;
   targetRecord._loadingInterview = true;
   setTabPill('interview', 'loading', '生成中');
@@ -3585,6 +4292,7 @@ function buildResearchHtml(d) {
 async function generateEmbeddedResearch() {
   const comp = document.getElementById('embCompanyInput').value.trim();
   if (!comp || !currentRecord) return showToast('请输入公司名称');
+  if (currentRecord.isDemo) return showToast('示范样例已包含完整背调，请使用顶部「公司背调」或录入新岗位');
   const targetRecord = currentRecord;
   targetRecord._loadingResearch = true;
   setTabPill('research', 'loading', '生成中');
@@ -3720,74 +4428,6 @@ function clearAllHistory() {
   renderHistoryList();
 }
 
-// ==================== 3D HANGING CAROUSEL (VISIBILITY-AWARE) ====================
-let hangAngle = 0;
-let hangVelocity = 0;
-let hangDragging = false;
-let hangRafId = null;
-
-function shouldAnimateCarousel() {
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return !document.hidden && currentView === 'home' && !reduced;
-}
-
-function updateCarouselLoopState() {
-  document.body.classList.toggle('bg-paused', document.hidden);
-  const rotor = document.getElementById('hangRotor');
-  if (!rotor) return;
-  if (shouldAnimateCarousel()) {
-    if (!hangRafId) hangRafId = requestAnimationFrame(carouselTick);
-  } else if (hangRafId) {
-    cancelAnimationFrame(hangRafId);
-    hangRafId = null;
-  }
-}
-
-function carouselTick() {
-  const rotor = document.getElementById('hangRotor');
-  if (!rotor || !shouldAnimateCarousel()) {
-    hangRafId = null;
-    return;
-  }
-  if (!hangDragging) {
-    if (Math.abs(hangVelocity) > 0.08) {
-      hangAngle += hangVelocity;
-      hangVelocity *= 0.94;
-    } else {
-      hangAngle -= 0.12;
-    }
-  }
-  rotor.style.transform = `rotateY(${hangAngle}deg)`;
-  hangRafId = requestAnimationFrame(carouselTick);
-}
-
-function initHangCarousel() {
-  const wrap = document.getElementById('hangCarouselWrap');
-  if (!wrap) return;
-  let lastX = 0;
-
-  wrap.addEventListener('pointerdown', e => {
-    hangDragging = true;
-    hangVelocity = 0;
-    lastX = e.clientX;
-    wrap.setPointerCapture(e.pointerId);
-  });
-  wrap.addEventListener('pointermove', e => {
-    if (!hangDragging) return;
-    const dx = e.clientX - lastX;
-    lastX = e.clientX;
-    hangVelocity = dx * 0.42;
-    hangAngle += hangVelocity;
-    const rotor = document.getElementById('hangRotor');
-    if (rotor) rotor.style.transform = `rotateY(${hangAngle}deg)`;
-  });
-  const endDrag = () => { hangDragging = false; };
-  wrap.addEventListener('pointerup', endDrag);
-  wrap.addEventListener('pointercancel', endDrag);
-
-  updateCarouselLoopState();
-}
-
 // ==================== GLOBAL DELEGATED EVENTS ====================
 function setupDelegatedListeners() {
   // Delegated XSS-safe copy buttons
@@ -3803,7 +4443,7 @@ function setupDelegatedListeners() {
     const cb = e.target;
     if (cb && cb.matches('input[type="checkbox"][data-todo-idx]')) {
       cb.parentElement.classList.toggle('done', cb.checked);
-      if (cb.dataset.todoPersist === '1' && currentRecord?.interview?.todos) {
+      if (cb.dataset.todoPersist === '1' && currentRecord && !currentRecord.isDemo && currentRecord.interview?.todos) {
         const idx = parseInt(cb.dataset.todoIdx, 10);
         if (currentRecord.interview.todos[idx]) {
           currentRecord.interview.todos[idx].done = cb.checked;
@@ -3817,6 +4457,7 @@ function setupDelegatedListeners() {
   document.addEventListener('focusout', e => {
     const pill = e.target;
     if (!pill || !pill.classList || !pill.classList.contains('edit-pill') || !currentRecord?.analysis) return;
+    if (currentRecord.isDemo) return;
     const container = pill.closest('[data-persist-field]');
     if (!container) return;
     const field = container.dataset.persistField;
@@ -3844,18 +4485,21 @@ function setupDelegatedListeners() {
     }
   });
 
-  // Pause animations when tab is hidden
-  document.addEventListener('visibilitychange', updateCarouselLoopState);
+  // Pause background star animations when tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('bg-paused', document.hidden);
+  });
 }
 
 // ==================== INIT ====================
 function initUI() {
   generateStarField();
-  initHangCarousel();
-  resetMascotInterval();
+  loadDailyFortuneState();
+  renderFortuneCard();
   setupDelegatedListeners();
   setupDragDropAndPaste();
   refreshHeaderStatus();
+  renderHomeHub();
   renderHistoryList();
   fetchQuotaStatus();
 }
