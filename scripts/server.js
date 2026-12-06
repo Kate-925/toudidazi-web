@@ -9,9 +9,13 @@ const {
   handleSendCode,
   handleLogin,
   handleWxLogin,
+  handleUpdateProfile,
   handleVipRedeem,
   handleChat,
-  handleParseResume
+  handleParseResume,
+  handleWxVirtualOrder,
+  handleWxVirtualQuery,
+  handleWxVirtualNotify
 } = require('../lib/handlers');
 
 const ROOT_DIR = path.join(__dirname, '..');
@@ -65,7 +69,11 @@ async function handleRequest(req, res) {
   if (urlPath === '/api/auth/send-code') return handleSendCode(req, res);
   if (urlPath === '/api/auth/login') return handleLogin(req, res);
   if (urlPath === '/api/auth/wx-login') return handleWxLogin(req, res);
+  if (urlPath === '/api/auth/profile') return handleUpdateProfile(req, res);
   if (urlPath === '/api/vip/redeem') return handleVipRedeem(req, res);
+  if (urlPath === '/api/pay/wx-virtual/order') return handleWxVirtualOrder(req, res);
+  if (urlPath === '/api/pay/wx-virtual/query') return handleWxVirtualQuery(req, res);
+  if (urlPath === '/api/pay/wx-virtual/notify') return handleWxVirtualNotify(req, res);
 
   if (urlPath === '/health') {
     const store = getStore();
