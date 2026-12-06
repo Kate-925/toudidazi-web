@@ -3347,12 +3347,40 @@ function triggerStampAnimation(score, verdictText) {
   }
 }
 
+const DEFAULT_DIM_MAXES = [35, 35, 15, 15];
+
+function parseScoreNum(val) {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val === 'string') {
+    const m = val.match(/-?\d+(?:\.\d+)?/);
+    if (m) return parseFloat(m[0]);
+  }
+  return NaN;
+}
+
+function resolveScoreDimension(it, idx) {
+  const item = it || {};
+  const rawMax = item.max !== undefined ? item.max : (item.maxScore !== undefined ? item.maxScore : (item.fullScore !== undefined ? item.fullScore : (item.total !== undefined ? item.total : item.weight)));
+  const parsedMax = parseScoreNum(rawMax);
+  let maxVal = (Number.isFinite(parsedMax) && parsedMax >= 5 && parsedMax <= 100) ? Math.round(parsedMax) : NaN;
+  if (!Number.isFinite(maxVal)) {
+    const name = String(item.name || '');
+    if (/技能|工具|业务|场景|经历/.test(name)) maxVal = 35;
+    else if (/阶段|资历|门槛|偏好|硬性/.test(name)) maxVal = 15;
+    else maxVal = DEFAULT_DIM_MAXES[idx] || 25;
+  }
+  const parsedScore = parseScoreNum(item.score);
+  const scoreVal = Number.isFinite(parsedScore) ? Math.max(0, Math.min(maxVal, Math.round(parsedScore))) : 0;
+  return { score: scoreVal, max: maxVal };
+}
+
 function computeVerifiedScore(analysis) {
   const bd = analysis?.jobAnalysis?.scoreBreakdown;
   if (Array.isArray(bd) && bd.length) {
-    const maxSum = bd.reduce((s, it) => s + (Number(it.max) || 0), 0);
+    const normalized = bd.map((it, idx) => resolveScoreDimension(it, idx));
+    const maxSum = normalized.reduce((s, it) => s + it.max, 0);
     if (maxSum === 100) {
-      return Math.round(bd.reduce((s, it) => s + Math.max(0, Math.min(Number(it.max) || 0, Number(it.score) || 0)), 0));
+      return Math.round(normalized.reduce((s, it) => s + it.score, 0));
     }
   }
   return typeof analysis?.matchScore === 'number' ? Math.round(analysis.matchScore) : null;
@@ -3392,9 +3420,8 @@ function renderStage1UI(record) {
     return;
   }
 
-  const bdHtml = (ja.scoreBreakdown || []).map(it => {
-    const sVal = Number(it.score) || 0;
-    const mVal = Number(it.max) || 1;
+  const bdHtml = (ja.scoreBreakdown || []).map((it, idx) => {
+    const { score: sVal, max: mVal } = resolveScoreDimension(it, idx);
     const pct = Math.min(100, Math.max(0, Math.round((sVal / mVal) * 100)));
     const bg = pct >= 80 ? '#34D399' : (pct >= 60 ? '#F6D38A' : '#FB7185');
     return `
@@ -3708,9 +3735,8 @@ function buildPrintableReportHtml(r, pdfTitle) {
 
   // 1. 岗位解析
   if (ja.scoreBreakdown?.length || ja.corePainPoints?.length || ja.hiddenRequirements?.length) {
-    const bdCards = (ja.scoreBreakdown || []).map(it => {
-      const sVal = Number(it.score) || 0;
-      const mVal = Number(it.max) || 1;
+    const bdCards = (ja.scoreBreakdown || []).map((it, idx) => {
+      const { score: sVal, max: mVal } = resolveScoreDimension(it, idx);
       const pct = Math.min(100, Math.max(0, Math.round((sVal / mVal) * 100)));
       const barColor = pct >= 80 ? '#10B981' : (pct >= 60 ? '#F59E0B' : '#F43F5E');
       return `
